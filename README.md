@@ -1,2 +1,0 @@
-# Strat-Engine
-Uma engine
