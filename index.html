@@ -330,6 +330,20 @@
   .sp .hb { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
   .editor[data-run="1"] .hb { display: none; }
   .blk.warn { box-shadow: inset 0 0 0 2px #e5484d; }
+  .cbadge { position: absolute; top: 2px; right: 0; min-width: 1rem; height: 1rem; padding: 0 3px; box-sizing: border-box; border-radius: 999px; font-size: 0.65rem; font-weight: 700; line-height: 1rem; text-align: center; color: #fff; }
+  .cbadge.er { background: #e5484d; }
+  .cbadge.wn { background: #d9820b; }
+  .dialog.con { max-height: 88vh; display: flex; flex-direction: column; }
+  .cons { list-style: none; margin: 0 0 0.6rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; overflow: auto; min-height: 0; }
+  #con-list { flex: 1 1 auto; }
+  .cit { --c: #3e63dd; border-left: 4px solid var(--c); border-radius: 4px; padding: 0.45rem 0.65rem; background: var(--surface); font-size: 0.88rem; line-height: 1.4; }
+  .cit.lv-erro { --c: #e5484d; } .cit.lv-aviso { --c: #d9820b; }
+  .cit.go { cursor: pointer; }
+  .cit p { margin: 0; }
+  .cit .fx { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
+  .con-h { margin: 0.4rem 0; font-size: 0.95rem; }
+  .btip { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); width: min(15rem, calc(100vw - 1.5rem)); box-sizing: border-box; background: var(--ink); color: var(--bg); padding: 0.4rem 0.6rem; border-radius: 6px; font-size: 0.74rem; line-height: 1.3; opacity: 0.94; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); border-left: 4px solid var(--accent); pointer-events: none; }
+  .btip b { display: block; margin-bottom: 0.1rem; }
   .cbub { position: fixed; z-index: 45; max-width: min(17rem, calc(100vw - 1.5rem)); background: var(--ink); color: var(--bg); padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.85rem; line-height: 1.35; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); border-left: 4px solid #e5484d; }
   .sl.abtn { background: #7b5cd6; color: #fff; border-color: #5f43b3; font-weight: 600; }
   .sl.hbtn { background: #ffd60a; color: #1b1b1b; border-color: #c9a600; font-weight: 600; }
@@ -372,6 +386,18 @@
   .an-strip .thumb { position: relative; width: 3rem; height: 3rem; border: 1px solid var(--line); cursor: pointer; padding: 0; }
   .an-strip .thumb .n { position: absolute; right: 2px; bottom: 1px; font-size: 0.65rem; font-weight: 700; background: var(--accent); color: #fff; border-radius: 3px; padding: 0 3px; }
   .an-strip .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .ani-top { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .ani-top .field { flex: 1; min-width: 0; margin: 0; }
+  .ani-pv { flex: none; width: 4.5rem; height: 4.5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--stage); display: grid; place-items: center; overflow: hidden; }
+  .ani-pv .sp, .ani-pv img { position: static; width: 100%; height: 100%; object-fit: contain; }
+  .ani-spd { display: flex; gap: 0.4rem; }
+  .ani-spd .btn { flex: 1; border: 1px solid var(--line); }
+  .ani-spd .btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ani-advb { margin-top: 0.6rem; min-height: 2rem; padding: 0 0.7rem; border: 1px solid var(--line); font-size: 0.8rem; }
+  .ani-adv { margin-top: 0.5rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  .ani-chk { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0; font-size: 0.9rem; }
+  .rbtn.ipx { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; }
+  .rbtn.ipx[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .an-strip:empty::before { content: "Nenhuma imagem"; color: var(--muted); font-size: 0.8rem; align-self: center; }
   .alist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; overflow: hidden auto; max-height: 48vh; }
   .arow { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); background: var(--surface); }
@@ -646,6 +672,7 @@
         <div class="ttl"><strong id="e-name"></strong><span id="e-sub"></span></div>
         <button class="icon flag" id="e-flag" type="button" aria-label="Bandeira verde: executar"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h12l-3 4 3 4H6z"/></svg></button>
         <button class="icon stop" id="e-stop" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+        <button class="icon" id="e-con" type="button" aria-label="Console: erros, avisos e dicas" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5 5-5 5M12 18h8"/></svg><span class="cbadge" id="e-conn" hidden></span></button>
         <button class="icon" id="e-cfg" type="button" aria-label="Configurações do projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>
         <button class="icon" id="e-full" type="button" aria-label="Executar em tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
@@ -689,6 +716,7 @@
       <p class="hint">Escolha qual cena você está editando.</p>
       <div class="grid" id="s-grid"></div>
     </aside>
+    <div class="btip" id="btip" role="status" hidden></div>
     <div class="toast" id="toast" role="status"></div>
   </section>
 
@@ -709,6 +737,11 @@
           <label><input type="radio" name="theme" value="dark"><span>Escuro</span></label>
         </div>
       </fieldset>
+
+      <div class="row">
+        <span class="label" id="l-tips">Dicas ao adicionar blocos</span>
+        <span class="switch"><input type="checkbox" id="o-tips" role="switch" aria-labelledby="l-tips"><span class="track"></span></span>
+      </div>
 
       <div class="row">
         <span class="label" id="l-sound">Sons da interface</span>
@@ -821,18 +854,34 @@
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ani-title">
     <h2 id="ani-title">Animações</h2>
     <div id="ani-list-v">
-      <p class="hint">Uma animação é uma sequência de imagens do objeto. Use os blocos Definir animação (repete sem parar) e Tocar animação (uma vez).</p>
+      <p class="hint">Uma animação é uma sequência das imagens do objeto. A primeira da lista é a animação parada: o objeto volta a ela quando as outras terminam.</p>
       <ul class="alist" id="ani-list"></ul>
       <button class="btn contained" id="ani-new" type="button">+ Nova animação</button>
       <div class="actions"><button class="btn" id="ani-close" type="button">Fechar</button></div>
     </div>
     <div id="ani-edit-v" hidden>
-      <div class="field"><label for="ani-name">Nome da animação</label><input class="text" id="ani-name" maxlength="20" autocomplete="off" placeholder="andar"><p class="error" id="ani-err" role="alert"></p></div>
-      <div class="field"><label for="ani-fps">Quadros por segundo</label><input class="text" id="ani-fps" type="number" min="1" max="60" step="1" inputmode="numeric" value="8"></div>
-      <div class="field"><label>Imagens disponíveis (toque para adicionar)</label><div class="an-strip" id="ani-pool"></div></div>
-      <div class="field"><label>Sequência (toque para remover)</label><div class="an-strip" id="ani-seq"></div><p class="hint" id="ani-prev"></p></div>
+      <div class="ani-top"><div class="ani-pv" id="ani-pv" aria-label="Prévia da animação"></div>
+        <div class="field"><label for="ani-name">Nome</label><input class="text" id="ani-name" maxlength="20" autocomplete="off" placeholder="andar"><p class="error" id="ani-err" role="alert"></p></div></div>
+      <div class="field"><label>1. Toque nas imagens, na ordem da animação</label><div class="an-strip" id="ani-pool"></div></div>
+      <div class="field"><label>2. Velocidade</label><div class="ani-spd" id="ani-spd"><button class="btn" type="button" data-f="4">Lenta</button><button class="btn" type="button" data-f="8">Normal</button><button class="btn" type="button" data-f="14">Rápida</button></div></div>
+      <label class="ani-chk"><input type="checkbox" id="ani-idle"> É a animação parada (a primeira)</label>
+      <button class="btn ani-advb" id="ani-advb" type="button" aria-expanded="false" aria-controls="ani-adv">Avançado</button>
+      <div class="ani-adv" id="ani-adv" hidden>
+        <div class="field"><label for="ani-fps">Quadros por segundo (1 a 60)</label><input class="text" id="ani-fps" type="number" min="1" max="60" step="1" inputmode="numeric"></div>
+        <label class="ani-chk"><input type="checkbox" id="ani-loop"> Repetir a animação (desmarque para tocar uma vez e parar no último quadro)</label>
+      </div>
       <div class="actions"><button class="btn" id="ani-del" type="button">Excluir</button><button class="btn" id="ani-cancel" type="button">Cancelar</button><button class="btn contained" id="ani-ok" type="button">Salvar</button></div>
     </div>
+  </div>
+</div>
+
+<!-- Console -->
+<div class="overlay" id="d-con" hidden>
+  <div class="dialog con" role="dialog" aria-modal="true" aria-labelledby="con-title">
+    <h2 id="con-title">Console</h2>
+    <p class="hint" id="con-sum"></p>
+    <ul class="cons" id="con-list"></ul>
+    <div class="actions"><button class="btn contained" id="con-close" type="button">Fechar</button></div>
   </div>
 </div>
 
@@ -1073,7 +1122,7 @@
 
   /* ---------- armazenamento (pode falhar; a página funciona sem) ---------- */
   var KEY_SET = "strat.config", KEY_PROJ = "strat.projetos";
-  var DEFAULTS = { theme: "auto", sound: true, size: "m" };
+  var DEFAULTS = { theme: "auto", sound: true, size: "m", tips: true };
   function read(key, fallback) {
     if (PLAYER) return fallback;
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -1087,7 +1136,7 @@
   if (!Array.isArray(projects)) projects = [];
   var saveTimer = null;
   function persistable() { return projects.filter(function (p) { return !p.aula; }); }
-  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { write(KEY_PROJ, persistable()); }, 120); }
+  function save() { conBadgeSoon(); clearTimeout(saveTimer); saveTimer = setTimeout(function () { write(KEY_PROJ, persistable()); }, 120); }
   function saveNow() { clearTimeout(saveTimer); write(KEY_PROJ, persistable()); }
 
   /* ---------- som ---------- */
@@ -1118,6 +1167,7 @@
     $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === settings.theme; });
     $$('input[name="size"]').forEach(function (r) { r.checked = r.value === settings.size; });
     $("#o-sound").checked = !!settings.sound;
+    $("#o-tips").checked = settings.tips !== false;
   }
   function persist() {
     var ok = write(KEY_SET, settings);
@@ -1129,6 +1179,7 @@
   $$('input[name="size"]').forEach(function (r) {
     r.addEventListener("change", function () { settings.size = r.value; applySettings(); persist(); beep(560); });
   });
+  $("#o-tips").addEventListener("change", function (e) { settings.tips = e.target.checked; persist(); beep(700, 0.12); });
   $("#o-sound").addEventListener("change", function (e) { settings.sound = e.target.checked; persist(); beep(700, 0.12); });
   $("#b-reset").addEventListener("click", function () {
     settings = Object.assign({}, DEFAULTS); applySettings(); syncControls(); persist();
@@ -1184,10 +1235,9 @@
     { k: "fantasia", c: "aparencia", t: "Trocar para a imagem {f}", d: ["__next"] },
     { k: "mostxt", c: "aparencia", t: "Mostrar texto {t} em X {n} Y {n} {p}", d: ["Pontos: {pontos}", 0, 80, ""] },
     { k: "tamdef", c: "aparencia", t: "Definir tamanho para {n}", d: [100] },
-    { k: "animdef", c: "aparencia", t: "Definir animação {m}", d: [""] },
-    { k: "animtocar", c: "aparencia", t: "Tocar animação {m}", d: [""] },
+    { k: "animloop", c: "aparencia", t: "Animação em repetição {m}", d: [""] },
+    { k: "animacionar", c: "aparencia", t: "Acionar animação {m}", d: [""] },
     { k: "animpara", c: "aparencia", t: "Parar animação" },
-    { k: "animvel", c: "aparencia", t: "Velocidade da animação {n} quadros por segundo", d: [8] },
     { k: "trdef", c: "aparencia", t: "Definir transparência para {n}%", d: [50] },
     { k: "trmud", c: "aparencia", t: "Mudar transparência por {n}", d: [10] },
     { k: "trfade", c: "aparencia", t: "Esmaecer até {n}% em {n} segundos", d: [100, 1] },
@@ -1234,6 +1284,93 @@
   /* blocos ainda sem execução (aparecem esmaecidos; rodam como "nada") */
   var SOON = {};
   var CONT = {}; BLOCKS.forEach(function (b) { if (b.cont) CONT[b.k] = true; });
+  var tipT = 0;
+  var TIPS = {
+ "bandeira": "Começa este script quando você toca na bandeira verde. É o ponto de partida do jogo: coloque aqui o que deve acontecer logo no início.",
+ "tocar": "Roda uma vez quando o jogador dá um toque neste objeto. Ótimo para pulos, botões e menus.",
+ "pressionar": "Roda sem parar enquanto o dedo estiver pressionando este objeto. Use para botões de andar.",
+ "soltar": "Roda quando o jogador solta este objeto depois de pressionar ou arrastar.",
+ "nascer": "Roda quando este objeto é criado como cópia. Use para dar a cada cópia o seu próprio comportamento.",
+ "colidir": "Roda no instante em que este objeto encosta no objeto escolhido.",
+ "recebe": "Roda quando alguém envia a mensagem com este nome. Use para um objeto avisar outro.",
+ "envia": "Envia uma mensagem para todos os objetos. Quem tiver 'Ao receber a mensagem' com o mesmo nome reage.",
+ "mx": "Move o objeto na horizontal. Positivo vai para a direita, negativo para a esquerda.",
+ "my": "Move o objeto na vertical. Positivo sobe, negativo desce.",
+ "dx": "Coloca o objeto numa posição X exata. A tela vai de -100 (esquerda) a 100 (direita).",
+ "dy": "Coloca o objeto numa posição Y exata. A tela vai de -100 (embaixo) a 100 (em cima).",
+ "ir": "Leva o objeto direto para a posição X e Y indicada.",
+ "inicio": "Devolve o objeto à posição, tamanho e imagem em que ele começou.",
+ "colisao": "Define como o objeto colide: estático (parado, serve de chão e parede), dinâmico top-down (anda para todos os lados) ou dinâmico plataforma (cai com gravidade). Toque em 'editar' para desenhar a área de colisão.",
+ "pular": "Faz o objeto pular com a força indicada, mas só se ele estiver no chão. Precisa de colisão do tipo dinâmico plataforma.",
+ "aleat": "Leva o objeto para um lugar aleatório da tela.",
+ "irobj": "Leva este objeto até a posição de outro objeto.",
+ "camseguir": "A câmera passa a acompanhar um objeto (ou este mesmo). Boa para fases maiores que a tela.",
+ "campara": "A câmera para de seguir e fica onde está.",
+ "camdef": "Coloca a câmera numa posição exata do mundo.",
+ "cammov": "Desloca a câmera por essa quantidade, a partir de onde ela está.",
+ "fase": "Define o tamanho do mundo em telas (largura por altura). A câmera nunca sai dele.",
+ "fixar": "Prende o objeto à tela: a câmera não o move. Use para placar, botões e outros itens da interface.",
+ "soltatela": "Solta o objeto da tela para ele voltar a andar junto com o mundo.",
+ "mostrar": "Faz o objeto aparecer.",
+ "esconder": "Faz o objeto sumir. Ele continua existindo, só não aparece.",
+ "tamanho": "Aumenta ou diminui o tamanho do objeto. Números negativos diminuem. O tamanho normal é 100.",
+ "tamdef": "Define o tamanho do objeto de uma vez. 100 é o tamanho normal.",
+ "fantasia": "Troca a imagem do objeto por outra da lista dele. Escolha 'próxima' para ir passando uma a uma.",
+ "mostxt": "Mostra um texto na tela, na posição indicada e com a fonte escolhida. Um novo texto substitui o anterior do mesmo objeto.",
+ "escxt": "Esconde o texto que este objeto mostrou na tela.",
+ "animloop": "Toca a animação escolhida repetindo sem parar. Use em objetos parados que precisam se mexer o tempo todo, como uma tocha ou uma moeda.",
+ "animacionar": "Funciona como um Se: a animação só toca enquanto o evento estiver acontecendo. Ex.: em 'Ao pressionar este objeto', toca enquanto você segura e, ao soltar, o objeto volta à animação parada.",
+ "animpara": "Para as animações do objeto e volta para a animação parada (a primeira da lista).",
+ "trdef": "Define a transparência: 0 é totalmente visível e 100 é invisível.",
+ "trmud": "Aumenta ou diminui a transparência aos poucos. Negativo deixa o objeto mais visível.",
+ "trfade": "Muda a transparência suavemente até o valor escolhido, no tempo indicado. Bom para sumir e aparecer devagar.",
+ "piscar": "Faz o objeto piscar o número de vezes indicado. Bom para mostrar que o jogador levou dano.",
+ "som": "Toca um som da lista de áudios do jogo. Toque no campo para escolher ou adicionar um arquivo.",
+ "parasom": "Para todos os sons que estão tocando.",
+ "volume": "Define o volume dos sons, de 0 (mudo) a 100 (máximo).",
+ "volmud": "Aumenta ou diminui o volume. Negativo abaixa.",
+ "esperar": "Pausa este script pelo número de segundos indicado e depois continua.",
+ "esperaate": "Pausa este script até a condição ficar verdadeira. Ex.: esperar até estar tocando o chão.",
+ "sempre": "Repete os blocos de dentro sem parar, até o jogo acabar. Termina no bloco Fim.",
+ "repetir": "Repete os blocos de dentro o número de vezes indicado. Termina no bloco Fim.",
+ "ate": "Repete os blocos de dentro até a condição ficar verdadeira. Termina no bloco Fim.",
+ "se": "Só executa os blocos de dentro se a condição for verdadeira. Termina no bloco Fim. Para conferir o tempo todo, coloque dentro de um Sempre.",
+ "sesenao": "Executa os blocos de cima se a condição for verdadeira e os do Senão se for falsa. Termina no bloco Fim.",
+ "clonar": "Cria uma cópia exata deste objeto, que nasce já executando 'Ao nascer como cópia'. O limite é 200 cópias.",
+ "clonaobj": "Cria uma cópia de outro objeto. A cópia nasce já executando 'Ao nascer como cópia'. O limite é 200 cópias.",
+ "apaga": "Apaga esta cópia. Só funciona em cópias, o objeto original não é apagado. Depois dele, nada mais roda.",
+ "apagatodas": "Apaga todas as cópias do objeto escolhido. O original continua.",
+ "cena": "Troca para outra cena do jogo, com uma transição opcional. Depois dele, nada mais roda neste script.",
+ "salvar": "Salva o estado completo do jogo neste aparelho, para continuar depois.",
+ "carregar": "Carrega o jogo salvo e volta exatamente de onde parou. Se não houver save, nada acontece.",
+ "criadado": "Cria um dado que pertence só a este objeto, como a vida de cada inimigo. Começa em 0.",
+ "defdado": "Define o valor de um dado deste objeto.",
+ "somdado": "Soma um valor a um dado deste objeto. Use números negativos para diminuir.",
+ "criarlista": "Cria uma lista vazia, para guardar vários valores, como itens ou pontuações.",
+ "addlista": "Coloca um valor no fim da lista.",
+ "remlista": "Remove o item da posição indicada. O primeiro item é o número 1.",
+ "deflista": "Troca o valor de um item da lista. O primeiro item é o número 1.",
+ "limpalista": "Apaga todos os itens da lista.",
+ "criavar": "Cria uma variável global, que todos os objetos enxergam, e começa em 0. Faça isso no início do jogo.",
+ "defvar": "Define o valor de uma variável.",
+ "somvar": "Soma um valor a uma variável. Use números negativos para diminuir. Ex.: somar 1 a pontos.",
+ "mostvar": "Mostra o valor da variável na tela durante o jogo."
+};
+  var tipK = null;
+  function showTip(k) {
+    var d = DEF[k], tx = TIPS[k]; if (!d || !tx || settings.tips === false) return;
+    var el = $("#btip");
+    el.innerHTML = "<b></b><span></span>"; el.firstChild.textContent = d.t.replace(/\s*\{[a-z]\}/g, "…").trim(); el.lastChild.textContent = tx;
+    tipK = k; el.hidden = false; placeTip(null);
+  }
+  /* a dica fica na parte de cima da área de blocos e vai para baixo quando o bloco arrastado se aproxima dela */
+  function placeTip(gr) {
+    var el = $("#btip"); if (el.hidden) return;
+    var wr = $("#ws").getBoundingClientRect(), bottom = Math.min(wr.bottom, palOpen ? $("#palette").getBoundingClientRect().top : wr.bottom), h = el.offsetHeight, top = wr.top + 6;
+    if (gr && gr.top < top + h + 12 && gr.bottom > top - 12) top = bottom - h - 6;
+    el.style.top = Math.max(6, top) + "px";
+  }
+  function hideTip() { clearTimeout(tipT); var el = $("#btip"); if (el) el.hidden = true; }
   function group(k) {
     var g = [{ k: k, v: defaultVals(k) }];
     if (k === "sesenao") g.push({ k: "senao", v: [] });
@@ -1279,10 +1416,10 @@
 
   var POS = [[50, 50], [24, 30], [76, 30], [24, 72], [76, 72], [50, 18], [50, 84], [24, 50], [76, 50]];
   function defaultPos(i) { return i < POS.length ? POS[i].slice() : [20 + (i * 17) % 60, 25 + (i * 23) % 50]; }
-  function newObject(n, first, nome, idx, img, px) {
+  function newObject(n, first, nome, idx, img, px, ar) {
     var d = defaultPos(idx || 0);
     return first ? { id: uid(), nome: "Robô", tipo: "robot", fantasias: [{ id: "base", nome: "Robô", img: null, px: false }], fi: 0, x: d[0], y: d[1], stacks: [] }
-                 : { id: uid(), nome: nome || ("Objeto " + n), tipo: "sprite", img: img || null, px: !!px, fantasias: [{ id: uid(), nome: "Imagem 1", img: img || null, px: !!px }], fi: 0, hue: (n * 67) % 360, x: d[0], y: d[1], stacks: [] };
+                 : { id: uid(), nome: nome || ("Objeto " + n), tipo: "sprite", img: img || null, px: !!px, fantasias: [{ id: uid(), nome: "Imagem 1", img: img || null, px: !!px, ar: ar || null }], fi: 0, hue: (n * 67) % 360, x: d[0], y: d[1], stacks: [] };
   }
   function applyCostume(o) { var c = o.fantasias[o.fi]; o.img = c.img || null; o.px = !!c.px; o.cor = c.cor || null; }
   function newBackground() {
@@ -1318,6 +1455,7 @@
         }
         o.fi = Math.max(0, Math.min(o.fi | 0, o.fantasias.length - 1));
         o.anims = (o.anims || []).filter(function (a) { return a && a.id && a.nome && a.frames && a.frames.length; });
+        (o.stacks || []).forEach(function (stk) { if (!stk.blocks) return; stk.blocks = stk.blocks.filter(function (b) { return b.k !== "animvel"; }).map(function (b) { if (b.k === "animdef") b.k = "animloop"; else if (b.k === "animtocar") b.k = "animacionar"; return b; }); });
         if (o.hit && !(typeof o.hit === "string" && o.hit.length === 1024 && /^[01]+$/.test(o.hit))) o.hit = null;
         applyCostume(o);
         o.stacks = (o.stacks || []).map(function (st) { st.blocks = sanitize(st.blocks || []); return st; }).filter(function (st) { return st.blocks.length; });
@@ -1348,7 +1486,7 @@
     } catch (e) {}
     return 1;
   }
-  function curAr(o, c) { if (o.fixo) return 1; c = c || (o.fantasias && o.fantasias[o.fi || 0]); return arOf(c && c.img); }
+  function curAr(o, c) { if (o.fixo) return 1; c = c || (o.fantasias && o.fantasias[o.fi || 0]); if (c && c.ar) return c.ar; return arOf(c && c.img); }
   function applyAr(el, ar) { if (!el) return; el.style.setProperty("--ar", ar); el.style.setProperty("--wf", ar < 1 ? ar : 1); }
   function sprite(o) {
     if (o.img) return '<img class="' + pxc(o.px) + '" src="' + esc(o.img) + '" alt="" draggable="false">';
@@ -1698,7 +1836,7 @@
       var d = document.createElement("div"); d.className = "sp" + (o.fixo ? " bg" : "") + (chip && scene === curScene() && i === proj.objIdx ? " sel" : "");
       d.dataset.oid = o.id;
       if (!o.fixo) { d.style.left = o.x + "%"; d.style.top = o.y + "%"; d.style.setProperty("--k", (o.tam || 100) / 100); }
-      d.innerHTML = sprite(o); if (!o.fixo) applyAr(d, arOf(o.img));
+      d.innerHTML = sprite(o); if (!o.fixo) applyAr(d, curAr(o));
       box.appendChild(d);
     });
     if (chip) {
@@ -1720,6 +1858,7 @@
     beep(660, 0.1);
   }
   function renderEditor() {
+    conBadgeSoon();
     if (rt && rt.box === $("#e-stage")) { stopRun(false); editor.dataset.run = "0"; }
     $("#e-name").textContent = proj.nome;
     editor.dataset.ori = proj.orientacao === "vertical" ? "v" : "h";
@@ -1729,7 +1868,11 @@
     renderWs();
   }
   $("#e-back").addEventListener("click", function () { if (lesson) { endLesson(false); return; } stopRun(true); editor.dataset.run = "0"; saveNow(); closePanels(); renderProjects(); show("projects"); });
-  $("#e-flag").addEventListener("click", function () { editor.dataset.run = "1"; startRun($("#e-stage")); beep(740, 0.1); });
+  $("#e-flag").addEventListener("click", function () {
+    editor.dataset.run = "1"; startRun($("#e-stage")); beep(740, 0.1);
+    var ne = lint().filter(function (x) { return x.lv === "erro"; }).length;
+    if (ne) toast("Console: " + ne + (ne > 1 ? " erros" : " erro") + " no projeto. Toque em >_ para ver.");
+  });
   $("#e-stop").addEventListener("click", function () { stopRun(true); editor.dataset.run = "0"; beep(330, 0.1); });
 
   /* ---------- palco: segurar e arrastar objetos ---------- */
@@ -1795,19 +1938,32 @@
     var op = (st.tr ? 1 - st.tr / 100 : 1) * (st.frozen ? 0.45 : 1); st.el.style.opacity = op === 1 ? "" : String(op);
   }
   function animFind(st, name) { var k = norm(name), r = null; (st.o.anims || []).forEach(function (a) { if (norm(a.nome) === k) r = a; }); return r; }
-  function animStart(st, a, loop, fps) {
-    var idx = []; a.frames.forEach(function (id) { st.o.fantasias.forEach(function (c, i) { if (c.id === id) idx.push(i); }); });
-    if (!idx.length) return false;
-    st.anim = { a: a, idx: idx, i: 0, loop: loop, fps: fps || a.fps || 8, t: performance.now(), done: false };
-    setCostume(st, idx[0], true); st.anim = st.anim; return true;
+  function animIdx(st, a) { var idx = []; a.frames.forEach(function (id) { st.o.fantasias.forEach(function (c, i) { if (c.id === id) idx.push(i); }); }); return idx; }
+  /* modo "loop": repete sem parar · modo "trig": só enquanto o bloco continua sendo executado */
+  function animPlay(st, a, mode) {
+    var now = performance.now(), cur = st.anim;
+    if (cur && cur.a === a) { if (mode === "trig") { if (cur.trig) cur.last = now; } else { cur.trig = false; st.base = a; } return true; }
+    var idx = animIdx(st, a); if (!idx.length) return false;
+    st.anim = { a: a, idx: idx, i: 0, fps: a.fps || 8, loop: a.loop !== false, t: now, trig: mode === "trig", last: now };
+    if (mode !== "trig") st.base = a;
+    setCostume(st, idx[0], true); return true;
+  }
+  /* volta para a animação parada: a de repetição atual ou, se não houver, a primeira do objeto */
+  function animIdle(st, forceFirst) {
+    st.anim = null; var a = (!forceFirst && st.base) || (st.o.anims || [])[0];
+    if (forceFirst) st.base = null;
+    if (a && animPlay(st, a, "loop")) { if (forceFirst) st.base = null; return; }
+    if (st.o.fantasias.length) setCostume(st, 0, true);
   }
   function animStep(now) {
     Object.keys(rt.st).forEach(function (id) {
-      var st = rt.st[id], an = st && st.anim; if (!an || an.done) return;
+      var st = rt.st[id], an = st && st.anim; if (!an) return;
+      if (an.trig && now - an.last > 150) { animIdle(st); return; }
       var dt = 1000 / Math.max(0.5, Math.min(60, an.fps)), guard = 0;
       while (now - an.t >= dt && guard++ < 10) {
-        an.t += dt; an.i++;
-        if (an.i >= an.idx.length) { if (an.loop) an.i = 0; else { an.i = an.idx.length - 1; an.done = true; break; } }
+        an.t += dt;
+        if (an.i + 1 >= an.idx.length && !an.loop) { an.t = now; break; }
+        an.i = (an.i + 1) % an.idx.length;
         setCostume(st, an.idx[an.i], true);
       }
       if (guard >= 10) an.t = now;
@@ -1833,7 +1989,7 @@
     var id = forceId || (src.o.id + "#" + (++rt.cloneN));
     var el = src.el.cloneNode(true); el.dataset.oid = id;
     rt.box.insertBefore(el, $(".stxt, .hud, .trans, .sn", rt.box));
-    var q = { id: id, o: src.o, el: el, x: src.x, y: src.y, k: src.k, vis: src.vis, held: false, col: {}, fi: src.fi, ar: src.ar || 1, ctype: src.ctype, vy: 0, frozen: src.frozen, anim: null, tr: src.tr || 0, data: JSON.parse(JSON.stringify(src.data || {})), fix: !!src.fix, isClone: true };
+    var q = { id: id, o: src.o, el: el, x: src.x, y: src.y, k: src.k, vis: src.vis, held: false, col: {}, fi: src.fi, ar: src.ar || 1, ctype: src.ctype, vy: 0, frozen: src.frozen, anim: null, base: null, tr: src.tr || 0, data: JSON.parse(JSON.stringify(src.data || {})), fix: !!src.fix, isClone: true };
     rt.st[id] = q; paint(q); return q;
   }
   function killSt(st) {
@@ -2011,6 +2167,7 @@
   }
   function startRun(box) {
     stopRun(false);
+    conRun = [];
     rt = { box: box, raf: 0, vars: {}, goto: null, lists: {}, vol: null, st: {}, threads: [], hudKeys: [], hudNames: {}, scene: null, sounds: [], texts: {}, fs: 0, t0: performance.now() };
     preloadAudios(); preloadFonts();
     initScene(curScene());
@@ -2079,7 +2236,7 @@
   function hasSave() { try { return !!localStorage.getItem(saveKey()); } catch (e) { return false; } }
   function saveGame() {
     var o = { v: 1, lists: JSON.parse(JSON.stringify(rt.lists)), cam: { x: rt.cam.x, y: rt.cam.y, follow: rt.cam.follow, ww: rt.cam.ww, hh: rt.cam.hh }, cloneN: rt.cloneN, scene: rt.scene.id, vars: JSON.parse(JSON.stringify(rt.vars)), hudKeys: rt.hudKeys.slice(), hudNames: JSON.parse(JSON.stringify(rt.hudNames)), t: (performance.now() - rt.t0) / 1000, objs: {}, texts: {}, threads: [] };
-    Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; o.objs[id] = { x: q.x, y: q.y, k: q.k, vis: q.vis, fi: q.fi, col: q.col, ct: q.ctype, vy: q.vy, tr: q.tr, fix: q.fix, data: q.data, an: q.anim && !q.anim.done ? { id: q.anim.a.id, loop: q.anim.loop, i: q.anim.i, fps: q.anim.fps } : null, cl: q.isClone ? q.o.id : null }; });
+    Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; o.objs[id] = { x: q.x, y: q.y, k: q.k, vis: q.vis, fi: q.fi, col: q.col, ct: q.ctype, vy: q.vy, tr: q.tr, fix: q.fix, data: q.data, an: q.anim ? { id: q.anim.a.id, trig: !!q.anim.trig, i: q.anim.i } : null, base: q.base ? q.base.id : null, cl: q.isClone ? q.o.id : null }; });
     Object.keys(rt.texts).forEach(function (id) { var t = rt.texts[id]; o.texts[id] = { raw: t.raw, l: t.el.style.left, tp: t.el.style.top }; });
     rt.threads.forEach(function (th) {
       if (th.done || th.press) return;
@@ -2101,7 +2258,8 @@
     rt.vars = o.vars || {}; rt.hudKeys = o.hudKeys || []; rt.hudNames = o.hudNames || {}; rt.t0 = performance.now() - (o.t || 0) * 1000; rt.fs = 0;
     Object.keys(o.objs || {}).forEach(function (id) {
       var q = rt.st[id], d = o.objs[id]; if (!q) return;
-      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.an) { var aa = (q.o.anims || []).filter(function (x) { return x.id === d.an.id; })[0]; if (aa && animStart(q, aa, !!d.an.loop, d.an.fps)) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } } paint(q);
+      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.base) q.base = (q.o.anims || []).filter(function (x) { return x.id === d.base; })[0] || null;
+        if (d.an) { var aa = (q.o.anims || []).filter(function (x) { return x.id === d.an.id; })[0]; if (aa && animPlay(q, aa, d.an.trig ? "trig" : "loop")) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } } paint(q);
     });
     Object.keys(o.texts || {}).forEach(function (id) {
       var q = rt.st[id], d = o.texts[id]; if (!q) return;
@@ -2168,7 +2326,7 @@
     for (var i = 0; i < rt.threads.length; i++) {
       var t = rt.threads[i];
       if (t.done || t.st.dead || t.wake > now) continue;
-      var r = t.g.next();
+      var r; try { r = t.g.next(); } catch (err) { conLog("erro", "Erro ao executar um bloco de '" + t.st.o.nome + "': " + (err && err.message || err), "Confira as fórmulas e os nomes usados nos blocos deste objeto.", t.st.o.nome); t.done = true; continue; }
       if (rt.goto != null && gotoScene()) return;
       if (rt.load && doLoad()) return;
       if (r.done) t.done = true; else t.wake = r.value > 0 ? now + r.value : 0;
@@ -2195,7 +2353,7 @@
         case "fantasia":
           var fv = String(val(b, 0)), cs = st.o.fantasias, ni = -1;
           if (fv === "__next") ni = (st.fi + 1) % cs.length; else cs.forEach(function (c, ci) { if (norm(c.nome) === norm(fv)) ni = ci; });
-          if (ni >= 0) setCostume(st, ni);
+          if (ni >= 0) setCostume(st, ni); else conLog("aviso", "A imagem '" + fv + "' não existe em '" + st.o.nome + "'.", "Escolha uma imagem da lista do bloco.", st.o.nome);
           break;
         case "som": playSound(val(b, 0)); break;
         case "parasom": stopSounds(); break;
@@ -2217,14 +2375,9 @@
           th.path[d].loop = true;
           while (rsd || !cond(st, b)) { yield* exec(st, n.body, th, d + 1, rsd); rsd = null; th.path.length = d + 1; yield 0; }
           break;
-        case "animdef": var ad = animFind(st, String(val(b, 0))); if (ad) animStart(st, ad, true); yield 0; break;
-        case "animtocar":
-          var at = animFind(st, String(val(b, 0)));
-          if (at && animStart(st, at, false)) { var ah = st.anim; yield 0; while (st.anim === ah && !ah.done && !st.dead) yield 0; if (st.anim === ah && ah.done) { /* termina no último quadro */ } }
-          else yield 0;
-          break;
-        case "animpara": st.anim = null; yield 0; break;
-        case "animvel": if (st.anim) st.anim.fps = Math.max(0.5, Math.min(60, num(b, 0))); yield 0; break;
+        case "animloop": var ad = animFind(st, String(val(b, 0))); if (ad) animPlay(st, ad, "loop"); else conLog("aviso", "Animação '" + val(b, 0) + "' não encontrada.", "Toque em 'animações' no bloco e crie ou escolha uma animação.", st.o.nome); yield 0; break;
+        case "animacionar": var at = animFind(st, String(val(b, 0))); if (at) animPlay(st, at, "trig"); else conLog("aviso", "Animação '" + val(b, 0) + "' não encontrada.", "Toque em 'animações' no bloco e crie ou escolha uma animação.", st.o.nome); yield 0; break;
+        case "animpara": animIdle(st, true); yield 0; break;
         case "trdef": st.tr = pct(num(b, 0)); paint(st); yield 0; break;
         case "trmud": st.tr = pct((st.tr || 0) + num(b, 0)); paint(st); yield 0; break;
         case "trfade":
@@ -2237,16 +2390,16 @@
           for (var pi = 0; pi < pn; pi++) { st.tr = 100; paint(st); yield 150; st.tr = pfr; paint(st); yield 150; }
           break;
         case "volmud": rt.vol = pct((rt.vol == null ? 100 : rt.vol) + num(b, 0)); rt.sounds.forEach(function (a) { try { a.volume = rt.vol / 100; } catch (e) {} }); break;
-        case "irobj": var gto = findSt(String(val(b, 0))); if (gto) { st.x = gto.x; st.y = gto.y; paint(st); } yield 0; break;
-        case "camseguir": var cft = String(val(b, 0)) ? findSt(String(val(b, 0))) : st; if (cft) { rt.cam.follow = cft.id; rt.cam.snap = true; } break;
+        case "irobj": var gto = findSt(String(val(b, 0))); if (gto) { st.x = gto.x; st.y = gto.y; paint(st); } else conLog("aviso", "Não encontrei o objeto '" + val(b, 0) + "' para ir até ele.", "Escolha um objeto que exista nesta cena.", st.o.nome); yield 0; break;
+        case "camseguir": var cft = String(val(b, 0)) ? findSt(String(val(b, 0))) : st; if (cft) { rt.cam.follow = cft.id; rt.cam.snap = true; } else conLog("aviso", "A câmera não achou o objeto '" + val(b, 0) + "' para seguir.", "Escolha um objeto que exista nesta cena.", st.o.nome); break;
         case "campara": rt.cam.follow = null; break;
         case "camdef": rt.cam.follow = null; rt.cam.x = num(b, 0); rt.cam.y = num(b, 1); clampCam(rt.cam); paintAll(); break;
         case "cammov": rt.cam.follow = null; rt.cam.x += num(b, 0); rt.cam.y += num(b, 1); clampCam(rt.cam); paintAll(); break;
         case "fase": rt.cam.ww = Math.max(1, num(b, 0)); rt.cam.hh = Math.max(1, num(b, 1)); clampCam(rt.cam); break;
         case "fixar": st.fix = true; paint(st); break;
         case "soltatela": st.fix = false; paint(st); break;
-        case "clonar": var cq = mkClone(st); if (cq) fire("nascer", undefined, cq.id); yield 0; break;
-        case "clonaobj": var csrc = String(val(b, 0)) ? findSt(String(val(b, 0))) : null; var cq2 = csrc ? mkClone(csrc) : null; if (cq2) fire("nascer", undefined, cq2.id); yield 0; break;
+        case "clonar": var cq = mkClone(st); if (cq) fire("nascer", undefined, cq.id); else conLog("aviso", "Limite de 200 cópias atingido: nenhuma cópia nova foi criada.", "Apague cópias com 'Apagar esta cópia' ou espere um pouco entre uma cópia e outra.", st.o.nome); yield 0; break;
+        case "clonaobj": var csrc = String(val(b, 0)) ? findSt(String(val(b, 0))) : null; var cq2 = csrc ? mkClone(csrc) : null; if (cq2) fire("nascer", undefined, cq2.id); else if (!csrc) conLog("aviso", "Não encontrei o objeto '" + val(b, 0) + "' para copiar.", "Escolha um objeto que exista nesta cena.", st.o.nome); else conLog("aviso", "Limite de 200 cópias atingido: nenhuma cópia nova foi criada.", "Apague cópias com 'Apagar esta cópia'.", st.o.nome); yield 0; break;
         case "apaga": if (st.isClone) killSt(st); yield 0; return;
         case "apagatodas": var ak = norm(val(b, 0)); Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; if (q && q.isClone && norm(q.o.nome) === ak) killSt(q); }); break;
         case "criadado": st.data[norm(val(b, 0))] = 0; break;
@@ -2638,7 +2791,8 @@
       info = { from: "ws", si: si, bi: bi, ox: st.x, oy: st.y, blocks: JSON.parse(JSON.stringify(st.blocks.slice(bi, sliceEnd(st.blocks, bi)))) };
     }
     pending = { id: e.pointerId, x0: e.clientX, y0: e.clientY, offX: e.clientX - r.left, offY: e.clientY - r.top, info: info, inPal: inPal, touch: e.pointerType === "touch" };
-    clearTimeout(lpTimer);
+    clearTimeout(lpTimer); clearTimeout(tipT);
+    if (inPal) { var tpid = e.pointerId, tk = b.dataset.k; tipT = setTimeout(function () { if (pending && pending.id === tpid && !drag) showTip(tk); }, 260); }
     if (inWs && !b.classList.contains("hat") || inWs) {
       var pid = e.pointerId, lsi = info.si, lbi = info.bi;
       lpTimer = setTimeout(function () { if (pending && !drag && pending.id === pid) { pending = null; showBmenu(b, lsi, lbi); } }, 480);
@@ -2653,12 +2807,13 @@
     if (drag) moveDrag(e);
   });
   document.addEventListener("pointerup", function (e) {
-    clearTimeout(lpTimer);
+    clearTimeout(lpTimer); hideTip();
     if (drag) finishDrag(e);
     else if (pending && e.pointerId === pending.id && pending.inPal) tapAdd(pending.info);
     pending = null;
   });
   document.addEventListener("pointercancel", function (e) {
+    hideTip();
     if (drag) finishDrag(e);
     pending = null;
   });
@@ -2671,6 +2826,7 @@
     document.body.appendChild(g);
     drag = { ghost: g, info: info, offX: pending.offX, offY: pending.offY, removedStack: false };
     try { document.body.setPointerCapture(e.pointerId); } catch (err) {}
+    if (info.from === "pal") showTip(info.blocks[0].k);
     if (info.from === "ws") {
       var stacks = curObj().stacks, st = stacks[info.si];
       st.blocks.splice(info.bi, info.blocks.length);
@@ -2708,6 +2864,7 @@
     showDrop(e);
     drag.ghost.style.left = (e.clientX - drag.offX) + "px";
     drag.ghost.style.top = (e.clientY - drag.offY) + "px";
+    placeTip(drag.ghost.getBoundingClientRect());
     $("#palette").classList.toggle("trash", drag.info.from === "ws" && palOpen && overTrash(e));
   }
   function finishDrag(e) {
@@ -2715,7 +2872,7 @@
     var gx = e.clientX - drag.offX, gy = e.clientY - drag.offY;
     var inside = e.clientX >= wr.left && e.clientX <= wr.right && e.clientY >= wr.top && e.clientY <= wr.bottom;
     var trash = info.from === "ws" && overTrash(e);
-    drag.ghost.remove(); $("#dropline").hidden = true;
+    drag.ghost.remove(); $("#dropline").hidden = true; hideTip();
     $("#palette").classList.remove("trash"); $("#trash2").classList.remove("on");
     var placed = false, first = DEF[info.blocks[0].k];
     if (trash) { toast("Bloco apagado"); beep(260, 0.12); }
@@ -2895,7 +3052,7 @@
     $("#o-name").value = cfg.def; $("#o-name-err").textContent = ""; $("#o-name").removeAttribute("aria-invalid");
     dObj.hidden = false; $("#o-name").focus(); $("#o-name").select();
   }
-  function finishSrc(name, img, px) { var c = srcCfg; dObj.hidden = true; srcCfg = null; if (c) c.finish(name, img, px); }
+  function finishSrc(name, img, px, ar) { var c = srcCfg; dObj.hidden = true; srcCfg = null; if (c) c.finish(name, img, px, ar); }
   function openObj() {
     var n = curScene().objects.length + 1; while (nameTaken("Objeto " + n, -1)) n++;
     askSource({ title: "Novo objeto", label: "Nome do objeto", hint: "O nome identifica o objeto, como um ID. Depois escolha de onde vem a imagem.",
@@ -2914,8 +3071,8 @@
     if (msg) { $("#o-name-err").textContent = msg; el.setAttribute("aria-invalid", "true"); el.focus(); beep(200, 0.15); return null; }
     return name;
   }
-  function addObject(name, img, px) {
-    var s = curScene(), o = newObject(s.objects.length + 1, false, name, Math.max(0, s.objects.length - 1), img, px);
+  function addObject(name, img, px, ar) {
+    var s = curScene(), o = newObject(s.objects.length + 1, false, name, Math.max(0, s.objects.length - 1), img, px, ar);
     s.objects.push(o); proj.objIdx = s.objects.length - 1;
     saveNow(); renderEditor(); closePanels(true); scrim.classList.remove("on");
     toast("Segure o objeto no palco e arraste para posicionar"); beep(700, 0.1);
@@ -2934,9 +3091,10 @@
   });
   $("#o-file").addEventListener("change", function (e) {
     var f = e.target.files && e.target.files[0]; if (!f) return;
-    fitImage(f, function (c) {
-      if (!c) { $("#o-name-err").textContent = "Não consegui abrir essa imagem."; return; }
-      finishSrc(pendName, c.toDataURL("image/png"), !!c.px);
+    readOriginal(f, function (r) {
+      if (!r) { $("#o-name-err").textContent = "Não consegui abrir essa imagem."; return; }
+      if (r.reduced) toast("Imagem enorme: reduzida só o necessário para caber na memória");
+      finishSrc(pendName, r.url, r.px, r.ar);
     });
   });
 
@@ -2993,37 +3151,211 @@
     openHit(curObj());
   });
 
+
+  /* ---------- console ---------- */
+  var conRun = [], dCon = $("#d-con"), conT = 0, conOpener = null;
+  function conLog(lv, msg, fix, obj) {
+    if (PLAYER) return;
+    for (var i = 0; i < conRun.length; i++) if (conRun[i].msg === msg && conRun[i].obj === obj) { conRun[i].n++; return; }
+    if (conRun.length < 60) { conRun.push({ lv: lv, msg: msg, fix: fix, obj: obj, n: 1 }); conBadgeSoon(); }
+  }
+  function slotsOf(b) {
+    var def = DEF[b.k], out = [], vi = 0; if (!def || !def.t) return out;
+    def.t.split(/(\{[a-z]\})/).forEach(function (p) {
+      var m = /^\{([a-z])\}$/.exec(p); if (!m || m[1] === "h") return;
+      var v = b.v && b.v[vi] != null ? b.v[vi] : (def.d || [])[vi];
+      out.push({ kind: m[1], v: v == null ? "" : v }); vi++;
+    });
+    return out;
+  }
+  function blkName(b) {
+    var d = DEF[b.k]; if (!d) return b.k;
+    var t = d.t.split("{")[0].trim().replace(/(\s+(por|para|com|em|de|a|ao|até|do|da|na|no|à))+$/i, "").trim();
+    return t || d.t.replace(/\s*\{[a-z]\}/g, "").trim();
+  }
+  function lint() {
+    var out = [], dyn = dominant(), conf = conflictSet(), declared = {}, sends = {}, recvs = {}, anyFlag = false, anyFase = false, anyCam = false, anyBlocks = false;
+    (proj.vars || []).forEach(function (n) { declared[norm(n)] = 1; });
+    var scNames = {}; proj.scenes.forEach(function (s2) { scNames[norm(s2.nome)] = 1; });
+    function add(lv, sc, o, msg, fix) { out.push({ lv: lv, si: Math.max(0, proj.scenes.indexOf(sc)), oi: o ? sc.objects.indexOf(o) : -1, obj: o ? o.nome : "", scene: sc ? sc.nome : "", msg: msg, fix: fix }); }
+    proj.scenes.forEach(function (sc) { sc.objects.forEach(function (o) { o.stacks.forEach(function (stk) { stk.blocks.forEach(function (b) {
+      anyBlocks = true; var sl = slotsOf(b);
+      if (b.k === "criavar" && sl[0]) declared[norm(sl[0].v)] = 1;
+      if (b.k === "bandeira") anyFlag = true;
+      if (b.k === "fase") anyFase = true;
+      if (b.k === "camseguir" || b.k === "camdef" || b.k === "cammov") anyCam = true;
+      if (b.k === "envia" && sl[0]) sends[norm(sl[0].v)] = sl[0].v;
+      if (b.k === "recebe" && sl[0]) recvs[norm(sl[0].v)] = sl[0].v;
+    }); }); }); });
+    proj.scenes.forEach(function (sc) {
+      var names = {}, hasStatic = false, plats = [], hasClone = false, hasNasc = false;
+      sc.objects.forEach(function (o) { names[norm(o.nome)] = 1; });
+      sc.objects.forEach(function (o) {
+        var cols = colBlocks(o), hasPlat = cols.some(function (b) { return b.v[0] === "plataforma"; });
+        cols.forEach(function (b) {
+          if (b.v[0] === "estatico") hasStatic = true;
+          if (b.v[0] === "plataforma" && plats.indexOf(o) < 0) plats.push(o);
+          if (conf.has(b)) {
+            var owner = null; allCol().forEach(function (x) { if (!owner && x.b.v[0] === dyn) owner = x.o; });
+            add("erro", sc, o, "'" + o.nome + "' usa colisão '" + colLabel(b.v[0]) + "', mas o jogo já usa '" + colLabel(dyn) + "'" + (owner ? " (em '" + owner.nome + "')" : "") + ". Os dois tipos dinâmicos não funcionam juntos, então este objeto fica parado.", "Troque o tipo deste bloco para '" + colLabel(dyn) + "', ou mude os outros objetos para '" + colLabel(b.v[0]) + "'.");
+          }
+        });
+        if (!o.fixo && !o.stacks.length) add("dica", sc, o, "'" + o.nome + "' ainda não tem blocos. Ele aparece, mas fica parado.", "Arraste um bloco de Eventos (como 'Ao tocar a bandeira verde') e monte o comportamento dele.");
+        (o.anims || []).forEach(function (a) {
+          var used = o.stacks.some(function (stk) { return stk.blocks.some(function (b) { return (b.k === "animloop" || b.k === "animacionar") && norm(b.v[0]) === norm(a.nome); }); });
+          if (!used && (o.anims[0] !== a)) add("dica", sc, o, "A animação '" + a.nome + "' foi criada, mas nenhum bloco a usa.", "Use 'Acionar animação' ou 'Animação em repetição' e escolha '" + a.nome + "'.");
+        });
+        o.stacks.forEach(function (stk) {
+          var bl = stk.blocks; if (!bl.length) return;
+          var first = DEF[bl[0].k], depth = 0, hasLoop = bl.some(function (b) { return b.k === "sempre" || b.k === "repetir" || b.k === "ate" || b.k === "esperaate"; });
+          if (!first || !first.hat) add("aviso", sc, o, "Um grupo de blocos de '" + o.nome + "' não começa com um bloco de Eventos, então nunca vai rodar.", "Encaixe um bloco de Eventos (como 'Ao tocar a bandeira verde') no topo do grupo.");
+          bl.forEach(function (b, i) {
+            var def = DEF[b.k]; if (!def) return;
+            var sl = slotsOf(b), nm = blkName(b);
+            if (b.k === "clonar" || b.k === "clonaobj") hasClone = true;
+            if (b.k === "nascer") hasNasc = true;
+            sl.forEach(function (x) {
+              var v = String(x.v == null ? "" : x.v), k = x.kind;
+              if (k === "o") {
+                if (!v.trim()) add("erro", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' está sem objeto escolhido.", "Toque no campo do bloco e escolha um objeto da lista.");
+                else if (!names[norm(v)]) add("erro", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' usa o objeto '" + v + "', que não existe nesta cena.", "Escolha outro objeto na lista do bloco, ou crie um objeto com esse nome.");
+              } else if (k === "q") {
+                if (v && !names[norm(v)]) add("erro", sc, o, "A câmera de '" + o.nome + "' deveria seguir '" + v + "', que não existe nesta cena.", "Escolha um objeto da lista, ou 'este objeto'.");
+              } else if (k === "s") {
+                if (!scNames[norm(v)]) add("erro", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' vai para a cena '" + v + "', que não existe.", "Escolha uma cena da lista do bloco.");
+              } else if (k === "a") {
+                if (!v) add("aviso", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' está sem som escolhido.", "Toque no campo do bloco e escolha ou adicione um áudio.");
+                else if (!findAud(v)) add("erro", sc, o, "O som '" + v + "' do bloco '" + nm + "' de '" + o.nome + "' não está na lista de áudios.", "Toque no campo do bloco e escolha ou adicione o arquivo de áudio de novo.");
+              } else if (k === "f") {
+                if (v && v !== "__next" && !o.fantasias.some(function (c) { return norm(c.nome) === norm(v); })) add("aviso", sc, o, "'" + o.nome + "' não tem uma imagem chamada '" + v + "'.", "Escolha uma imagem da lista do bloco.");
+              } else if (k === "m") {
+                if (!v) add("aviso", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' está sem animação escolhida.", "Toque em 'animações' no bloco, crie uma animação e escolha-a na lista.");
+                else if (!(o.anims || []).some(function (a) { return norm(a.nome) === norm(v); })) add("erro", sc, o, "A animação '" + v + "' do bloco '" + nm + "' não existe em '" + o.nome + "'.", "Escolha outra animação na lista do bloco.");
+              } else if (k === "t" && (b.k === "defvar" || b.k === "somvar" || b.k === "mostvar")) {
+                if (v && !declared[norm(v)]) add("aviso", sc, o, "A variável '" + v + "' é usada em '" + o.nome + "', mas nenhum bloco 'Criar variável' a cria.", "Coloque 'Criar variável " + v + "' no começo do jogo, logo abaixo de 'Ao tocar a bandeira verde'.");
+              } else if (k === "n") {
+                var re = /\b(tocando|dado_de|copias)\(\s*"([^"]*)"/g, m;
+                while ((m = re.exec(v))) {
+                  if (m[1] === "tocando" && norm(m[2]) === "borda") continue;
+                  if (!names[norm(m[2])]) add("erro", sc, o, "Uma fórmula do bloco '" + nm + "' de '" + o.nome + "' usa o objeto '" + m[2] + "', que não existe nesta cena.", "Corrija o nome na fórmula ou crie um objeto com esse nome.");
+                }
+              }
+            });
+            if (b.k === "pular" && !hasPlat) add("aviso", sc, o, "'" + o.nome + "' usa 'Pular com força', mas não tem colisão 'dinâmico plataforma'. O pulo não vai acontecer.", "No começo do script, adicione 'Adicionar tipo de colisão' com 'dinâmico plataforma'.");
+            if (b.k === "trdef" && sl[0] && /^-?\d+(\.\d+)?$/.test(String(sl[0].v)) && (+sl[0].v < 0 || +sl[0].v > 100)) add("dica", sc, o, "A transparência de '" + o.nome + "' vai de 0 a 100; o valor " + sl[0].v + " será limitado.", "Use um número entre 0 (visível) e 100 (invisível).");
+            if (b.k === "repetir" && sl[0] && /^-?\d+(\.\d+)?$/.test(String(sl[0].v)) && +sl[0].v <= 0) add("aviso", sc, o, "Um 'Repetir' de '" + o.nome + "' está com " + sl[0].v + " vezes, então não roda nunca.", "Use um número maior que zero.");
+            if (b.k === "apaga" && (!first || first.hat !== true || bl[0].k !== "nascer") && !bl.some(function (x) { return x.k === "nascer"; })) add("dica", sc, o, "'Apagar esta cópia' só apaga cópias. No objeto original, ele não faz nada.", "Use este bloco em scripts que rodam nas cópias, como 'Ao nascer como cópia'.");
+            if (b.k === "sempre" || b.k === "repetir" || b.k === "ate" || b.k === "se" || b.k === "sesenao") {
+              var inner = bl.slice(i + 1, sliceEnd(bl, i + 1));
+              if (!inner.length) add(b.k === "sempre" ? "aviso" : "dica", sc, o, "Um '" + nm + "' de '" + o.nome + "' está vazio.", "Coloque blocos dentro dele, antes do Fim, ou apague-o.");
+              if ((b.k === "sempre" || b.k === "repetir" || b.k === "ate") && inner.some(function (x) { return x.k === "clonar" || x.k === "clonaobj"; }) && !inner.some(function (x) { return x.k === "esperar" || x.k === "esperaate"; })) add("aviso", sc, o, "Um '" + nm + "' de '" + o.nome + "' cria cópias sem esperar. Em poucos segundos ele chega ao limite de 200 cópias e o jogo pode ficar pesado.", "Coloque 'Esperar 1 segundos' dentro do '" + nm + "', depois de criar a cópia.");
+              if ((b.k === "se" || b.k === "sesenao") && depth === 0 && bl[0].k === "bandeira" && !hasLoop) add("dica", sc, o, "Um 'Se' de '" + o.nome + "' confere a condição só uma vez, quando o jogo começa.", "Para conferir o tempo todo, coloque o Se dentro de um 'Sempre'.");
+            }
+            if (def.end && bl[i + 1] && bl[i + 1].k !== "fim" && bl[i + 1].k !== "senao") add("aviso", sc, o, "Os blocos depois de '" + nm + "' em '" + o.nome + "' nunca rodam.", "Mova esses blocos para antes de '" + nm + "'.");
+            if (CONT[b.k]) depth++;
+            if (b.k === "fim") depth--;
+          });
+        });
+      });
+      if (hasNasc && !hasClone) { var no = sc.objects.filter(function (o) { return o.stacks.some(function (stk) { return stk.blocks.some(function (b) { return b.k === "nascer"; }); }); })[0]; if (no) add("dica", sc, no, "Há um 'Ao nascer como cópia', mas nenhum bloco cria cópias nesta cena.", "Use 'Criar cópia deste objeto' ou 'Criar cópia de' para ele rodar.");
+      }
+      if (plats.length && !hasStatic) add("dica", sc, plats[0], "Há um objeto de plataforma, mas nenhum objeto estático para ele pisar. Ele vai cair para fora da tela.", "Crie um chão e adicione nele 'Adicionar tipo de colisão' com 'estático'.");
+    });
+    var sc0 = proj.scenes[0];
+    if (!anyBlocks) add("dica", sc0, null, "O projeto ainda não tem blocos.", "Abra a barra de blocos e arraste 'Ao tocar a bandeira verde' para começar.");
+    else if (!anyFlag) add("aviso", sc0, null, "Nenhum bloco 'Ao tocar a bandeira verde' foi usado. Nada começa sozinho quando o jogo abre.", "Adicione esse bloco no topo do primeiro script do jogo.");
+    if (anyCam && !anyFase) add("dica", sc0, null, "A câmera é usada, mas o tamanho da fase não foi definido, então ela pode mostrar espaço vazio.", "Use 'Definir tamanho da fase' no começo do jogo.");
+    Object.keys(sends).forEach(function (k) { if (!recvs[k]) add("dica", sc0, null, "A mensagem '" + sends[k] + "' é enviada, mas ninguém a recebe.", "Adicione 'Ao receber a mensagem " + sends[k] + "' em algum objeto."); });
+    Object.keys(recvs).forEach(function (k) { if (!sends[k]) add("dica", sc0, null, "O objeto espera a mensagem '" + recvs[k] + "', mas nenhum bloco a envia.", "Use 'Enviar mensagem " + recvs[k] + "' em algum script."); });
+    return out;
+  }
+  function conItem(x, withGo) {
+    var multi = proj.scenes.length > 1, who = x.obj ? esc(x.obj) + (multi ? " (" + esc(x.scene) + ")" : "") + ": " : "";
+    var go = withGo && x.oi >= 0;
+    return '<li class="cit lv-' + x.lv + (go ? " go" : "") + '"' + (go ? ' role="button" tabindex="0" data-si="' + x.si + '" data-oi="' + x.oi + '"' : "") + '><p><strong>' + who + '</strong>' + esc(x.msg) + (x.n > 1 ? " (" + x.n + "x)" : "") + '</p>' +
+      (x.fix ? '<p class="fx">' + esc(x.fix) + '</p>' : "") + '</li>';
+  }
+  function renderCon() {
+    var L = lint().concat(conRun), ord = { erro: 0, aviso: 1, dica: 2 }, n = { erro: 0, aviso: 0, dica: 0 };
+    L.sort(function (a, b) { return ord[a.lv] - ord[b.lv]; }); L.forEach(function (x) { n[x.lv]++; });
+    var parts = []; if (n.erro) parts.push(n.erro + (n.erro > 1 ? " erros" : " erro")); if (n.aviso) parts.push(n.aviso + (n.aviso > 1 ? " avisos" : " aviso")); if (n.dica) parts.push(n.dica + (n.dica > 1 ? " dicas" : " dica"));
+    $("#con-sum").textContent = parts.length ? parts.join(" · ") + ". Toque em um item para ir ao objeto." : "Tudo certo por aqui.";
+    $("#con-list").innerHTML = L.map(function (x) { return conItem(x, true); }).join("");
+  }
+  function conBadge() {
+    if (PLAYER || !proj || $("#s-editor").hidden) return;
+    var L = lint(), e = 0, w = 0;
+    L.concat(conRun).forEach(function (x) { if (x.lv === "erro") e++; else if (x.lv === "aviso") w++; });
+    var bd = $("#e-conn"), t = e || w; bd.hidden = !t; bd.textContent = t > 9 ? "9+" : String(t); bd.className = "cbadge " + (e ? "er" : "wn");
+  }
+  function conBadgeSoon() { clearTimeout(conT); conT = setTimeout(function () { try { conBadge(); } catch (err) {} }, 400); }
+  function conOpen() { conOpener = document.activeElement; renderCon(); dCon.hidden = false; $("#con-close").focus(); }
+  function conClose() { dCon.hidden = true; if (conOpener && conOpener.focus && conOpener.isConnected) conOpener.focus(); }
+  $("#e-con").addEventListener("click", conOpen);
+  $("#con-close").addEventListener("click", conClose);
+  dCon.addEventListener("click", function (e) {
+    if (e.target === dCon) { conClose(); return; }
+    var g = e.target.closest(".go"); if (!g) return; conGo(g);
+  });
+  dCon.addEventListener("keydown", function (e) { var g = e.target.closest && e.target.closest(".go"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); conGo(g); } });
+  function conGo(g) { proj.sceneIdx = +g.dataset.si; proj.objIdx = +g.dataset.oi; conClose(); renderEditor(); save(); }
+
   /* ---------- animações ---------- */
-  var dAn = $("#d-ani"), anObj = null, anCur = null, anCtx = null, anOpener = null;
-  function anShow(edit) { $("#ani-list-v").hidden = edit; $("#ani-edit-v").hidden = !edit; $("#ani-title").textContent = edit ? "Animação" : "Animações de " + anObj.nome; }
+  var dAn = $("#d-ani"), anObj = null, anCur = null, anCtx = null, anOpener = null, anTimer = 0;
+  var SPD = { 4: "Lenta", 8: "Normal", 14: "Rápida" };
+  function anShow(edit) { $("#ani-list-v").hidden = edit; $("#ani-edit-v").hidden = !edit; $("#ani-title").textContent = edit ? "Animação" : "Animações de " + anObj.nome; if (!edit) { clearInterval(anTimer); anTimer = 0; } }
   function anRenderList() {
     var ob = anObj; anShow(false);
     $("#ani-list").innerHTML = (ob.anims || []).map(function (a, i) {
-      return '<li class="arow" data-i="' + i + '"><button class="thumb" type="button" aria-label="Editar ' + esc(a.nome) + '">' + (function () { var c = ob.fantasias.filter(function (f) { return f.id === a.frames[0]; })[0]; return c ? spriteC(ob, c) : ""; })() + '</button><span class="an">' + esc(a.nome) + '<small>' + a.frames.length + ' imagens · ' + a.fps + ' quadros/s</small></span><button class="rbtn aed" type="button" aria-label="Editar ' + esc(a.nome) + '">' + ICON_PEN + '</button></li>';
-    }).join("");
+      var c0 = ob.fantasias.filter(function (f) { return f.id === a.frames[0]; })[0];
+      return '<li class="arow" data-i="' + i + '"><button class="thumb" type="button" aria-label="Editar ' + esc(a.nome) + '">' + (c0 ? spriteC(ob, c0) : "") + '</button><span class="an">' + esc(a.nome) + '<small>' + a.frames.length + ' imagens · ' + (SPD[a.fps] || a.fps + " quadros/s") + (i === 0 ? " · parada" : "") + '</small></span><button class="rbtn aed" type="button" aria-label="Editar ' + esc(a.nome) + '">' + ICON_PEN + '</button></li>';
+    }).join("") || '<li class="arow"><span class="an"><small>Nenhuma animação ainda. Crie a primeira: ela será a animação parada.</small></span></li>';
   }
-  function anThumb(c, n) { return '<button class="thumb" type="button" data-id="' + esc(c.id) + '" aria-label="' + esc(c.nome) + '">' + spriteC(anObj, c) + (n ? '<span class="n">' + n + '</span>' : "") + '</button>'; }
+  function anPreview() {
+    clearInterval(anTimer); anTimer = 0;
+    var seq = anCur.frames.map(function (id) { return anObj.fantasias.filter(function (f) { return f.id === id; })[0]; }).filter(Boolean), pv = $("#ani-pv"), k = 0;
+    if (!seq.length) { pv.innerHTML = ""; return; }
+    function draw() { pv.innerHTML = spriteC(anObj, seq[k % seq.length]); k++; }
+    draw(); if (seq.length > 1) anTimer = setInterval(draw, 1000 / anCur.fps);
+  }
   function anRenderEdit() {
     var ob = anObj, a = anCur;
-    $("#ani-pool").innerHTML = ob.fantasias.map(function (c) { return anThumb(c, 0); }).join("");
-    $("#ani-seq").innerHTML = a.frames.map(function (id, i) { var c = ob.fantasias.filter(function (f) { return f.id === id; })[0]; return c ? anThumb(c, i + 1).replace('data-id="', 'data-pos="' + i + '" data-id="') : ""; }).join("");
-    $("#ani-prev").textContent = a.frames.length ? "Duração: " + (a.frames.length / Math.max(1, +$("#ani-fps").value || 8)).toFixed(2).replace(".", ",") + " s por volta" : "Toque nas imagens acima para montar a sequência.";
+    $("#ani-pool").innerHTML = ob.fantasias.map(function (c) {
+      var pos = a.frames.indexOf(c.id);
+      return '<button class="thumb" type="button" data-id="' + esc(c.id) + '" aria-pressed="' + (pos >= 0) + '" aria-label="' + esc(c.nome) + '">' + spriteC(ob, c) + (pos >= 0 ? '<span class="n">' + (pos + 1) + '</span>' : "") + '</button>';
+    }).join("");
+    $$("#ani-spd .btn").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.f === a.fps)); });
+    if (document.activeElement !== $("#ani-fps")) $("#ani-fps").value = a.fps; $("#ani-loop").checked = a.loop !== false;
     $("#ani-del").hidden = !a.isOld;
+    anPreview();
   }
   function anOpen(ob, ctx) { anObj = ob; anCtx = ctx || null; anOpener = document.activeElement; if (!ob.anims) ob.anims = []; anRenderList(); dAn.hidden = false; $("#ani-new").focus(); }
-  function anClose() { dAn.hidden = true; anObj = null; anCur = null; anCtx = null; if (anOpener && anOpener.focus && anOpener.isConnected) anOpener.focus(); }
-  function anEdit(a, isNew) { anCur = { id: a.id, nome: a.nome, fps: a.fps, frames: a.frames.slice(), isOld: !isNew }; $("#ani-name").value = a.nome; $("#ani-fps").value = a.fps; $("#ani-err").textContent = ""; anShow(true); anRenderEdit(); $("#ani-name").focus(); }
+  function anClose() { dAn.hidden = true; clearInterval(anTimer); anTimer = 0; anObj = null; anCur = null; anCtx = null; if (anOpener && anOpener.focus && anOpener.isConnected) anOpener.focus(); }
+  function anEdit(a, isNew, isFirst) {
+    anCur = { id: a.id, nome: a.nome, fps: a.fps, loop: a.loop !== false, frames: a.frames.slice(), isOld: !isNew };
+    $("#ani-adv").hidden = true; $("#ani-advb").setAttribute("aria-expanded", "false");
+    $("#ani-name").value = a.nome; $("#ani-err").textContent = "";
+    var idle = $("#ani-idle"); idle.checked = isFirst; idle.disabled = isFirst; idle.parentNode.hidden = !!(isNew && !anObj.anims.length);
+    anShow(true); anRenderEdit(); $("#ani-name").focus();
+  }
   $("#ani-new").addEventListener("click", function () {
-    var n = (anObj.anims.length || 0) + 1; while (anObj.anims.some(function (a) { return norm(a.nome) === norm("Animação " + n); })) n++;
-    anEdit({ id: uid(), nome: "Animação " + n, fps: 8, frames: [] }, true);
+    var n = anObj.anims.length + 1; while (anObj.anims.some(function (a) { return norm(a.nome) === norm("Animação " + n); })) n++;
+    anEdit({ id: uid(), nome: anObj.anims.length ? "Animação " + n : "parado", fps: 8, frames: [] }, true, !anObj.anims.length);
   });
   $("#ani-list").addEventListener("click", function (e) {
-    var li = e.target.closest(".arow"); if (!li) return;
-    var a = anObj.anims[+li.dataset.i]; if (a) anEdit(a, false);
+    var li = e.target.closest(".arow[data-i]"); if (!li) return;
+    var a = anObj.anims[+li.dataset.i]; if (a) anEdit(a, false, +li.dataset.i === 0);
   });
-  $("#ani-pool").addEventListener("click", function (e) { var b = e.target.closest(".thumb"); if (!b) return; if (anCur.frames.length < 60) anCur.frames.push(b.dataset.id); beep(600, 0.05); anRenderEdit(); });
-  $("#ani-seq").addEventListener("click", function (e) { var b = e.target.closest(".thumb"); if (!b) return; anCur.frames.splice(+b.dataset.pos, 1); anRenderEdit(); });
-  $("#ani-fps").addEventListener("input", anRenderEdit);
+  $("#ani-pool").addEventListener("click", function (e) {
+    var b = e.target.closest(".thumb"); if (!b) return;
+    var i = anCur.frames.indexOf(b.dataset.id);
+    if (i >= 0) anCur.frames.splice(i, 1); else anCur.frames.push(b.dataset.id);
+    beep(i >= 0 ? 420 : 600, 0.05); anRenderEdit();
+  });
+  $("#ani-advb").addEventListener("click", function () { var h = $("#ani-adv").hidden; $("#ani-adv").hidden = !h; this.setAttribute("aria-expanded", String(h)); });
+  $("#ani-fps").addEventListener("input", function () { var f = Math.round(+this.value); if (f >= 1 && f <= 60) { anCur.fps = f; $$("#ani-spd .btn").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.f === f)); }); anPreview(); } });
+  $("#ani-loop").addEventListener("change", function () { anCur.loop = this.checked; });
+  $("#ani-spd").addEventListener("click", function (e) { var b = e.target.closest(".btn"); if (!b) return; anCur.fps = +b.dataset.f; anRenderEdit(); });
   $("#ani-cancel").addEventListener("click", function () { anCur = null; anRenderList(); });
   $("#ani-del").addEventListener("click", function () {
     var id = anCur.id; anObj.anims = anObj.anims.filter(function (a) { return a.id !== id; }); anCur = null; save(); renderWs(); anRenderList();
@@ -3032,10 +3364,11 @@
     var nm = $("#ani-name").value.trim(), err = $("#ani-err");
     if (!nm) { err.textContent = "Dê um nome à animação."; return; }
     if (anObj.anims.some(function (a) { return a.id !== anCur.id && norm(a.nome) === norm(nm); })) { err.textContent = "Já existe uma animação com esse nome."; return; }
-    if (!anCur.frames.length) { err.textContent = "Escolha pelo menos uma imagem."; return; }
-    var fps = Math.max(1, Math.min(60, Math.round(+$("#ani-fps").value || 8))), old = anObj.anims.filter(function (a) { return a.id === anCur.id; })[0], oldName = old && old.nome;
-    if (old) { old.nome = nm; old.fps = fps; old.frames = anCur.frames.slice(); if (oldName !== nm) curObj().stacks.forEach(function (stk) { stk.blocks.forEach(function (bk) { if ((bk.k === "animdef" || bk.k === "animtocar") && bk.v[0] === oldName) bk.v[0] = nm; }); }); }
-    else anObj.anims.push({ id: anCur.id, nome: nm, fps: fps, frames: anCur.frames.slice() });
+    if (!anCur.frames.length) { err.textContent = "Toque em pelo menos uma imagem."; return; }
+    var old = anObj.anims.filter(function (a) { return a.id === anCur.id; })[0], oldName = old && old.nome, rec = old;
+    if (old) { old.nome = nm; old.fps = anCur.fps; old.loop = anCur.loop; old.frames = anCur.frames.slice(); if (oldName !== nm) anObj.stacks.forEach(function (stk) { stk.blocks.forEach(function (bk) { if ((bk.k === "animloop" || bk.k === "animacionar") && bk.v[0] === oldName) bk.v[0] = nm; }); }); }
+    else { rec = { id: anCur.id, nome: nm, fps: anCur.fps, loop: anCur.loop, frames: anCur.frames.slice() }; anObj.anims.push(rec); }
+    if ($("#ani-idle").checked && anObj.anims[0] !== rec) { anObj.anims.splice(anObj.anims.indexOf(rec), 1); anObj.anims.unshift(rec); }
     if (anCtx) { var bb = curObj().stacks[anCtx.si] && curObj().stacks[anCtx.si].blocks[anCtx.bi]; if (bb && !bb.v[0]) bb.v[0] = nm; }
     anCur = null; save(); renderWs(); anRenderList(); beep(700, 0.1);
   });
@@ -3069,6 +3402,40 @@
     };
     img.onerror = function () { URL.revokeObjectURL(url); cb(null); };
     img.src = url;
+  }
+  /* importa a imagem exatamente como veio (mesmos bytes, mesmo tamanho); só reduz se for grande demais para a memória do navegador */
+  function looksPixel(img, w, h) {
+    try {
+      var f = Math.min(256, Math.max(w, h)) / Math.max(w, h), cw = Math.max(1, Math.round(w * f)), ch = Math.max(1, Math.round(h * f));
+      var c = document.createElement("canvas"); c.width = cw; c.height = ch; var g = c.getContext("2d", { willReadFrequently: true });
+      g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0, cw, ch);
+      var d = g.getImageData(0, 0, cw, ch).data, seen = {}, cnt = 0;
+      for (var i = 0; i < d.length; i += 4) { var key = d[i + 3] < 16 ? 0 : ((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]) + 1; if (!seen[key]) { seen[key] = 1; if (++cnt > 96) return false; } }
+      return true;
+    } catch (e) { return false; }
+  }
+  function readOriginal(file, cb) {
+    if (!file || (file.type && file.type.indexOf("image/") !== 0)) { cb(null); return; }
+    var fr = new FileReader();
+    fr.onerror = function () { cb(null); };
+    fr.onload = function () {
+      var url = String(fr.result), img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || 300, h = img.naturalHeight || 300, px = (w <= 160 && h <= 160) || !!(proj && proj.filtro === "pixel") || looksPixel(img, w, h), red = false;
+          if (url.length > 2400000) {
+            var m = Math.min(1, 2048 / Math.max(w, h)), cw = Math.max(1, Math.round(w * m)), ch = Math.max(1, Math.round(h * m));
+            var c = document.createElement("canvas"); c.width = cw; c.height = ch; var g = c.getContext("2d");
+            g.imageSmoothingEnabled = !px; g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, cw, ch);
+            url = c.toDataURL("image/png"); w = cw; h = ch; red = true;
+          }
+          cb({ url: url, px: px, ar: Math.max(0.1, Math.min(10, w / h)), reduced: red });
+        } catch (err) { cb(null); }
+      };
+      img.onerror = function () { cb(null); };
+      img.src = url;
+    };
+    fr.readAsDataURL(file);
   }
   function fitImage(file, cb) {
     readImage(file, function (src) {
@@ -3388,7 +3755,7 @@
           case "tem_save": return hasSave();
           case "no_chao": return !!(rt && onGround(st));
           case "transparencia": return st.tr || 0;
-          case "animando": return !!(st.anim && !st.anim.done);
+          case "animando": return !!st.anim;
           case "e_copia": return !!st.isClone;
           case "camera_x": return rt && rt.cam ? rt.cam.x : 0;
           case "camera_y": return rt && rt.cam ? rt.cam.y : 0;
@@ -3635,7 +4002,7 @@
   function findAud(name) { var n = norm(name), a = null; (proj.audios || []).forEach(function (x) { if (norm(x.nome) === n) a = x; }); return a; }
   function stopSounds() { if (!rt) return; rt.sounds.forEach(function (a) { try { a.pause(); } catch (e) {} }); rt.sounds = []; }
   function playSound(name) {
-    var a = findAud(name), r0 = rt; if (!a || !r0) return;
+    var a = findAud(name), r0 = rt; if (!a && r0) conLog("aviso", "O som '" + name + "' não está na lista de áudios.", "Toque no campo do bloco Tocar som e escolha ou adicione o arquivo.", ""); if (!a || !r0) return;
     audGet(audKey(a), function (blob) {
       if (!blob || rt !== r0) return;
       var el = new Audio(audUrl(audKey(a), blob)); if (r0.vol != null) el.volume = r0.vol / 100; r0.sounds.push(el);
@@ -3726,6 +4093,7 @@
         '<button class="thumb" type="button" aria-label="Usar ' + esc(c.nome) + '">' + spriteC(ob, c) + '</button>' +
         '<input class="inm" value="' + esc(c.nome) + '" maxlength="20" aria-label="Nome da imagem">' +
         (c.cor && !c.img ? '<input type="color" class="cinp" value="' + esc(c.cor) + '" aria-label="Cor de ' + esc(c.nome) + '">' : "") +
+        (c.img ? '<button class="rbtn ipx" type="button" aria-pressed="' + !!c.px + '" aria-label="Pixel art nítida: ' + (c.px ? "ligada" : "desligada") + '" title="Pixel art nítida">PX</button>' : "") +
         (c.img ? '<button class="rbtn iedt" type="button" aria-label="Editar ' + esc(c.nome) + '">' + ICON_PEN + '</button>' : "") +
         (ob.fantasias.length > 1 ? '<button class="rbtn idel" type="button" aria-label="Apagar ' + esc(c.nome) + '">' + ICON_TRASH + '</button>' : "") + '</li>';
     }).join("");
@@ -3743,7 +4111,7 @@
     askSource({ title: "Nova imagem", label: "Nome da imagem", hint: "Escolha de onde vem a imagem: desenhar no editor ou importar um arquivo.",
       dup: "Já existe uma imagem com esse nome neste objeto.", def: "Imagem " + n,
       taken: function (nm) { return costTaken(ob, nm, -1); },
-      finish: function (name, img, px) { ob.fantasias.push({ id: uid(), nome: name, img: img, px: px }); ob.fi = ob.fantasias.length - 1; afterCostume(); toast("Imagem adicionada"); } });
+      finish: function (name, img, px, ar) { ob.fantasias.push({ id: uid(), nome: name, img: img, px: px, ar: ar || null }); ob.fi = ob.fantasias.length - 1; afterCostume(); toast("Imagem adicionada"); } });
   });
   $("#i-list").addEventListener("change", function (e) {
     var ci = e.target.closest(".cinp");
@@ -3756,8 +4124,9 @@
   $("#i-list").addEventListener("click", function (e) {
     var li = e.target.closest(".arow"); if (!li || e.target.closest(".inm")) return;
     var i = +li.dataset.i, ob = imgObj, c = ob.fantasias[i];
+    if (e.target.closest(".ipx")) { c.px = !c.px; afterCostume(); toast(c.px ? "Imagem nítida (pixel art)" : "Imagem suavizada"); return; }
     if (e.target.closest(".iedt")) {
-      openSprite({ title: c.nome, img: c.img, px: c.px, onSave: function (img, px) { c.img = img; c.px = px; afterCostume(); } });
+      openSprite({ title: c.nome, img: c.img, px: c.px, onSave: function (img, px) { c.img = img; c.px = px; c.ar = null; afterCostume(); } });
       return;
     }
     var d = e.target.closest(".idel");
