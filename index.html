@@ -3,43 +3,45 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   /* Layout: uma coluna vertical de 30rem, como um app Material de celular.
      Barra de app colorida no topo, listas planas, blocos retangulares sem sombra.
      Referência de interface: apps de blocos utilitários, sem personagens decorativos. */
   :root {
-    --page: #E3E8EC;
-    --bg: #F2F4F6;
-    --surface: #FFFFFF;
-    --ink: #1C2630;
-    --muted: #5C6A76;
-    --line: #D5DCE2;
-    --bar: #0F5468;
-    --on-bar: #FFFFFF;
-    --accent: #00798F;
-    --on-accent: #FFFFFF;
-    --focus: #005F73;
-    --stage: #E9EEF2;
-    --grid: #D3DBE2;
-    --danger: #B3261E;
-    --good: #1E8E4E;
-    --font: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --page: #0F1216;
+    --bg: #14171C;
+    --surface: #1B1F26;
+    --ink: #DFE5EE;
+    --muted: #8B96A6;
+    --line: #2C333E;
+    --bar: #1B1F26;
+    --on-bar: #E8EDF4;
+    --accent: #4D9DE0;
+    --on-accent: #06121F;
+    --focus: #7FBBF0;
+    --stage: #232932;
+    --grid: #2A313B;
+    --danger: #FF8B84;
+    --good: #4CB776;
+    --font: "Inter", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
     --scale: 1;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --page: #0B1116; --bg: #121A21; --surface: #1B252E; --ink: #E6EDF2; --muted: #9AA9B6;
-      --line: #2D3A45; --bar: #0B2A35; --accent: #4DC3DB; --on-accent: #00232B; --focus: #7FD6E8;
-      --stage: #22303B; --grid: #26343F; --danger: #FF8A80; --good: #3DBA73;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --page: #0B1116; --bg: #121A21; --surface: #1B252E; --ink: #E6EDF2; --muted: #9AA9B6;
-    --line: #2D3A45; --bar: #0B2A35; --accent: #4DC3DB; --on-accent: #00232B; --focus: #7FD6E8;
-    --stage: #22303B; --grid: #26343F; --danger: #FF8A80; --good: #3DBA73;
     color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --page: #E3E8EC; --bg: #F2F4F6; --surface: #FFFFFF; --ink: #1C2630; --muted: #5C6A76; --line: #D5DCE2;
+    --bar: #1B1F26; --on-bar: #FFFFFF; --accent: #1C6FB8; --on-accent: #FFFFFF; --focus: #0B4F8C;
+    --stage: #E9EEF2; --grid: #D3DBE2; --danger: #B3261E; --good: #1E8E4E;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="auto"] {
+      --page: #E3E8EC; --bg: #F2F4F6; --surface: #FFFFFF; --ink: #1C2630; --muted: #5C6A76; --line: #D5DCE2;
+      --bar: #1B1F26; --on-bar: #FFFFFF; --accent: #1C6FB8; --on-accent: #FFFFFF; --focus: #0B4F8C;
+      --stage: #E9EEF2; --grid: #D3DBE2; --danger: #B3261E; --good: #1E8E4E;
+      color-scheme: light;
+    }
   }
 
   html, body { height: 100%; }
@@ -258,19 +260,19 @@
     user-select: none; -webkit-user-select: none; touch-action: none; cursor: grab;
   }
   .blk.hat { border-radius: 14px 14px 3px 3px; padding-top: calc(0.8rem * var(--scale)); }
-  .blk[data-cat="eventos"]   { --bg-c: #E3A21A; --fg-c: #20180A; }
-  .blk[data-cat="movimento"] { --bg-c: #3B73C9; }
-  .blk[data-cat="aparencia"] { --bg-c: #2F8049; }
-  .blk[data-cat="som"]       { --bg-c: #8A55C7; }
-  .blk[data-cat="controle"]  { --bg-c: #B85A0B; }
-  .blk[data-cat="condicoes"] { --bg-c: #1F7A7A; }
-  .blk[data-cat="variaveis"] { --bg-c: #C94B3F; }
-  .blk[data-cat="animacao"] { --bg-c: #B8458F; }
-  .blk[data-cat="fisica"] { --bg-c: #7A5C3A; }
-  .blk[data-cat="camera"] { --bg-c: #1F7A7A; }
-  .blk[data-cat="copias"] { --bg-c: #5E8C1F; }
-  .blk[data-cat="listas"] { --bg-c: #A33F55; }
-  .blk[data-cat="fim"]       { --bg-c: #5D6B78; }
+  .blk[data-cat="eventos"] { --bg-c: #8F620D; --fg-c: #fff; }
+  .blk[data-cat="movimento"] { --bg-c: #2C6FAE; --fg-c: #fff; }
+  .blk[data-cat="aparencia"] { --bg-c: #7A52A8; --fg-c: #fff; }
+  .blk[data-cat="som"] { --bg-c: #2A7F72; --fg-c: #fff; }
+  .blk[data-cat="controle"] { --bg-c: #5A63B8; --fg-c: #fff; }
+  .blk[data-cat="condicoes"] { --bg-c: #3D7A8A; --fg-c: #fff; }
+  .blk[data-cat="variaveis"] { --bg-c: #A8404A; --fg-c: #fff; }
+  .blk[data-cat="animacao"] { --bg-c: #A24D7E; --fg-c: #fff; }
+  .blk[data-cat="fisica"] { --bg-c: #B5502A; --fg-c: #fff; }
+  .blk[data-cat="camera"] { --bg-c: #4A7C3A; --fg-c: #fff; }
+  .blk[data-cat="copias"] { --bg-c: #1F7F96; --fg-c: #fff; }
+  .blk[data-cat="listas"] { --bg-c: #75703A; --fg-c: #fff; }
+  .blk[data-cat="fim"] { --bg-c: #5A6573; --fg-c: #fff; }
   .blk .in, .blk .val {
     min-width: 2.2ch; border: 0; border-radius: 3px; padding: 0.1rem 0.4rem; margin: 0;
     background: rgba(255, 255, 255, 0.95); color: #1C2630; font-weight: 500; font-size: inherit; text-align: center; line-height: 1.3;
@@ -376,7 +378,7 @@
   .fml-keys .fn { background: var(--stage); font-size: 0.98rem; }
   .fml-keys .c2 { grid-column: span 2; } .fml-keys .c3 { grid-column: span 3; }
   .fml-keys svg { width: 1.5rem; height: 1.5rem; }
-  .cinp { width: 2.2rem; height: 2.2rem; flex: none; padding: 0; border: 0; background: none; }
+  .cinp { width: 2.2rem; height: 2.2rem; flex: none; padding: 0; background: none; }
   .blk.soon { opacity: 0.5; }
   .blk.cap { padding-top: calc(0.28rem * var(--scale)); padding-bottom: calc(0.28rem * var(--scale)); min-width: 3.4rem; font-size: calc(0.78rem * var(--scale)); cursor: default; }
   .blk select.sl { border: 0; border-radius: 3px; padding: 0.1rem 0.25rem; margin: 0; background: rgba(255, 255, 255, 0.95); color: #1C2630; font: inherit; font-weight: 500; max-width: 9.5rem; touch-action: auto; cursor: pointer; }
@@ -430,8 +432,35 @@
   .tbtn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .sw { width: 1.9rem; height: 1.9rem; border-radius: 4px; border: 2px solid var(--line); padding: 0; }
   .sw[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
-  #sp-color { width: 1.9rem; height: 1.9rem; padding: 0; border: 0; background: none; }
   .spr-row label { font-size: 0.82rem; color: var(--muted); }
+  /* ---- novo visual ---- */
+  .appbar { border-bottom: 1px solid var(--line); }
+  .sc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sc::-webkit-scrollbar { display: none; }
+  .sc > * { flex: none; }
+  .sep { width: 1px; height: 1.6rem; background: var(--line); flex: none; }
+  .cbtn { width: 2.5rem; height: 2.5rem; border-radius: 4px; border: 2px solid var(--ink); padding: 0; background: #1B1F24; position: relative; flex: none; }
+  .cbtn::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 0.8rem; height: 0.8rem; background: var(--ink); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .spr-stage { background: var(--page); }
+  .spr-tools { gap: 0.45rem; }
+  .spr-tools .tbtn { min-width: 2.5rem; justify-content: center; }
+  .aact { flex: 0 0 100%; display: flex; gap: 0.4rem; padding-left: 3.5rem; }
+  .aact .tbtn { min-height: 2.1rem; padding: 0.1rem 0.7rem; font-size: 0.78rem; }
+  .aact .tbtn[disabled] { opacity: 0.4; }
+  .arow { flex-wrap: wrap; }
+  .cinp { border: 2px solid var(--line); border-radius: 4px; }
+  #d-col { z-index: 70; }
+  .colp { width: min(100%, 20rem); align-items: center; }
+  .colp h2 { align-self: flex-start; }
+  .wheel { position: relative; width: 220px; height: 220px; touch-action: none; }
+  .wheel canvas { width: 220px; height: 220px; display: block; border-radius: 50%; }
+  .wheel i { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #000, inset 0 0 0 1.5px #000; pointer-events: none; }
+  .colp .vrow { display: flex; align-items: center; gap: 0.6rem; width: 220px; }
+  .colp .vrow input { flex: 1; }
+  .colp .hrow { display: flex; align-items: center; gap: 0.6rem; width: 220px; }
+  .colp .hrow .pv { width: 2.75rem; height: 2.75rem; border-radius: 4px; border: 1px solid var(--line); flex: none; }
+  .colp .hrow .text { flex: 1; min-width: 0; font-family: var(--mono); text-transform: uppercase; }
+
   #sp-size { flex: 1; min-width: 6rem; max-width: 14rem; }
   #sp-msg { font-size: 0.78rem; opacity: 0.85; }
   .sp svg { width: 100%; height: 100%; display: block; }
@@ -461,19 +490,19 @@
   .cat { --cc: var(--accent); flex: 1; position: relative; padding: 0; border: 0; background: transparent; }
   .cat::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--cc); opacity: 0.55; }
   .cat[aria-pressed="true"]::before { height: 6px; margin-top: -3px; opacity: 1; }
-  .cat[data-cat="eventos"] { --cc: #E3A21A; }
-  .cat[data-cat="movimento"] { --cc: #3B73C9; }
-  .cat[data-cat="aparencia"] { --cc: #2F8049; }
-  .cat[data-cat="som"] { --cc: #8A55C7; }
-  .cat[data-cat="controle"] { --cc: #B85A0B; }
-  .cat[data-cat="condicoes"] { --cc: #1F7A7A; }
-  .cat[data-cat="variaveis"] { --cc: #C94B3F; }
-  .cat[data-cat="animacao"] { --cc: #B8458F; }
-  .cat[data-cat="fisica"] { --cc: #7A5C3A; }
-  .cat[data-cat="camera"] { --cc: #1F7A7A; }
-  .cat[data-cat="copias"] { --cc: #5E8C1F; }
-  .cat[data-cat="listas"] { --cc: #A33F55; }
-  .cat[data-cat="fim"] { --cc: #5D6B78; }
+  .cat[data-cat="eventos"] { --cc: #C28A1F; }
+  .cat[data-cat="movimento"] { --cc: #3F86CB; }
+  .cat[data-cat="aparencia"] { --cc: #9A6FC9; }
+  .cat[data-cat="som"] { --cc: #3BA596; }
+  .cat[data-cat="controle"] { --cc: #7A84D6; }
+  .cat[data-cat="condicoes"] { --cc: #3F9AAE; }
+  .cat[data-cat="variaveis"] { --cc: #D0606A; }
+  .cat[data-cat="animacao"] { --cc: #C4659A; }
+  .cat[data-cat="fisica"] { --cc: #D36A3D; }
+  .cat[data-cat="camera"] { --cc: #6FAE5C; }
+  .cat[data-cat="copias"] { --cc: #3FB0CC; }
+  .cat[data-cat="listas"] { --cc: #A9A456; }
+  .cat[data-cat="fim"] { --cc: #7B8795; }
   .pal-close { flex: none; width: 1.7rem; height: 1.7rem; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; border-radius: 50%; }
   .pal-close svg { width: 1.15rem; height: 1.15rem; }
   .pal-open { position: absolute; right: 30px; bottom: 0.6rem; z-index: 5; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; padding: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
@@ -1034,24 +1063,38 @@
   </div>
   <div class="spr-tools pad">
     <div id="sp-draw" class="spr-tools" style="padding:0;border:0">
-    <div class="spr-row">
+    <div class="spr-row sc">
       <button class="tbtn ic" type="button" data-mode="pixel" aria-pressed="true" aria-label="Pixel art" title="Pixel art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg></button>
       <button class="tbtn ic" type="button" data-mode="free" aria-pressed="false" aria-label="Desenho livre" title="Desenho livre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-7 5 2 8-4s5-4 8-9"/></svg></button>
+      <span class="sep"></span>
       <span id="sp-px" class="spr-row">
         <button class="tbtn ic" type="button" data-n="16" aria-pressed="false" aria-label="Grade 16">16</button>
         <button class="tbtn ic" type="button" data-n="32" aria-pressed="true" aria-label="Grade 32">32</button>
         <button class="tbtn ic" type="button" data-n="64" aria-pressed="false" aria-label="Grade 64">64</button>
       </span>
-      <span id="sp-fr" class="spr-row" hidden style="flex:1"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="16" cy="12" r="5"/></svg><input type="range" id="sp-size" min="2" max="48" value="10" aria-label="Espessura do traço" style="flex:1"></span>
+      <span id="sp-fr" class="spr-row" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="16" cy="12" r="5"/></svg><input type="range" id="sp-size" min="2" max="48" value="10" aria-label="Espessura do traço" style="width:9rem"></span>
     </div>
-    <div class="spr-row">
+    <div class="spr-row sc">
       <button class="tbtn ic" type="button" data-tool="pen" aria-pressed="true" aria-label="Lápis" title="Lápis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button>
       <button class="tbtn ic" type="button" data-tool="eraser" aria-pressed="false" aria-label="Borracha" title="Borracha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l8-9 7 7-4 4H8z"/><path d="M11 18h9"/></svg></button>
       <button class="tbtn ic" type="button" data-tool="fill" aria-pressed="false" aria-label="Balde de tinta" title="Balde de tinta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7-7 7z"/><path d="M20 15c0 2 2 2 2 4a2 2 0 0 1-4 0c0-2 2-2 2-4z"/></svg></button>
-      <button class="tbtn ic" type="button" id="sp-img" aria-label="Importar imagem" title="Importar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 4 4 2-2 3 3"/></svg></button>
+      <span class="sep"></span>
+      <button class="tbtn ic" type="button" data-tool="line" aria-pressed="false" aria-label="Linha reta" title="Linha reta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"/></svg></button>
+      <button class="tbtn ic" type="button" data-tool="rect" aria-pressed="false" aria-label="Quadrado" title="Quadrado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg></button>
+      <button class="tbtn ic" type="button" data-tool="ellipse" aria-pressed="false" aria-label="Círculo" title="Círculo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg></button>
+      <button class="tbtn ic" type="button" id="sp-shfill" aria-pressed="false" aria-label="Formas preenchidas" title="Formas preenchidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></svg></button>
+    </div>
+    <div class="spr-row sc">
+      <button class="tbtn ic" type="button" id="sp-xform" aria-label="Transformar: mover, girar e redimensionar" title="Transformar: mover, girar e redimensionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8"/></svg></button>
+      <button class="tbtn ic" type="button" id="sp-rotl" aria-label="Girar 90° para a esquerda" title="Girar 90° para a esquerda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1-1 5"/><path d="M4 4v5h5"/></svg></button>
+      <button class="tbtn ic" type="button" id="sp-rotr" aria-label="Girar 90° para a direita" title="Girar 90° para a direita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0 1 5"/><path d="M20 4v5h-5"/></svg></button>
+      <button class="tbtn ic" type="button" id="sp-fliph" aria-label="Espelhar na horizontal" title="Espelhar na horizontal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M8 7L3 17h5zM16 7l5 10h-5z"/></svg></button>
+      <button class="tbtn ic" type="button" id="sp-flipv" aria-label="Espelhar na vertical" title="Espelhar na vertical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 8L17 3v5zM7 16l10 5v-5z" transform="translate(0 0)"/></svg></button>
+      <span class="sep"></span>
+      <button class="tbtn ic" type="button" id="sp-img" aria-label="Importar imagem" title="Importar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-clear" aria-label="Limpar tudo" title="Limpar tudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
     </div>
-    <div class="spr-row" id="sp-sw"></div>
+    <div class="spr-row sc"><button class="cbtn" id="sp-colbtn" type="button" aria-label="Escolher cor" title="Escolher cor"></button><span class="spr-row sc" id="sp-sw" style="gap:0.4rem"></span></div>
     </div>
     <div id="sp-place" class="spr-tools" style="padding:0;border:0" hidden>
       <div class="spr-row" id="sp-ratios" hidden>
@@ -1062,18 +1105,37 @@
         <button class="tbtn" type="button" data-r="1.7777778" aria-pressed="false">16:9</button>
         <button class="tbtn" type="button" data-r="0.5625" aria-pressed="false">9:16</button>
       </div>
-      <div class="spr-row rr">
-        <button class="tbtn ic" type="button" id="pl-ratio" aria-pressed="false" aria-label="Proporção" title="Proporção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v14h14"/><path d="M3 7h14v14"/></svg></button>
-        <button class="tbtn ic" type="button" id="pl-out" aria-label="Diminuir" title="Diminuir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M8 11h6M20 20l-4.5-4.5"/></svg></button>
-        <button class="tbtn ic" type="button" id="pl-in" aria-label="Aumentar" title="Aumentar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M8 11h6M11 8v6M20 20l-4.5-4.5"/></svg></button>
-        <button class="tbtn ic" type="button" id="pl-fit" aria-label="Ajustar à moldura" title="Ajustar à moldura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        <span class="spr-row end">
-        <button class="tbtn ic" type="button" id="pl-no" aria-label="Cancelar" title="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <button class="tbtn ic" type="button" id="pl-ok" aria-label="Aplicar" title="Aplicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l5 5 9-10"/></svg></button>
-        </span>
+      <div class="spr-row sc rr">
+      <button class="tbtn ic" type="button" id="pl-ratio" aria-pressed="false" aria-label="Proporção" title="Proporção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v14h14"/><path d="M3 7h14v14"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-out" aria-label="Diminuir" title="Diminuir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M8 11h6M20 20l-4.5-4.5"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-in" aria-label="Aumentar" title="Aumentar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M8 11h6M11 8v6M20 20l-4.5-4.5"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-fit" aria-label="Ajustar à moldura" title="Ajustar à moldura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-rotl" aria-label="Girar 90° para a esquerda" title="Girar 90° para a esquerda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1-1 5"/><path d="M4 4v5h5"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-rotr" aria-label="Girar 90° para a direita" title="Girar 90° para a direita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0 1 5"/><path d="M20 4v5h-5"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-fh" aria-label="Espelhar na horizontal" title="Espelhar na horizontal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M8 7L3 17h5zM16 7l5 10h-5z"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-fv" aria-label="Espelhar na vertical" title="Espelhar na vertical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 8L17 3v5zM7 16l10 5v-5z"/></svg></button>
+      </div>
+      <div class="spr-row">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0 1 5"/><path d="M20 4v5h-5"/></svg>
+        <input type="range" id="pl-rot" min="-180" max="180" step="1" value="0" aria-label="Girar livremente" style="flex:1;min-width:0">
+        <output id="pl-deg" style="min-width:3.2ch;text-align:right;font-size:0.82rem;color:var(--muted)">0°</output>
+      <button class="tbtn ic" type="button" id="pl-no" aria-label="Cancelar" title="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="tbtn ic" type="button" id="pl-ok" aria-label="Aplicar" title="Aplicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l5 5 9-10"/></svg></button>
       </div>
     </div>
     <input type="file" id="sp-file" accept="image/*" hidden>
+  </div>
+</div>
+
+
+<!-- Seletor de cor em roda -->
+<div class="overlay" id="d-col" hidden>
+  <div class="dialog colp" role="dialog" aria-modal="true" aria-labelledby="cp-title">
+    <h2 id="cp-title">Escolher cor</h2>
+    <div class="wheel" id="cp-wheelbox"><canvas id="cp-wheel" width="220" height="220"></canvas><i id="cp-dot"></i></div>
+    <div class="vrow"><label for="cp-v" style="font-size:0.82rem;color:var(--muted)">Brilho</label><input type="range" id="cp-v" min="0" max="100" value="100"></div>
+    <div class="hrow"><span class="pv" id="cp-pv"></span><input class="text" id="cp-hex" type="text" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Código da cor"></div>
+    <div class="actions" style="align-self:flex-end"><button class="btn" id="cp-no" type="button">Cancelar</button><button class="btn contained" id="cp-ok" type="button">OK</button></div>
   </div>
 </div>
 
@@ -1108,7 +1170,7 @@
 
   /* ---------- armazenamento (pode falhar; a página funciona sem) ---------- */
   var KEY_SET = "strat.config", KEY_PROJ = "strat.projetos";
-  var DEFAULTS = { theme: "auto", sound: true, size: "m", tips: true };
+  var DEFAULTS = { theme: "dark", sound: true, size: "m", tips: true };
   function read(key, fallback) {
     if (PLAYER) return fallback;
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -1118,6 +1180,7 @@
     try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
   }
   var settings = Object.assign({}, DEFAULTS, read(KEY_SET, {}));
+  if (settings.tv !== 2) { settings.tv = 2; settings.theme = "dark"; }
   var projects = read(KEY_PROJ, []).filter(function (p) { return !p.aula; });
   if (!Array.isArray(projects)) projects = [];
   var saveTimer = null;
@@ -1145,7 +1208,7 @@
   var SCALES = { s: "0.85", m: "1", l: "1.2" };
   function applySettings() {
     var root = document.documentElement;
-    if (settings.theme === "light" || settings.theme === "dark") root.setAttribute("data-theme", settings.theme);
+    if (settings.theme === "light" || settings.theme === "dark" || settings.theme === "auto") root.setAttribute("data-theme", settings.theme);
     else root.removeAttribute("data-theme");
     root.style.setProperty("--scale", SCALES[settings.size] || "1");
   }
@@ -3307,13 +3370,66 @@
     if (blk && blk.k === "animini") renderWs();
   });
 
+
+  /* ---------- seletor de cor em roda ---------- */
+  var dCol = $("#d-col"), cpCv = $("#cp-wheel"), cpg = cpCv.getContext("2d"), cpS = { h: 0, s: 1, v: 1, cb: null, op: null }, cpDrag = false;
+  function hsv2hex(h, sat, v) {
+    var c = v * sat, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  function rgb2hex(a) { return "#" + a.map(function (n) { return ("0" + n.toString(16)).slice(-2); }).join("").toUpperCase(); }
+  function hex2hsv(hex) {
+    var n = parseInt(hex.slice(1), 16), r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+    if (d) { if (mx === r) h = ((g - b) / d + 6) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; }
+    return { h: h, s: mx ? d / mx : 0, v: mx };
+  }
+  function cpWheel() {
+    var W = cpCv.width, R = W / 2, img = cpg.createImageData(W, W), d = img.data;
+    for (var y = 0; y < W; y++) for (var x = 0; x < W; x++) {
+      var dx = x + 0.5 - R, dy = y + 0.5 - R, r = Math.sqrt(dx * dx + dy * dy), i = (y * W + x) * 4;
+      if (r > R) continue;
+      var c = hsv2hex((Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360, Math.min(1, r / (R - 1)), cpS.v);
+      d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = r > R - 1 ? Math.round(255 * (R - r)) : 255;
+    }
+    cpg.putImageData(img, 0, 0);
+  }
+  function cpUpd(skipHex) {
+    var R = cpCv.width / 2, a = cpS.h * Math.PI / 180, rr = cpS.s * (R - 1), hex = rgb2hex(hsv2hex(cpS.h, cpS.s, cpS.v));
+    var dot = $("#cp-dot"); dot.style.left = (R + Math.cos(a) * rr) + "px"; dot.style.top = (R + Math.sin(a) * rr) + "px"; dot.style.background = hex;
+    $("#cp-pv").style.background = hex; if (!skipHex) $("#cp-hex").value = hex;
+    $("#cp-v").style.background = "linear-gradient(to right,#000," + rgb2hex(hsv2hex(cpS.h, cpS.s, 1)) + ")";
+  }
+  function cpPick(e) {
+    var r = cpCv.getBoundingClientRect(), R = r.width / 2, dx = e.clientX - r.left - R, dy = e.clientY - r.top - R, d = Math.sqrt(dx * dx + dy * dy);
+    cpS.h = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360; cpS.s = Math.min(1, d / (R - 1)); cpUpd();
+  }
+  $("#cp-wheelbox").addEventListener("pointerdown", function (e) { e.preventDefault(); cpDrag = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} cpPick(e); });
+  $("#cp-wheelbox").addEventListener("pointermove", function (e) { if (cpDrag) cpPick(e); });
+  $("#cp-wheelbox").addEventListener("pointerup", function () { cpDrag = false; });
+  $("#cp-wheelbox").addEventListener("pointercancel", function () { cpDrag = false; });
+  $("#cp-v").addEventListener("input", function (e) { cpS.v = (+e.target.value) / 100; cpWheel(); cpUpd(); });
+  $("#cp-hex").addEventListener("input", function (e) {
+    var v = e.target.value.trim(); if (v[0] !== "#") v = "#" + v;
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) { var o = hex2hsv(v); cpS.h = o.h; cpS.s = o.s; cpS.v = o.v; $("#cp-v").value = Math.round(o.v * 100); cpWheel(); cpUpd(true); }
+  });
+  function openColor(hex, cb) {
+    var o = hex2hsv(/^#[0-9a-fA-F]{6}$/.test(hex || "") ? hex : "#FFFFFF");
+    cpS.h = o.h; cpS.s = o.s; cpS.v = o.v; cpS.cb = cb; cpS.op = document.activeElement; $("#cp-v").value = Math.round(o.v * 100);
+    dCol.hidden = false; cpWheel(); cpUpd(); $("#cp-ok").focus();
+  }
+  function closeColor() { dCol.hidden = true; cpDrag = false; if (cpS.op && cpS.op.focus && cpS.op.isConnected) cpS.op.focus(); }
+  $("#cp-no").addEventListener("click", closeColor);
+  $("#cp-ok").addEventListener("click", function () { var cb = cpS.cb, hex = rgb2hex(hsv2hex(cpS.h, cpS.s, cpS.v)); closeColor(); if (cb) cb(hex); });
+  dCol.addEventListener("click", function (e) { if (e.target === dCol) closeColor(); });
+
   var SZ = 320, spr = $("#d-spr"), cv = $("#sp-cv"), cx = cv.getContext("2d", { willReadFrequently: true });
   var sprOpen = false, sprCfg = null, hist = [], redoS = [], stroke = null;
   var spS = { mode: "pixel", n: 32, tool: "pen", color: "#1B1F24", size: 10 };
   var SWATCHES = ["#1B1F24", "#FFFFFF", "#8A8F98", "#E5484D", "#F08C2E", "#F5D90A", "#46A758", "#12A594", "#3E63DD", "#8E4EC6", "#E93D82", "#7B4A2B", "#FFC9A8", "#A8D8FF", "#B8E986", "#1E2A5A"];
   (function () {
     var h = ""; SWATCHES.forEach(function (c) { h += '<button class="sw" type="button" data-c="' + c + '" style="background:' + c + '" aria-label="Cor ' + c + '" aria-pressed="false"></button>'; });
-    h += '<input type="color" id="sp-color" value="#1B1F24" aria-label="Outra cor">';
     $("#sp-sw").innerHTML = h;
   })();
   function isPixelSrc(w, h) { return w <= 160 && h <= 160; }
@@ -3390,6 +3506,7 @@
     cv.classList.toggle("px", px);
     var g = $("#sp-grid"); g.hidden = !px; g.style.backgroundSize = (100 / spS.n) + "% " + (100 / spS.n) + "%";
     $("#sp-size").value = spS.size;
+    $("#sp-colbtn").style.background = spS.color; $("#sp-shfill").setAttribute("aria-pressed", String(!!spS.fill));
   }
   function openSprite(cfg) {
     sprCfg = cfg; hist = []; redoS = []; stroke = null; vReset();
@@ -3424,16 +3541,30 @@
     var r = pl.r || pl.src.width / pl.src.height, w = r >= 1 ? SZ : SZ * r, h = r >= 1 ? SZ / r : SZ;
     return { x: (SZ - w) / 2, y: (SZ - h) / 2, w: w, h: h };
   }
-  function plFit() { var f = plFrame(); pl.s = Math.max(f.w / pl.src.width, f.h / pl.src.height); pl.x = SZ / 2; pl.y = SZ / 2; }
+  function plFit() {
+    if (pl.xf) { pl.s = 1; pl.x = pl.y = SZ / 2; pl.rot = 0; pl.fx = pl.fy = 1; return; }
+    var f = plFrame(); pl.s = Math.max(f.w / pl.src.width, f.h / pl.src.height); pl.x = SZ / 2; pl.y = SZ / 2;
+  }
+  function plPaint(g, clip) {
+    var w = pl.src.width, h = pl.src.height;
+    g.save(); if (clip) { g.beginPath(); g.rect(clip.x, clip.y, clip.w, clip.h); g.clip(); }
+    g.translate(pl.x, pl.y); g.rotate(pl.rot || 0); g.scale((pl.fx || 1) * pl.s, (pl.fy || 1) * pl.s);
+    g.imageSmoothingEnabled = !pl.src.px; g.imageSmoothingQuality = "high"; g.drawImage(pl.src, -w / 2, -h / 2, w, h); g.restore();
+  }
+  function plSync() {
+    var d = Math.round((((pl.rot || 0) * 180 / Math.PI) % 360 + 540) % 360 - 180);
+    $("#pl-rot").value = d; $("#pl-deg").textContent = d + "°";
+  }
   function plDraw() {
     if (!pl) return;
     plx.clearRect(0, 0, SZ, SZ); plx.imageSmoothingEnabled = !pl.src.px; plx.imageSmoothingQuality = "high";
-    var w = pl.src.width * pl.s, h = pl.src.height * pl.s; plx.drawImage(pl.src, pl.x - w / 2, pl.y - h / 2, w, h);
+    plPaint(plx); plSync();
     var f = plFrame(); plx.save(); plx.fillStyle = "rgba(0,0,0,0.5)"; plx.beginPath(); plx.rect(0, 0, SZ, SZ); plx.rect(f.x, f.y, f.w, f.h); plx.fill("evenodd");
     plx.strokeStyle = "#fff"; plx.lineWidth = 2; plx.setLineDash([8, 6]); plx.strokeRect(f.x + 1, f.y + 1, f.w - 2, f.h - 2); plx.restore();
   }
-  function startPlace(src) {
-    pl = { src: src, r: 0, x: SZ / 2, y: SZ / 2, s: 1, p: {} }; plFit();
+  function startPlace(src, xf) {
+    pl = { src: src, r: xf ? 1 : 0, xf: !!xf, x: SZ / 2, y: SZ / 2, s: 1, rot: 0, fx: 1, fy: 1, p: {} }; plFit();
+    $("#pl-ratio").hidden = !!xf;
     $$("#sp-ratios [data-r]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.r === 0)); });
     $("#sp-ratios").hidden = true; $("#pl-ratio").setAttribute("aria-pressed", "false");
     plcv.hidden = false; $("#sp-draw").hidden = true; $("#sp-place").hidden = false; $("#sp-save").disabled = true; plDraw();
@@ -3456,7 +3587,10 @@
       var d0 = Math.hypot(o.x - other.x, o.y - other.y) || 1, d1 = Math.hypot(q.x - other.x, q.y - other.y) || 1;
       var m0x = (o.x + other.x) / 2, m0y = (o.y + other.y) / 2, m1x = (q.x + other.x) / 2, m1y = (q.y + other.y) / 2;
       var ns = Math.max(0.02, Math.min(40, pl.s * d1 / d0)), f = ns / pl.s;
-      pl.x = m1x + (pl.x - m0x) * f; pl.y = m1y + (pl.y - m0y) * f; pl.s = ns;
+      var da = Math.atan2(q.y - other.y, q.x - other.x) - Math.atan2(o.y - other.y, o.x - other.x);
+      if (da > Math.PI) da -= 2 * Math.PI; else if (da < -Math.PI) da += 2 * Math.PI;
+      var rx0 = pl.x - m0x, ry0 = pl.y - m0y, cs = Math.cos(da), sn = Math.sin(da);
+      pl.x = m1x + f * (rx0 * cs - ry0 * sn); pl.y = m1y + f * (rx0 * sn + ry0 * cs); pl.s = ns; pl.rot = (pl.rot || 0) + da;
     }
     pl.p[e.pointerId] = q; plDraw();
   });
@@ -3467,6 +3601,11 @@
   $("#pl-out").addEventListener("click", function () { if (pl) plZoom(1 / 1.15, SZ / 2, SZ / 2); });
   $("#pl-fit").addEventListener("click", function () { if (pl) { plFit(); plDraw(); } });
   $("#pl-no").addEventListener("click", endPlace);
+  $("#pl-rotl").addEventListener("click", function () { if (pl) { pl.rot = (pl.rot || 0) - Math.PI / 2; plDraw(); } });
+  $("#pl-rotr").addEventListener("click", function () { if (pl) { pl.rot = (pl.rot || 0) + Math.PI / 2; plDraw(); } });
+  $("#pl-fh").addEventListener("click", function () { if (pl) { pl.fx = -(pl.fx || 1); plDraw(); } });
+  $("#pl-fv").addEventListener("click", function () { if (pl) { pl.fy = -(pl.fy || 1); plDraw(); } });
+  $("#pl-rot").addEventListener("input", function (e) { if (pl) { pl.rot = (+e.target.value) * Math.PI / 180; plDraw(); } });
   $("#pl-ratio").addEventListener("click", function () { var h = $("#sp-ratios"); h.hidden = !h.hidden; this.setAttribute("aria-pressed", String(!h.hidden)); });
   $("#sp-ratios").addEventListener("click", function (e) {
     var b = e.target.closest("[data-r]"); if (!b || !pl) return;
@@ -3474,10 +3613,9 @@
     plFit(); plDraw();
   });
   $("#pl-ok").addEventListener("click", function () {
-    if (!pl) return; var f = plFrame(), src = pl.src, px = src.px, w = src.width * pl.s, h = src.height * pl.s;
-    snap(); cx.clearRect(0, 0, SZ, SZ); cx.save(); cx.beginPath(); cx.rect(f.x, f.y, f.w, f.h); cx.clip();
-    cx.imageSmoothingEnabled = !px; cx.imageSmoothingQuality = "high"; cx.drawImage(src, pl.x - w / 2, pl.y - h / 2, w, h); cx.restore();
-    spS.mode = px ? "pixel" : "free"; updTools(); endPlace();
+    if (!pl) return; var f = plFrame(), px = pl.src.px;
+    snap(); cx.clearRect(0, 0, SZ, SZ); plPaint(cx, f);
+    if (!pl.xf) spS.mode = px ? "pixel" : "free"; updTools(); endPlace();
   });
   spr.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -3486,9 +3624,54 @@
     else if (b.dataset.tool) spS.tool = b.dataset.tool;
     else if (b.dataset.c) { spS.color = b.dataset.c; if (spS.tool === "eraser") spS.tool = "pen"; }
     else return;
-    $("#sp-color").value = spS.color; updTools();
+    updTools();
   });
-  $("#sp-color").addEventListener("input", function (e) { spS.color = e.target.value; if (spS.tool === "eraser") spS.tool = "pen"; updTools(); });
+  $("#sp-colbtn").addEventListener("click", function () {
+    openColor(spS.color, function (hex) { spS.color = hex; if (spS.tool === "eraser") spS.tool = "pen"; updTools(); });
+  });
+  $("#sp-shfill").addEventListener("click", function () { spS.fill = !spS.fill; updTools(); });
+  /* girar e espelhar o desenho inteiro */
+  function xformQuick(fn) {
+    snap(); var t = document.createElement("canvas"); t.width = t.height = SZ; t.getContext("2d").drawImage(cv, 0, 0);
+    cx.clearRect(0, 0, SZ, SZ); cx.save(); cx.imageSmoothingEnabled = spS.mode !== "pixel"; cx.translate(SZ / 2, SZ / 2); fn(cx); cx.drawImage(t, -SZ / 2, -SZ / 2); cx.restore();
+  }
+  $("#sp-rotl").addEventListener("click", function () { xformQuick(function (c) { c.rotate(-Math.PI / 2); }); });
+  $("#sp-rotr").addEventListener("click", function () { xformQuick(function (c) { c.rotate(Math.PI / 2); }); });
+  $("#sp-fliph").addEventListener("click", function () { xformQuick(function (c) { c.scale(-1, 1); }); });
+  $("#sp-flipv").addEventListener("click", function () { xformQuick(function (c) { c.scale(1, -1); }); });
+  $("#sp-xform").addEventListener("click", function () {
+    if (isBlank()) { sprMsg("Desenhe algo antes de transformar"); beep(200, 0.12); return; }
+    var t = document.createElement("canvas"); t.width = t.height = SZ; t.getContext("2d").drawImage(cv, 0, 0); t.px = spS.mode === "pixel";
+    startPlace(t, true);
+  });
+  /* linha, quadrado e círculo */
+  var SHAPES = { line: 1, rect: 1, ellipse: 1 };
+  function drawShape(st, q) {
+    cx.putImageData(st.base, 0, 0);
+    if (spS.mode === "pixel") {
+      var i0 = st.i0, j0 = st.j0, i1 = cell(q.x), j1 = cell(q.y);
+      if (spS.tool === "line") { cellLine(i0, j0, i1, j1); return; }
+      var a = Math.min(i0, i1), b = Math.max(i0, i1), c = Math.min(j0, j1), d = Math.max(j0, j1), i, j;
+      if (spS.tool === "rect") {
+        for (j = c; j <= d; j++) for (i = a; i <= b; i++) if (spS.fill || i === a || i === b || j === c || j === d) paintCell(i, j);
+      } else {
+        var mx = (a + b) / 2, my = (c + d) / 2, rx = (b - a + 1) / 2, ry = (d - c + 1) / 2, rxi = rx - 1, ryi = ry - 1;
+        for (j = c; j <= d; j++) for (i = a; i <= b; i++) {
+          var dx = (i - mx) / rx, dy = (j - my) / ry; if (dx * dx + dy * dy > 1) continue;
+          if (!spS.fill && rxi > 0.4 && ryi > 0.4) { var ex = (i - mx) / rxi, ey = (j - my) / ryi; if (ex * ex + ey * ey <= 1) continue; }
+          paintCell(i, j);
+        }
+      }
+      return;
+    }
+    cx.save(); cx.lineCap = "round"; cx.lineJoin = "round"; cx.lineWidth = spS.size; cx.strokeStyle = cx.fillStyle = spS.color;
+    var x0 = st.x0, y0 = st.y0, x1 = q.x, y1 = q.y;
+    cx.beginPath();
+    if (spS.tool === "line") { cx.moveTo(x0, y0); cx.lineTo(x1 + 0.01, y1); cx.stroke(); }
+    else if (spS.tool === "rect") { cx.rect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)); if (spS.fill) cx.fill(); else cx.stroke(); }
+    else { cx.ellipse((x0 + x1) / 2, (y0 + y1) / 2, Math.max(Math.abs(x1 - x0) / 2, 0.5), Math.max(Math.abs(y1 - y0) / 2, 0.5), 0, 0, Math.PI * 2); if (spS.fill) cx.fill(); else cx.stroke(); }
+    cx.restore();
+  }
   $("#sp-size").addEventListener("input", function (e) { spS.size = +e.target.value; });
   function ptr(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * SZ, y: (e.clientY - r.top) / r.height * SZ }; }
   function cell(v) { var c = SZ / spS.n; return Math.max(0, Math.min(spS.n - 1, Math.floor(v / c))); }
@@ -3550,6 +3733,7 @@
     var q = ptr(e);
     snap(); vfirst = { id: e.pointerId, snapped: true };
     if (spS.tool === "fill") { floodFill(q.x, q.y); return; }
+    if (SHAPES[spS.tool]) { stroke = { id: e.pointerId, shape: true, x0: q.x, y0: q.y, i0: cell(q.x), j0: cell(q.y), base: cx.getImageData(0, 0, SZ, SZ) }; drawShape(stroke, q); return; }
     stroke = { id: e.pointerId, x: q.x, y: q.y, i: cell(q.x), j: cell(q.y) };
     if (spS.mode === "pixel") paintCell(stroke.i, stroke.j); else freeSeg(q.x, q.y, q.x, q.y);
   });
@@ -3577,6 +3761,7 @@
     if (vCount() >= 2) return;
     if (!stroke || e.pointerId !== stroke.id) return;
     var q = ptr(e);
+    if (stroke.shape) { drawShape(stroke, q); return; }
     if (spS.mode === "pixel") { var i = cell(q.x), j = cell(q.y); if (i !== stroke.i || j !== stroke.j) { cellLine(stroke.i, stroke.j, i, j); stroke.i = i; stroke.j = j; } }
     else { freeSeg(stroke.x, stroke.y, q.x, q.y); stroke.x = q.x; stroke.y = q.y; }
   });
@@ -4017,12 +4202,14 @@
       return '<li class="arow' + (i === ob.fi ? " on" : "") + '" data-i="' + i + '">' +
         '<button class="thumb" type="button" aria-label="Usar ' + esc(c.nome) + '">' + spriteC(ob, c) + '</button>' +
         '<input class="inm" value="' + esc(c.nome) + '" maxlength="20" aria-label="Nome da imagem">' +
-        (c.cor && !c.img ? '<input type="color" class="cinp" value="' + esc(c.cor) + '" aria-label="Cor de ' + esc(c.nome) + '">' : "") +
+        (c.cor && !c.img ? '<button type="button" class="cinp" style="background:' + esc(c.cor) + '" aria-label="Cor de ' + esc(c.nome) + '"></button>' : "") +
         (c.img ? '<button class="rbtn ipx" type="button" aria-pressed="' + !!c.px + '" aria-label="Pixel art nítida: ' + (c.px ? "ligada" : "desligada") + '" title="Pixel art nítida">PX</button>' : "") +
         (c.img ? '<button class="rbtn iedt" type="button" aria-label="Editar ' + esc(c.nome) + '">' + ICON_PEN + '</button>' : "") +
-        (ob.fantasias.length > 1 ? '<button class="rbtn idel" type="button" aria-label="Apagar ' + esc(c.nome) + '">' + ICON_TRASH + '</button>' : "") + '</li>';
+        (ob.fantasias.length > 1 ? '<button class="rbtn idel" type="button" aria-label="Apagar ' + esc(c.nome) + '">' + ICON_TRASH + '</button>' : "") +
+        '<div class="aact"><button class="tbtn icp" type="button" aria-label="Copiar ' + esc(c.nome) + '">Copiar</button><button class="tbtn ipa" type="button"' + (sprClip ? "" : " disabled") + ' aria-label="Colar depois de ' + esc(c.nome) + '">Colar</button></div></li>';
     }).join("");
   }
+  var sprClip = null;
   function openImages(ob) { imgObj = ob; imgOpener = document.activeElement; renderImgList(); $("#i-addcor").hidden = !ob.fixo; dImg.hidden = false; $("#i-add").focus(); }
   $("#i-addcor").addEventListener("click", function () {
     var ob = imgObj, n = ob.fantasias.length + 1; while (costTaken(ob, "Cor " + n, -1)) n++;
@@ -4039,8 +4226,6 @@
       finish: function (name, img, px, ar) { ob.fantasias.push({ id: uid(), nome: name, img: img, px: px, ar: ar || null }); ob.fi = ob.fantasias.length - 1; afterCostume(); toast("Imagem adicionada"); } });
   });
   $("#i-list").addEventListener("change", function (e) {
-    var ci = e.target.closest(".cinp");
-    if (ci) { imgObj.fantasias[+ci.closest(".arow").dataset.i].cor = ci.value; afterCostume(); return; }
     var inp = e.target.closest(".inm"); if (!inp) return;
     var i = +inp.closest(".arow").dataset.i, c = imgObj.fantasias[i], v = inp.value.trim();
     if (!v || costTaken(imgObj, v, i)) { inp.value = c.nome; return; }
@@ -4049,6 +4234,14 @@
   $("#i-list").addEventListener("click", function (e) {
     var li = e.target.closest(".arow"); if (!li || e.target.closest(".inm")) return;
     var i = +li.dataset.i, ob = imgObj, c = ob.fantasias[i];
+    if (e.target.closest(".cinp")) { openColor(c.cor || "#CFE8FF", function (hex) { c.cor = hex; afterCostume(); }); return; }
+    if (e.target.closest(".icp")) { sprClip = { nome: c.nome, img: c.img || null, cor: c.cor || null, px: !!c.px, ar: c.ar || null }; renderImgList(); toast("Imagem copiada"); beep(620, 0.08); return; }
+    if (e.target.closest(".ipa")) {
+      if (!sprClip) return;
+      var base = sprClip.nome.slice(0, 16), nm = base, k = 2; while (costTaken(ob, nm, -1)) nm = base + " " + k++;
+      ob.fantasias.splice(i + 1, 0, { id: uid(), nome: nm, img: sprClip.img, cor: sprClip.cor, px: sprClip.px, ar: sprClip.ar });
+      ob.fi = i + 1; afterCostume(); toast("Imagem colada"); beep(700, 0.1); return;
+    }
     if (e.target.closest(".ipx")) { c.px = !c.px; afterCostume(); toast(c.px ? "Imagem nítida (pixel art)" : "Imagem suavizada"); return; }
     if (e.target.closest(".iedt")) {
       openSprite({ title: c.nome, img: c.img, px: c.px, onSave: function (img, px) { c.img = img; c.px = px; c.ar = null; afterCostume(); } });
