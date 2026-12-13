@@ -720,6 +720,47 @@
   /* aula em andamento: palco menor para sobrar espaço aos blocos */
   .editor[data-ori="v"]:has(#coach:not([hidden])) .stage-area { height: 28vh; }
   .editor[data-ori="h"]:has(#coach:not([hidden])) .stage-area { max-height: 30vh; }
+
+  /* ---- v3.0.1 · computador: menus em tela larga ---- */
+  @media (min-width: 900px) and (min-height: 520px) {
+    .app { max-width: none; box-shadow: none; }
+    .screen:not(#s-editor) .appbar-in { padding-left: max(1.5rem, calc((100% - 62rem) / 2)); padding-right: max(1.5rem, calc((100% - 62rem) / 2)); }
+    .screen:not(#s-editor):not(#s-menu):not(#s-projects):not(#s-lessons) .content { padding-left: max(1.5rem, calc((100% - 44rem) / 2)); padding-right: max(1.5rem, calc((100% - 44rem) / 2)); }
+    #s-lessons .content { padding: 1.5rem max(1.5rem, calc((100% - 44rem) / 2)); }
+    #l-list { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    #s-read .content, #s-read #r-body { padding-left: max(1.5rem, calc((100% - 40rem) / 2)); padding-right: max(1.5rem, calc((100% - 40rem) / 2)); }
+    /* início */
+    #s-menu .content { width: 100%; max-width: 62rem; margin: 0 auto; }
+    #s-menu .home { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: 2.5rem; }
+    #s-menu .hero { grid-column: 1 / -1; padding: 2rem 1.75rem; }
+    #s-menu .hero strong { font-size: 1.45rem; }
+    #s-menu .hero .hico { width: 3.4rem; height: 3.4rem; }
+    #s-menu .hgrid { display: contents; }
+    #s-menu .hcard { min-height: 9rem; padding: 1.25rem; }
+    #s-menu .hcard svg { width: 2rem; height: 2rem; }
+    #s-menu .hcard strong { font-size: 1.1rem; }
+    #s-menu .hrow { grid-column: 1 / -1; }
+    /* projetos em grade */
+    #s-projects .psec, #s-projects .pmsg { padding-left: max(1.5rem, calc((100% - 62rem) / 2)); padding-right: max(1.5rem, calc((100% - 62rem) / 2)); }
+    #s-projects .plist { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1rem; align-content: start; padding: 0.5rem max(1.5rem, calc((100% - 62rem) / 2)) 6rem; }
+    #s-projects .plist .empty { grid-column: 1 / -1; }
+    #s-projects .pitem { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    #s-projects .pcard.pad { flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 0; }
+    #s-projects .pcard .thumb { width: 100%; height: 8.5rem; border-radius: 0; }
+    #s-projects .pcard .thumb svg { width: 5rem; height: 5rem; }
+    #s-projects .pinfo { padding: 0.8rem 0.95rem 0.9rem; }
+    #s-projects .plist .pexp, #s-projects .plist .pdel { top: 0.5rem; right: 0.5rem; transform: none; width: 2.3rem; height: 2.3rem; min-width: 0; padding: 0; background: rgba(8, 12, 18, 0.62); color: #fff; border-radius: 6px; opacity: 0; transition: opacity 0.12s; }
+    #s-projects .plist .pexp { right: 3rem; }
+    #s-projects .pitem:hover .pexp, #s-projects .pitem:hover .pdel, #s-projects .pitem:focus-within .pexp, #s-projects .pitem:focus-within .pdel, #s-projects .pitem.armed .pdel { opacity: 1; }
+    #s-projects .pitem.armed .pdel { background: var(--danger); width: auto; min-width: 2.3rem; padding: 0 0.5rem; }
+    #s-projects .pfoot { justify-content: center; }
+    #s-projects .pfoot .pbtn { flex: 0 1 16rem; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #s-menu .hero:hover, #s-menu .hcard:hover, #s-menu .hrow:hover { border-color: var(--accent); }
+    #s-projects .pitem:hover { border-color: var(--accent); }
+    #l-list .item:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -767,7 +808,7 @@
           <h1 id="t-menu" tabindex="-1">Strat</h1>
           <p class="tip">Engine 2D em blocos</p>
         </div>
-        <span class="ver">3.0</span>
+        <span class="ver">3.0.1</span>
       </div>
     </header>
     <div class="content">
@@ -793,7 +834,7 @@
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <p class="foot pad">Strat 3.0 · editor</p>
+      <p class="foot pad">Strat 3.0.1 · editor</p>
     </div>
   </section>
 
@@ -916,7 +957,7 @@
     <div class="content pad cred">
       <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
       <h3>Strat</h3>
-      <p class="cver">Versão 3.0</p>
+      <p class="cver">Versão 3.0.1</p>
       <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
       <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
       <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
@@ -2229,7 +2270,14 @@
     if (dg.moved) save(); else if (tap) selectObj(dg.idx);
     dg = null;
   }
-  stageEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  stageEl.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+    if (editor.dataset.run === "1") return;
+    var sp = e.target.closest(".sp"); if (!sp) return;
+    var objs = curScene().objects, idx = -1; objs.forEach(function (o, i) { if (o.id === sp.dataset.oid) idx = i; });
+    if (idx < 0) return; if (dg) { clearTimeout(dg.timer); dg.sp.classList.remove("lift"); dg = null; }
+    selectObj(idx); openOc(objs[idx]);
+  });
   stageEl.addEventListener("pointerdown", function (e) {
     if (editor.dataset.run === "1" || dg) return;
     var sp = e.target.closest(".sp"); if (!sp || (e.pointerType === "mouse" && e.button !== 0)) return;
@@ -2521,7 +2569,7 @@
   function startRun(box) {
     stopRun(false); wakeOn();
     conRun = [];
-    rt = { box: box, keys: {}, touch: null, touchDown: false, raf: 0, vars: {}, goto: null, lists: {}, vol: null, st: {}, threads: [], hudKeys: [], hudNames: {}, scene: null, sounds: [], texts: {}, fs: 0, t0: performance.now() };
+    rt = { box: box, keys: {}, touch: null, touchDown: false, ptrs: {}, raf: 0, vars: {}, goto: null, lists: {}, vol: null, st: {}, threads: [], hudKeys: [], hudNames: {}, scene: null, sounds: [], texts: {}, fs: 0, t0: performance.now() };
     preloadAudios(); preloadFonts();
     initScene(curScene());
     fire("bandeira");
@@ -2826,14 +2874,17 @@
     var cx = rt.cam ? rt.cam.x / 2 : 0, cy = rt.cam ? rt.cam.y / 2 : 0;
     rt.touch = { x: (e.clientX - r.left) / r.width * 100 + cx, y: (e.clientY - r.top) / r.height * 100 - cy };
   }
+  /* multi-toque: cada dedo (pointerId) é acompanhado à parte; um objeto fica "pressionado" enquanto houver pelo menos um dedo nele */
   function tapRun(e) {
     if (!rt || e.currentTarget !== rt.box) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     setTouch(e); rt.touchDown = true; fire("tela");
     var sp = e.target.closest(".sp"), st = sp && rt.st[sp.dataset.oid];
+    rt.ptrs[e.pointerId] = st ? sp.dataset.oid : "";
     if (!st) return;
-    st.held = true; fire("tocar", undefined, sp.dataset.oid);
+    st.hn = (st.hn | 0) + 1; st.held = true; fire("tocar", undefined, sp.dataset.oid);
   }
-  function moveRun(e) { if (rt && rt.touchDown && e.currentTarget === rt.box) setTouch(e); }
+  function moveRun(e) { if (rt && rt.ptrs[e.pointerId] !== undefined && e.currentTarget === rt.box) setTouch(e); }
   var KEYMAP = { ArrowLeft: "esquerda", ArrowRight: "direita", ArrowUp: "cima", ArrowDown: "baixo", " ": "espaco", Enter: "enter" };
   function keyName(e) {
     var k = KEYMAP[e.key]; if (k) return k;
@@ -2852,14 +2903,21 @@
     if (n === "espaco" || n === "enter") e.preventDefault();
     delete rt.keys[n];
   });
-  window.addEventListener("blur", function () { if (rt) rt.keys = {}; });
+  window.addEventListener("blur", function () {
+    if (!rt) return; rt.keys = {}; rt.ptrs = {}; rt.touchDown = false;
+    Object.keys(rt.st).forEach(function (id) { rt.st[id].hn = 0; rt.st[id].held = false; });
+  });
   function releaseAll(e) {
-    if (!rt) return;
-    rt.touchDown = false;
-    Object.keys(rt.st).forEach(function (id) {
-      var was = rt.st[id].held; rt.st[id].held = false;
-      if (was && e && e.type === "pointerup") fire("soltar", undefined, id);
-    });
+    if (!rt || !e) return;
+    var pid = e.pointerId, oid = rt.ptrs[pid];
+    if (oid === undefined) return;
+    delete rt.ptrs[pid];
+    rt.touchDown = Object.keys(rt.ptrs).length > 0;
+    var st = oid && rt.st[oid];
+    if (st) {
+      st.hn = Math.max(0, (st.hn | 0) - 1);
+      if (!st.hn) { st.held = false; if (e.type === "pointerup") fire("soltar", undefined, oid); }
+    }
   }
   stageEl.addEventListener("pointerdown", tapRun);
   $("#play-stage").addEventListener("pointerdown", tapRun);
@@ -3157,7 +3215,7 @@
   });
 
   /* ---------- blocos: arrastar ---------- */
-  var pending = null, drag = null, lpTimer = 0, bmenu = null, selBlk = null;
+  var pending = null, drag = null, lpTimer = 0, bmenu = null, selBlk = null, tipPin = false;
   function oneEnd(bl, bi) {
     if (!CONT[bl[bi].k]) return bi + 1;
     var d = 0;
@@ -3188,9 +3246,23 @@
       renderWs(); save(); beep(500, 0.08);
     });
   }
-  document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest("#ws-inner .blk")) e.preventDefault(); });
+  document.addEventListener("contextmenu", function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var b = t.closest("#ws-inner .blk");
+    if (b) {
+      e.preventDefault();
+      if (b.classList.contains("cap") || t.closest("input, select, button.sl")) return;
+      clearTimeout(lpTimer); pending = null;
+      if (!drag) showBmenu(b, +b.closest(".stack-b").dataset.i, +b.dataset.i);
+      return;
+    }
+    var pb = t.closest("#strip .blk");
+    if (pb) { e.preventDefault(); clearTimeout(lpTimer); pending = null; showTip(pb.dataset.k); tipPin = true; }
+  });
   document.addEventListener("pointerdown", function (e) {
     if (bmenu && !(e.target.closest && e.target.closest("#bmenu"))) hideBmenu();
+    if (tipPin) { tipPin = false; hideTip(); }
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     var b = e.target.closest && e.target.closest(".blk");
     if (!b || e.target.closest("input, select, button.sl")) return;
     var inPal = !!b.closest("#strip"), inWs = !!b.closest("#ws-inner");
@@ -3219,7 +3291,7 @@
     if (drag) moveDrag(e);
   });
   document.addEventListener("pointerup", function (e) {
-    clearTimeout(lpTimer); hideTip();
+    clearTimeout(lpTimer); if (!tipPin) hideTip();
     if (drag) finishDrag(e);
     else if (pending && e.pointerId === pending.id && pending.inPal) tapAdd(pending.info);
     pending = null;
@@ -3439,7 +3511,11 @@
   $("#oc-img").addEventListener("click", function () { if (!applyOc()) return; var o = ocObj; dOc.hidden = true; ocObj = null; saveNow(); renderEditor(); renderPanels(); openImages(o); });
   (function () {
     var grid = $("#o-grid");
-    grid.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    grid.addEventListener("contextmenu", function (e) {
+      e.preventDefault(); cancelLp();
+      var card = e.target.closest(".card"); if (!card || card.classList.contains("add")) return;
+      var o = curScene().objects[+card.dataset.i]; if (o) openOc(o);
+    });
     grid.addEventListener("pointerdown", function (e) {
       var card = e.target.closest(".card"); if (!card || card.classList.contains("add") || e.target.closest("button")) return;
       var i = +card.dataset.i; lpC = { x: e.clientX, y: e.clientY };
