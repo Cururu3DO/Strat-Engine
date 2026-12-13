@@ -265,14 +265,7 @@
   .blk[data-cat="aparencia"] { --bg-c: #7A52A8; --fg-c: #fff; }
   .blk[data-cat="som"] { --bg-c: #2A7F72; --fg-c: #fff; }
   .blk[data-cat="controle"] { --bg-c: #5A63B8; --fg-c: #fff; }
-  .blk[data-cat="condicoes"] { --bg-c: #3D7A8A; --fg-c: #fff; }
   .blk[data-cat="variaveis"] { --bg-c: #A8404A; --fg-c: #fff; }
-  .blk[data-cat="animacao"] { --bg-c: #A24D7E; --fg-c: #fff; }
-  .blk[data-cat="fisica"] { --bg-c: #B5502A; --fg-c: #fff; }
-  .blk[data-cat="camera"] { --bg-c: #4A7C3A; --fg-c: #fff; }
-  .blk[data-cat="copias"] { --bg-c: #1F7F96; --fg-c: #fff; }
-  .blk[data-cat="listas"] { --bg-c: #75703A; --fg-c: #fff; }
-  .blk[data-cat="fim"] { --bg-c: #5A6573; --fg-c: #fff; }
   .blk .in, .blk .val {
     min-width: 2.2ch; border: 0; border-radius: 3px; padding: 0.1rem 0.4rem; margin: 0;
     background: rgba(255, 255, 255, 0.95); color: #1C2630; font-weight: 500; font-size: inherit; text-align: center; line-height: 1.3;
@@ -296,8 +289,8 @@
 
   .stage-area { flex: 1 1 0; min-height: 0; container-type: size; }
   .stage { position: relative; container-type: size; overflow: hidden; width: 100%; height: 100%; background: var(--stage); touch-action: none; user-select: none; -webkit-user-select: none; }
-  .sp { position: absolute; width: calc(30cqmin * var(--k, 1) * var(--wf, 1)); aspect-ratio: var(--ar, 1); transform: translate(-50%, -50%); transition: transform 0.14s ease, filter 0.14s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  .editor:not([data-run="1"]) .stage .sp { cursor: grab; }
+  .sp { position: absolute; width: calc(30cqmin * var(--k, 1) * var(--wf, 1)); aspect-ratio: var(--ar, 1); transform: translate(-50%, -50%) rotate(var(--rot, 0deg)); transition: filter 0.14s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .editor:not([data-run="1"]) .stage .sp { cursor: grab; transition: transform 0.14s ease, filter 0.14s ease; }
   .editor:not([data-run="1"]) .stage .sp.sel { outline: 1.5px dashed var(--accent); outline-offset: 3px; border-radius: 4px; }
   .sp.lift { transform: translate(-50%, -50%) scale(1.18); filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.38)); z-index: 5; cursor: grabbing !important; }
   .sp.hid { display: none; }
@@ -433,6 +426,36 @@
   .sw { width: 1.9rem; height: 1.9rem; border-radius: 4px; border: 2px solid var(--line); padding: 0; }
   .sw[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
   .spr-row label { font-size: 0.82rem; color: var(--muted); }
+  /* ---- layout novo do editor ---- */
+  .editor .appbar .ttl strong { font-size: 0.95rem; font-weight: 600; }
+  .editor .icon.run { background: var(--accent); color: var(--on-accent); border-radius: 4px; }
+  .editor .icon.run svg { width: 1.25rem; height: 1.25rem; }
+  .tools { flex: none; position: relative; z-index: 10; display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem max(0.5rem, env(safe-area-inset-left, 0px)); background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 2.9rem; }
+  .tools .tsp { flex: 1; }
+  .tools .tb { min-height: 2.2rem; padding: 0 0.7rem; display: inline-flex; align-items: center; gap: 0.4rem; background: var(--stage); border: 1px solid var(--line); color: var(--ink); border-radius: 3px; font-size: 0.8rem; font-weight: 500; }
+  .tools .tb svg { width: 1rem; height: 1rem; }
+  .tools .icon { width: 2.4rem; height: 2.4rem; }
+  .pal-head { height: 2.6rem; padding: 0; gap: 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .lines { gap: 0; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+  .lines::-webkit-scrollbar { display: none; }
+  .cat { flex: none; display: flex; align-items: center; gap: 0.4rem; padding: 0 0.75rem; color: var(--muted); font-size: 0.78rem; font-weight: 500; border-top: 2px solid transparent; }
+  .cat::before { display: none; }
+  .cat i { width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--cc); display: block; }
+  .cat[aria-pressed="true"] { color: var(--ink); border-top-color: var(--accent); }
+  .pal-close { margin-right: 0.2rem; }
+  .strip { padding-top: 0.5rem; padding-bottom: 0.7rem; }
+  .psec { padding: 0.9rem 1rem 0.4rem; color: var(--muted); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .plist { padding-bottom: 5.5rem; }
+  .fab { display: none; }
+  #p-import { display: none; }
+  .pfoot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 0.5rem; padding: 0.7rem max(1rem, env(safe-area-inset-right, 0px)) max(0.7rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); background: var(--surface); border-top: 1px solid var(--line); z-index: 4; }
+  .pbtn { flex: 1; min-height: 2.75rem; border-radius: 4px; border: 1px solid var(--line); background: var(--stage); color: var(--ink); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .pbtn.pri { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pbtn svg { width: 1rem; height: 1rem; }
+  .proj { position: relative; }
+  .lbl { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; color: var(--muted); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .lbl i { flex: 1; height: 1px; background: var(--line); }
+
   /* ---- novo visual ---- */
   .appbar { border-bottom: 1px solid var(--line); }
   .sc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -495,14 +518,7 @@
   .cat[data-cat="aparencia"] { --cc: #9A6FC9; }
   .cat[data-cat="som"] { --cc: #3BA596; }
   .cat[data-cat="controle"] { --cc: #7A84D6; }
-  .cat[data-cat="condicoes"] { --cc: #3F9AAE; }
   .cat[data-cat="variaveis"] { --cc: #D0606A; }
-  .cat[data-cat="animacao"] { --cc: #C4659A; }
-  .cat[data-cat="fisica"] { --cc: #D36A3D; }
-  .cat[data-cat="camera"] { --cc: #6FAE5C; }
-  .cat[data-cat="copias"] { --cc: #3FB0CC; }
-  .cat[data-cat="listas"] { --cc: #A9A456; }
-  .cat[data-cat="fim"] { --cc: #7B8795; }
   .pal-close { flex: none; width: 1.7rem; height: 1.7rem; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; border-radius: 50%; }
   .pal-close svg { width: 1.15rem; height: 1.15rem; }
   .pal-open { position: absolute; right: 30px; bottom: 0.6rem; z-index: 5; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; padding: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
@@ -578,14 +594,132 @@
   .splash .logo { width: 7.5rem; height: 7.5rem; margin: 0 auto 1.2rem; border-radius: 28px; background: rgba(255, 255, 255, 0.09); display: grid; place-items: center; }
   .splash .logo svg { width: 80%; height: 80%; }
   .splash .nm { font-size: 2.1rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-  .splash .tap { margin: 2.2rem 0 0; font-size: 1rem; color: rgba(255, 255, 255, 0.75); animation: sp-pulse 1.6s ease-in-out infinite; }
-  @keyframes sp-pulse { 50% { opacity: 0.25; } }
+  .splash .tap { display: inline-block; margin: 2.2rem 0 0; padding: 0.7rem 1.8rem; font-size: 1rem; font-weight: 600; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 999px; opacity: 0; transform: translateY(10px); animation: sp-up 0.5s ease 1.7s forwards, sp-pulse 1.6s ease-in-out 2.3s infinite; }
+  .splash .logo { animation: sp-bot 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.25) both, sp-float 3s ease-in-out 1.2s infinite; }
+  .splash .nm { opacity: 0; animation: sp-nm 0.8s ease 0.9s forwards; }
+  @keyframes sp-bot { 0% { transform: translateX(-130vw) rotate(-18deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes sp-float { 50% { transform: translateY(-6px); } }
+  @keyframes sp-nm { from { opacity: 0; letter-spacing: 0.5em; } to { opacity: 1; letter-spacing: 0.14em; } }
+  @keyframes sp-up { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .splash .logo, .splash .nm, .splash .tap { animation: none; opacity: 1; transform: none; } }
+  @keyframes sp-pulse { 50% { opacity: 0.55; } }
   .play { position: fixed; inset: 0; z-index: 40; background: #05080F; overflow: hidden; }
   .play-box { position: absolute; display: grid; place-items: center; }
   .play-stage { position: relative; container-type: size; overflow: hidden; background: var(--stage); touch-action: none; user-select: none; -webkit-user-select: none; }
   .rothint { position: absolute; left: 50%; top: 0.7rem; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; border-radius: 20px; background: rgba(5, 8, 15, 0.82); color: #fff; font-size: 0.85rem; pointer-events: none; white-space: nowrap; }
   .pclose { position: absolute; left: 0.6rem; top: 0.6rem; z-index: 3; width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: rgba(5, 8, 15, 0.6); color: #fff; display: grid; place-items: center; padding: 0; }
   .pclose svg { width: 1.2rem; height: 1.2rem; }
+
+  /* v28 · categorias: controle segmentado */
+  .pal-head { height: auto; padding: 0.4rem 0.3rem 0.4rem 0.45rem; gap: 0.3rem; }
+  .lines { flex: 1; min-width: 0; height: auto; gap: 2px; padding: 3px; background: var(--stage); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  #cats .cat { position: relative; flex: 1 1 auto; min-width: 0; height: 2.1rem; padding: 0 0.15rem 3px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 0.66rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+  #cats .cat i, #cats .cat::before { display: none; }
+  #cats .cat::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 4px; height: 2px; border-radius: 2px; background: var(--cc); opacity: 0.5; transition: all 0.15s; }
+  #cats .cat[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--cc) 24%, var(--surface)); border-top: 0; }
+  #cats .cat[aria-pressed="true"]::after { opacity: 1; left: 12%; right: 12%; height: 3px; }
+  .pal-close { margin-right: 0; flex: none; }
+
+  /* v28 · computador: mesmo app, com layout em colunas, atalhos e hover */
+  @media (min-width: 900px) and (min-height: 520px) {
+    #s-editor:not([hidden]) { display: grid; grid-template-columns: minmax(380px, 40%) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; }
+    #s-editor > .appbar { grid-column: 1 / -1; grid-row: 1; }
+    #s-editor > .coach { grid-column: 1 / -1; grid-row: 2; }
+    #s-editor > .half:not(.bottom) { grid-column: 1; grid-row: 3; }
+    #s-editor > .tools { grid-column: 1; grid-row: 4; }
+    #s-editor > .half.bottom { grid-column: 2; grid-row: 3 / 5; border-left: 1px solid var(--line); }
+    .app { max-width: 47.5rem; }
+    .app:has(#s-editor:not([hidden])) { max-width: none; box-shadow: none; }
+    .panel { width: min(30%, 24rem); }
+    .strip { padding-bottom: 1rem; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tools .tb:hover, .icon:hover, .tbtn:hover { filter: brightness(1.18); }
+    #cats .cat:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--cc) 12%, transparent); color: var(--ink); }
+    #strip .blk:hover { filter: brightness(1.1); }
+    .pcard:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+    .splash .tap:hover { background: rgba(255, 255, 255, 0.12); }
+  }
+
+  /* v29 · tela inicial, configurações, créditos, modo sênior */
+  .appbar.home-bar .appbar-in { padding-top: 1.1rem; padding-bottom: 1.1rem; gap: 0.85rem; }
+  .home-bar .logo { width: 2.9rem; height: 2.9rem; padding: 0.25rem; border-radius: 9px; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+  .home-bar h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.1; }
+  .home-bar p { margin: 0.15rem 0 0; font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+  .home-bar .ver { margin-left: auto; font-family: var(--mono); font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.25); opacity: 0.8; }
+  .home { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 1rem; }
+  .hero { display: flex; align-items: center; gap: 0.95rem; width: 100%; padding: 1.1rem 1rem; text-align: left; color: var(--ink); border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line)); border-radius: 10px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, var(--surface)), var(--surface) 72%); }
+  .hico { flex: none; width: 2.8rem; height: 2.8rem; display: grid; place-items: center; border-radius: 10px; background: var(--accent); color: var(--on-accent); }
+  .hico svg { width: 1.4rem; height: 1.4rem; }
+  .htx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .htx strong { font-size: 1.1rem; font-weight: 600; }
+  .htx small, .hcard small { color: var(--muted); font-size: 0.8rem; }
+  .hero .chev, .hrow .chev { flex: none; width: 1.2rem; height: 1.2rem; color: var(--muted); }
+  .hgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .hcard { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 0.95rem; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-height: 6.2rem; }
+  .hcard svg { width: 1.55rem; height: 1.55rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .hcard strong { font-size: 0.98rem; font-weight: 600; }
+  .hrow { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.8rem 1rem; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-weight: 500; }
+  .hrow svg:first-child { width: 1.3rem; height: 1.3rem; color: var(--accent); }
+  .hrow span { flex: 1; }
+  .hero:active, .hcard:active, .hrow:active { filter: brightness(1.12); }
+  .sgrp { margin: 0.4rem 0 -0.4rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .row .label small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  .accs { display: flex; gap: 0.8rem; padding: 0.35rem 0.25rem 0.5rem; }
+  .accs label { position: relative; display: block; flex: none; width: 2.2rem; height: 2.2rem; padding: 0; border: 0; background: none; border-radius: 50%; }
+  .accs input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .accs span { display: block; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--bg); }
+  .accs input:checked + span { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); }
+  .accs input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .cred { align-items: center; text-align: center; gap: 0.35rem; padding-top: 2rem; }
+  .clogo { width: 6rem; height: 6rem; padding: 0.7rem; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  .cred h3 { margin: 0.7rem 0 0; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .cver { margin: 0 0 1rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .cblk { width: 100%; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.45rem; }
+  .cblk .cl { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .cblk strong { font-size: 1.05rem; font-weight: 600; }
+  .cblk small { color: var(--muted); font-size: 0.8rem; }
+  .fpsb { position: absolute; right: 0.4rem; bottom: 0.4rem; z-index: 6; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(5, 8, 15, 0.7); color: #8DE6A8; font: 600 0.68rem var(--mono); pointer-events: none; }
+  /* modo sênior: esconde textos de ajuda */
+  [data-senior="1"] .tip, [data-senior="1"] p.hint:not(#con-sum), [data-senior="1"] span.hint, [data-senior="1"] .ws-hint, [data-senior="1"] .sample { display: none !important; }
+  [data-senior="1"] .home-bar .wm { display: block; }
+  [data-motion="0"] *, [data-motion="0"] *::before, [data-motion="0"] *::after { animation: none !important; transition: none !important; }
+  [data-motion="0"] .splash .logo, [data-motion="0"] .splash .nm, [data-motion="0"] .splash .tap { opacity: 1; transform: none; }
+
+  /* v30 · palco encostado no topo, sem faixas pretas; blocos até a borda de baixo */
+  #s-editor > .half:not(.bottom) { flex: none; }
+  .stage-area { background: var(--stage); }
+  .editor[data-ori="h"] .stage-area { flex: none; width: 100%; aspect-ratio: 16 / 9; max-height: 44vh; }
+  .editor[data-ori="v"] .stage-area { flex: none; width: 100%; height: 42vh; }
+  body::after { content: ""; position: fixed; inset: auto 0 0; height: env(safe-area-inset-bottom, 0px); background: var(--bg); z-index: 10; pointer-events: none; }
+  @media (min-width: 900px) and (min-height: 520px) {
+    #s-editor > .half:not(.bottom) { flex: 1 1 0; }
+    #s-editor .stage-area { flex: 1 1 0; width: auto; height: auto; aspect-ratio: auto; max-height: none; }
+  }
+  /* ---- v3.0 · editor de sprite profissional ---- */
+  .spr-stage { background: var(--page); background-image: radial-gradient(rgba(127,140,160,0.18) 1px, transparent 1px); background-size: 14px 14px; padding: 0.75rem; }
+  .spr-wrap { border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 0 0 4px rgba(127,140,160,0.10), 0 8px 28px rgba(0,0,0,0.35); }
+  .spr-tools { padding-top: 0; gap: 0; background: var(--surface); }
+  .spr-tools > .spr-tools, #d-spr #sp-draw, #d-spr #sp-place { gap: 0; }
+  #d-spr .spr-row.sc { padding: 0.45rem 0; border-bottom: 1px solid var(--line); gap: 0.3rem; }
+  #d-spr .spr-row.sc:last-child { border-bottom: 0; }
+  #d-spr .spr-row[data-l]::before { content: attr(data-l); flex: none; position: sticky; left: 0; z-index: 1; width: 3.1rem; align-self: stretch; display: flex; align-items: center; padding-right: 0.3rem; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+  #d-spr .tbtn { min-height: 2.35rem; min-width: 2.35rem; background: var(--stage); border-color: transparent; border-radius: 4px; color: var(--ink); }
+  #d-spr .tbtn:active { filter: brightness(1.25); }
+  #d-spr .tbtn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  #d-spr .sep { margin: 0 0.15rem; }
+  #d-spr .cbtn { width: 2.35rem; height: 2.35rem; border: 1px solid var(--line); border-radius: 4px; }
+  #d-spr .cbtn::after { display: none; }
+  #d-spr .sw { width: 1.7rem; height: 1.7rem; border: 1px solid var(--line); border-radius: 3px; }
+  #d-spr .sw[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #d-spr .appbar .ttl strong { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em; }
+  #d-hit .spr-tools { padding-top: 0.5rem; }
+  #d-hit .tbtn { background: var(--stage); border-color: transparent; }
+  #d-hit .tbtn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  #r-text code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86em; background: var(--stage); border: 1px solid var(--line); border-radius: 3px; padding: 0.05rem 0.3rem; }
+  /* aula em andamento: palco menor para sobrar espaço aos blocos */
+  .editor[data-ori="v"]:has(#coach:not([hidden])) .stage-area { height: 28vh; }
+  .editor[data-ori="h"]:has(#coach:not([hidden])) .stage-area { max-height: 30vh; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -626,40 +760,40 @@
 
   <!-- Menu inicial -->
   <section class="screen" id="s-menu" aria-labelledby="t-menu">
-    <header class="appbar tall">
+    <header class="appbar tall home-bar">
       <div class="appbar-in pad">
         <svg class="logo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
-        <div>
+        <div class="wm">
           <h1 id="t-menu" tabindex="-1">Strat</h1>
-          <p>Monte jogos 2D com blocos, direto no celular.</p>
+          <p class="tip">Engine 2D em blocos</p>
         </div>
+        <span class="ver">3.0</span>
       </div>
     </header>
     <div class="content">
-      <ul class="list">
-        <li>
-          <button class="item pad" id="b-create" type="button">
-            <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-            <span class="txt"><strong>Criar projeto</strong><small>Seus jogos e novos projetos</small></span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      <div class="home pad">
+        <button class="hero" id="b-create" type="button">
+          <span class="hico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="htx"><strong>Criar projeto</strong><small class="tip">Seus jogos e novos projetos</small></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="hgrid">
+          <button class="hcard" id="b-lessons" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v13C9.5 17 6.5 17 4 18.5zM12 5.5c2.5-1.5 5.5-1.5 8 0v13c-2.5-1.5-5.5-1.5-8 0"/></svg>
+            <strong>Aulas</strong><small class="tip">Aprenda passo a passo</small>
           </button>
-        </li>
-        <li>
-          <button class="item pad" id="b-lessons" type="button">
-            <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v13C9.5 17 6.5 17 4 18.5zM12 5.5c2.5-1.5 5.5-1.5 8 0v13c-2.5-1.5-5.5-1.5-8 0"/></svg></span>
-            <span class="txt"><strong>Aulas</strong><small>Aprenda a fazer jogos passo a passo</small></span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          <button class="hcard" id="b-settings" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+            <strong>Configurações</strong><small class="tip">Tema, ajuda e jogo</small>
           </button>
-        </li>
-        <li>
-          <button class="item pad" id="b-settings" type="button">
-            <span class="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span>
-            <span class="txt"><strong>Configurações</strong><small>Tema, som e tamanho dos blocos</small></span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </li>
-      </ul>
-      <p class="foot pad">Strat 2.0 · editor</p>
+        </div>
+        <button class="hrow" id="b-credits" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>
+          <span>Créditos</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="foot pad">Strat 3.0 · editor</p>
     </div>
   </section>
 
@@ -701,7 +835,12 @@
       </div>
     </header>
     <p class="pmsg" id="p-msg" role="status"></p>
+    <div class="psec">Projetos recentes</div>
     <ul class="plist" id="plist"></ul>
+    <div class="pfoot">
+      <button class="pbtn" id="p-imp2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg>Importar</button>
+      <button class="pbtn pri" id="p-new2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo projeto</button>
+    </div>
     <button class="fab" id="fab" type="button" aria-label="Novo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   </section>
 
@@ -711,11 +850,9 @@
       <div class="appbar-in pad">
         <button class="icon" id="e-back" type="button" aria-label="Voltar aos projetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
         <div class="ttl"><strong id="e-name"></strong><span id="e-sub"></span></div>
-        <button class="icon flag" id="e-flag" type="button" aria-label="Bandeira verde: executar"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h12l-3 4 3 4H6z"/></svg></button>
-        <button class="icon stop" id="e-stop" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
         <button class="icon" id="e-con" type="button" aria-label="Console: erros, avisos e dicas" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5 5-5 5M12 18h8"/></svg><span class="cbadge" id="e-conn" hidden></span></button>
         <button class="icon" id="e-cfg" type="button" aria-label="Configurações do projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>
-        <button class="icon" id="e-full" type="button" aria-label="Executar em tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="icon run" id="e-full" type="button" aria-label="Executar em tela cheia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
       </div>
     </header>
     <div class="coach pad" id="coach" hidden>
@@ -725,6 +862,13 @@
     </div>
     <div class="half">
       <div class="stage-area"><div class="stage" id="e-stage"></div></div>
+    </div>
+    <div class="tools" id="e-tools">
+      <button class="tb" id="t-scn" type="button" aria-label="Abrir cenas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Cenas</button>
+      <button class="tb" id="t-obj" type="button" aria-label="Abrir objetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Objetos</button>
+      <span class="tsp"></span>
+      <button class="icon flag" id="e-flag" type="button" aria-label="Bandeira verde: executar"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h12l-3 4 3 4H6z"/></svg></button>
+      <button class="icon stop" id="e-stop" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
     </div>
     <div class="half bottom">
       <div class="ws" id="ws"><div class="ws-inner" id="ws-inner"></div><p class="ws-hint" id="ws-hint">Arraste os blocos de baixo até aqui. Arraste o fundo para mover e use dois dedos para dar zoom.</p></div>
@@ -762,6 +906,23 @@
   </section>
 
   <!-- Configurações -->
+  <section class="screen" id="s-credits" aria-labelledby="t-credits" hidden>
+    <header class="appbar">
+      <div class="appbar-in pad">
+        <button class="icon" type="button" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+        <h2 id="t-credits" tabindex="-1">Créditos</h2>
+      </div>
+    </header>
+    <div class="content pad cred">
+      <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
+      <h3>Strat</h3>
+      <p class="cver">Versão 3.0</p>
+      <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
+      <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
+      <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
+      <p class="hint">Feita para criar jogos 2D simples, no celular ou no computador.</p>
+    </div>
+  </section>
   <section class="screen" id="s-settings" aria-labelledby="t-settings" hidden>
     <header class="appbar">
       <div class="appbar-in pad">
@@ -770,6 +931,7 @@
       </div>
     </header>
     <div class="content pad">
+      <p class="sgrp">Aparência</p>
       <fieldset class="field">
         <legend>Tema</legend>
         <div class="seg">
@@ -778,17 +940,16 @@
           <label><input type="radio" name="theme" value="dark"><span>Escuro</span></label>
         </div>
       </fieldset>
-
-      <div class="row">
-        <span class="label" id="l-tips">Dicas ao adicionar blocos</span>
-        <span class="switch"><input type="checkbox" id="o-tips" role="switch" aria-labelledby="l-tips"><span class="track"></span></span>
-      </div>
-
-      <div class="row">
-        <span class="label" id="l-sound">Sons da interface</span>
-        <span class="switch"><input type="checkbox" id="o-sound" role="switch" aria-labelledby="l-sound"><span class="track"></span></span>
-      </div>
-
+      <fieldset class="field">
+        <legend>Cor de destaque</legend>
+        <div class="accs">
+          <label><input type="radio" name="accent" value="azul"><span style="--c:#4D9DE0" title="Azul"></span></label>
+          <label><input type="radio" name="accent" value="verde"><span style="--c:#3FB67A" title="Verde"></span></label>
+          <label><input type="radio" name="accent" value="roxo"><span style="--c:#9B7BE0" title="Roxo"></span></label>
+          <label><input type="radio" name="accent" value="laranja"><span style="--c:#E8923A" title="Laranja"></span></label>
+          <label><input type="radio" name="accent" value="rosa"><span style="--c:#E0679C" title="Rosa"></span></label>
+        </div>
+      </fieldset>
       <fieldset class="field">
         <legend>Tamanho dos blocos</legend>
         <div class="seg">
@@ -801,6 +962,34 @@
           <div class="blk hat" data-cat="eventos"><span>Ao tocar a bandeira verde</span></div>
         </div>
       </fieldset>
+      <div class="row">
+        <span class="label" id="l-motion">Reduzir animações</span>
+        <span class="switch"><input type="checkbox" id="o-motion" role="switch" aria-labelledby="l-motion"><span class="track"></span></span>
+      </div>
+
+      <p class="sgrp">Ajuda</p>
+      <div class="row">
+        <span class="label" id="l-senior">Modo sênior<small class="tip">Oculta dicas e textos de ajuda</small></span>
+        <span class="switch"><input type="checkbox" id="o-senior" role="switch" aria-labelledby="l-senior"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label" id="l-tips">Dicas ao adicionar blocos</span>
+        <span class="switch"><input type="checkbox" id="o-tips" role="switch" aria-labelledby="l-tips"><span class="track"></span></span>
+      </div>
+
+      <p class="sgrp">Jogo</p>
+      <div class="row">
+        <span class="label" id="l-fps">Mostrar FPS ao jogar<small class="tip">Contador no canto da tela</small></span>
+        <span class="switch"><input type="checkbox" id="o-fps" role="switch" aria-labelledby="l-fps"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label" id="l-awake">Manter a tela ligada ao jogar</span>
+        <span class="switch"><input type="checkbox" id="o-awake" role="switch" aria-labelledby="l-awake"><span class="track"></span></span>
+      </div>
+      <div class="row">
+        <span class="label" id="l-sound">Sons da interface</span>
+        <span class="switch"><input type="checkbox" id="o-sound" role="switch" aria-labelledby="l-sound"><span class="track"></span></span>
+      </div>
 
       <p class="saved" id="o-saved" role="status">As escolhas ficam salvas neste aparelho.</p>
       <div><button class="btn" id="b-reset" type="button">Restaurar padrões</button></div>
@@ -1041,6 +1230,11 @@
     <div class="spr-row">
       <button class="tbtn ic" type="button" data-ht="pen" aria-pressed="true" aria-label="Desenhar área" title="Desenhar área"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button>
       <button class="tbtn ic" type="button" data-ht="eraser" aria-pressed="false" aria-label="Apagar área" title="Apagar área"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l8-9 7 7-4 4H8z"/><path d="M11 18h9"/></svg></button>
+
+      <button class="tbtn ic" type="button" data-ht="bucket" aria-pressed="false" aria-label="Balde: preencher ou esvaziar área" title="Balde: preencher ou esvaziar área"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6 7 7-6 6z"/><path d="M19 15c1 1.6 1.5 2.4 1.5 3a1.5 1.5 0 0 1-3 0c0-.6.5-1.4 1.5-3z"/></svg></button>
+      <button class="tbtn ic" type="button" id="ht-auto" aria-label="Automático: contornar a imagem" title="Automático: contornar a imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.7 1.8L20.5 17.5l-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></button>
+      <button class="tbtn ic" type="button" id="ht-box" aria-label="Caixa: retângulo em volta da imagem" title="Caixa: retângulo em volta da imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1" stroke-dasharray="3 2.5"/><path d="M8 15l3-4 2 2.5 2-3 2 4.5z"/></svg></button>
+      <button class="tbtn ic" type="button" id="ht-inv" aria-label="Inverter área" title="Inverter área"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>
       <button class="tbtn ic" type="button" id="ht-full" aria-label="Preencher tudo" title="Preencher tudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16M20 4L4 20" stroke-width="1.2"/></svg></button>
       <button class="tbtn ic" type="button" id="ht-clear" aria-label="Limpar tudo" title="Limpar tudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
     </div>
@@ -1063,7 +1257,7 @@
   </div>
   <div class="spr-tools pad">
     <div id="sp-draw" class="spr-tools" style="padding:0;border:0">
-    <div class="spr-row sc">
+    <div class="spr-row sc" data-l="Modo">
       <button class="tbtn ic" type="button" data-mode="pixel" aria-pressed="true" aria-label="Pixel art" title="Pixel art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg></button>
       <button class="tbtn ic" type="button" data-mode="free" aria-pressed="false" aria-label="Desenho livre" title="Desenho livre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-7 5 2 8-4s5-4 8-9"/></svg></button>
       <span class="sep"></span>
@@ -1074,17 +1268,18 @@
       </span>
       <span id="sp-fr" class="spr-row" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="16" cy="12" r="5"/></svg><input type="range" id="sp-size" min="2" max="48" value="10" aria-label="Espessura do traço" style="width:9rem"></span>
     </div>
-    <div class="spr-row sc">
+    <div class="spr-row sc" data-l="Pincel">
       <button class="tbtn ic" type="button" data-tool="pen" aria-pressed="true" aria-label="Lápis" title="Lápis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button>
       <button class="tbtn ic" type="button" data-tool="eraser" aria-pressed="false" aria-label="Borracha" title="Borracha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l8-9 7 7-4 4H8z"/><path d="M11 18h9"/></svg></button>
       <button class="tbtn ic" type="button" data-tool="fill" aria-pressed="false" aria-label="Balde de tinta" title="Balde de tinta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7-7 7z"/><path d="M20 15c0 2 2 2 2 4a2 2 0 0 1-4 0c0-2 2-2 2-4z"/></svg></button>
+      <button class="tbtn ic" type="button" data-tool="pick" aria-pressed="false" aria-label="Conta-gotas: pegar cor do desenho" title="Conta-gotas: pegar cor do desenho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-3 1-6 6-3 1-1 3-2-2 3-1 1-3 6-6z"/><path d="M4 20l3-3"/></svg></button>
       <span class="sep"></span>
       <button class="tbtn ic" type="button" data-tool="line" aria-pressed="false" aria-label="Linha reta" title="Linha reta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"/></svg></button>
       <button class="tbtn ic" type="button" data-tool="rect" aria-pressed="false" aria-label="Quadrado" title="Quadrado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg></button>
       <button class="tbtn ic" type="button" data-tool="ellipse" aria-pressed="false" aria-label="Círculo" title="Círculo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-shfill" aria-pressed="false" aria-label="Formas preenchidas" title="Formas preenchidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></svg></button>
     </div>
-    <div class="spr-row sc">
+    <div class="spr-row sc" data-l="Editar">
       <button class="tbtn ic" type="button" id="sp-xform" aria-label="Transformar: mover, girar e redimensionar" title="Transformar: mover, girar e redimensionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-rotl" aria-label="Girar 90° para a esquerda" title="Girar 90° para a esquerda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1-1 5"/><path d="M4 4v5h5"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-rotr" aria-label="Girar 90° para a direita" title="Girar 90° para a direita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0 1 5"/><path d="M20 4v5h-5"/></svg></button>
@@ -1094,7 +1289,7 @@
       <button class="tbtn ic" type="button" id="sp-img" aria-label="Importar imagem" title="Importar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-clear" aria-label="Limpar tudo" title="Limpar tudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
     </div>
-    <div class="spr-row sc"><button class="cbtn" id="sp-colbtn" type="button" aria-label="Escolher cor" title="Escolher cor"></button><span class="spr-row sc" id="sp-sw" style="gap:0.4rem"></span></div>
+    <div class="spr-row sc" data-l="Cor"><button class="cbtn" id="sp-colbtn" type="button" aria-label="Escolher cor" title="Escolher cor"></button><span class="spr-row sc" id="sp-sw" style="gap:0.4rem"></span></div>
     </div>
     <div id="sp-place" class="spr-tools" style="padding:0;border:0" hidden>
       <div class="spr-row" id="sp-ratios" hidden>
@@ -1144,7 +1339,7 @@
   <div>
     <div class="logo"><svg aria-hidden="true"><use href="#robot"/></svg></div>
     <div class="nm">Strat</div>
-    <p class="tap">Toque para começar</p>
+    <p class="tap">Toque para jogar</p>
   </div>
 </div>
 
@@ -1170,7 +1365,7 @@
 
   /* ---------- armazenamento (pode falhar; a página funciona sem) ---------- */
   var KEY_SET = "strat.config", KEY_PROJ = "strat.projetos";
-  var DEFAULTS = { theme: "dark", sound: true, size: "m", tips: true };
+  var DEFAULTS = { theme: "dark", sound: true, size: "m", tips: true, senior: false, accent: "azul", reduce: false, fps: false, awake: true };
   function read(key, fallback) {
     if (PLAYER) return fallback;
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -1206,17 +1401,31 @@
 
   /* ---------- configurações ---------- */
   var SCALES = { s: "0.85", m: "1", l: "1.2" };
+  var ACCENTS = { azul: null, verde: "#3FB67A", roxo: "#9B7BE0", laranja: "#E8923A", rosa: "#E0679C" };
+  function lumOf(h) { var n = parseInt(h.slice(1), 16); return (0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; }
+  function shade(h, f) { var n = parseInt(h.slice(1), 16), r = Math.round((n >> 16 & 255) * f), g = Math.round((n >> 8 & 255) * f), b = Math.round((n & 255) * f); return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); }
   function applySettings() {
     var root = document.documentElement;
     if (settings.theme === "light" || settings.theme === "dark" || settings.theme === "auto") root.setAttribute("data-theme", settings.theme);
     else root.removeAttribute("data-theme");
     root.style.setProperty("--scale", SCALES[settings.size] || "1");
+    root.setAttribute("data-senior", settings.senior ? "1" : "0");
+    root.setAttribute("data-motion", settings.reduce ? "0" : "1");
+    var ac = ACCENTS[settings.accent];
+    if (ac) {
+      var lightT = settings.theme === "light" || (settings.theme === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+      var c = lightT ? shade(ac, 0.72) : ac;
+      root.style.setProperty("--accent", c); root.style.setProperty("--focus", c); root.style.setProperty("--on-accent", lumOf(c) > 0.5 ? "#0B0F14" : "#FFFFFF");
+    } else { ["--accent", "--focus", "--on-accent"].forEach(function (p) { root.style.removeProperty(p); }); }
   }
   function syncControls() {
     $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === settings.theme; });
     $$('input[name="size"]').forEach(function (r) { r.checked = r.value === settings.size; });
     $("#o-sound").checked = !!settings.sound;
-    $("#o-tips").checked = settings.tips !== false;
+    $("#o-tips").checked = settings.tips !== false && !settings.senior; $("#o-tips").disabled = !!settings.senior;
+    $("#o-senior").checked = !!settings.senior; $("#o-motion").checked = !!settings.reduce;
+    $("#o-fps").checked = !!settings.fps; $("#o-awake").checked = settings.awake !== false;
+    $$('input[name="accent"]').forEach(function (r) { r.checked = r.value === settings.accent; });
   }
   function persist() {
     var ok = write(KEY_SET, settings);
@@ -1228,6 +1437,14 @@
   $$('input[name="size"]').forEach(function (r) {
     r.addEventListener("change", function () { settings.size = r.value; applySettings(); persist(); beep(560); });
   });
+  $$('input[name="accent"]').forEach(function (r) {
+    r.addEventListener("change", function () { settings.accent = r.value; applySettings(); persist(); beep(640); });
+  });
+  $("#o-senior").addEventListener("change", function (e) { settings.senior = e.target.checked; applySettings(); syncControls(); persist(); beep(700, 0.12); });
+  $("#o-motion").addEventListener("change", function (e) { settings.reduce = e.target.checked; applySettings(); persist(); beep(700, 0.12); });
+  $("#o-fps").addEventListener("change", function (e) { settings.fps = e.target.checked; persist(); beep(700, 0.12); });
+  $("#o-awake").addEventListener("change", function (e) { settings.awake = e.target.checked; persist(); beep(700, 0.12); });
+  $("#b-credits").addEventListener("click", function () { show("credits"); });
   $("#o-tips").addEventListener("change", function (e) { settings.tips = e.target.checked; persist(); beep(700, 0.12); });
   $("#o-sound").addEventListener("change", function (e) { settings.sound = e.target.checked; persist(); beep(700, 0.12); });
   $("#b-reset").addEventListener("click", function () {
@@ -1249,8 +1466,7 @@
   /* ---------- modelo de dados ---------- */
   var CATS = [
     { id: "eventos", nome: "Eventos" }, { id: "movimento", nome: "Movimento" }, { id: "aparencia", nome: "Aparência" },
-    { id: "animacao", nome: "Animação" }, { id: "som", nome: "Som" }, { id: "fisica", nome: "Física" }, { id: "camera", nome: "Câmera" },
-    { id: "controle", nome: "Controle" }, { id: "copias", nome: "Cópias" }, { id: "variaveis", nome: "Variáveis" }, { id: "listas", nome: "Listas" }
+    { id: "som", nome: "Som" }, { id: "controle", nome: "Controle" }, { id: "variaveis", nome: "Variáveis" }
   ];
   /* tipos: hat = início · cont = abre e fecha com Fim · cap = Fim/Senão (estruturais) · end = final de pilha */
   var BLOCKS = [
@@ -1258,6 +1474,9 @@
     { k: "tocar", c: "eventos", hat: true, t: "Ao tocar neste objeto" },
     { k: "pressionar", c: "eventos", hat: true, t: "Ao pressionar este objeto" },
     { k: "soltar", c: "eventos", hat: true, t: "Ao soltar este objeto" },
+    { k: "tela", c: "eventos", hat: true, t: "Quando a tela for tocada" },
+    { k: "tecla", c: "eventos", hat: true, t: "Quando a tecla {k} for pressionada", d: ["espaco"] },
+    { k: "teclat", c: "eventos", hat: true, t: "Quando a tecla {k} for tocada", d: ["espaco"] },
     { k: "nascer", c: "eventos", hat: true, t: "Ao nascer como cópia" },
     { k: "colidir", c: "eventos", hat: true, t: "Ao colidir com {o}", d: [""] },
     { k: "recebe", c: "eventos", hat: true, t: "Ao receber a mensagem {t}", d: ["aviso"] },
@@ -1268,30 +1487,32 @@
     { k: "dx", c: "movimento", t: "Definir X para {n}", d: [0] },
     { k: "dy", c: "movimento", t: "Definir Y para {n}", d: [0] },
     { k: "ir", c: "movimento", t: "Ir para X {n} Y {n}", d: [0, 0] },
-    { k: "inicio", c: "movimento", t: "Voltar ao início" },
-    { k: "colisao", c: "fisica", t: "Adicionar tipo de colisão {w} {h}", d: ["estatico"] },
-    { k: "pular", c: "fisica", t: "Pular com força {n}", d: [60] },
     { k: "irobj", c: "movimento", t: "Ir para o objeto {o}", d: [""] },
-    { k: "camseguir", c: "camera", t: "Câmera seguir {q}", d: [""] },
-    { k: "campara", c: "camera", t: "Câmera parar de seguir" },
-    { k: "fase", c: "camera", t: "Definir tamanho da fase {n} por {n} telas", d: [3, 1] },
-    { k: "fixar", c: "camera", t: "Fixar na tela" },
-    { k: "soltatela", c: "camera", t: "Soltar da tela" },
+    { k: "inicio", c: "movimento", t: "Voltar ao início" },
+    { k: "girar", c: "movimento", t: "Girar {n} graus", d: [15] },
+    { k: "apontar", c: "movimento", t: "Apontar para {g}", d: ["__toque"] },
+    { k: "passos", c: "movimento", t: "Andar {n} para a frente", d: [10] },
+    { k: "movobj", c: "movimento", t: "Mover {n} em direção a {g}", d: [5, "__toque"] },
+    { k: "rebater", c: "movimento", t: "Se tocar na borda, rebater" },
+    { k: "colisao", c: "movimento", t: "Adicionar tipo de colisão {w} {h}", d: ["estatico"] },
+    { k: "pular", c: "movimento", t: "Pular com força {n}", d: [60] },
+    { k: "camseguir", c: "movimento", t: "Câmera seguir {q}", d: [""] },
+    { k: "campara", c: "movimento", t: "Câmera parar de seguir" },
+    { k: "fase", c: "movimento", t: "Definir tamanho da fase {n} por {n} telas", d: [3, 1] },
+    { k: "fixar", c: "movimento", t: "Fixar na tela" },
     { k: "mostrar", c: "aparencia", t: "Mostrar" },
     { k: "esconder", c: "aparencia", t: "Esconder" },
     { k: "tamanho", c: "aparencia", t: "Mudar tamanho por {n}", d: [10] },
-    { k: "fantasia", c: "aparencia", t: "Definir sprite {f}", d: ["__next"] },
-    { k: "mostxt", c: "aparencia", t: "Mostrar texto {t} em X {n} Y {n} {p}", d: ["Pontos: {pontos}", 0, 80, ""] },
     { k: "tamdef", c: "aparencia", t: "Definir tamanho para {n}", d: [100] },
-    { k: "animini", c: "animacao", cont: true, t: "Adicionar animação {t} com {n} FPS", d: ["andar", 8] },
-    { k: "animacionar", c: "animacao", t: "Acionar animação {m}", d: [""] },
+    { k: "fantasia", c: "aparencia", t: "Definir sprite {f}", d: ["__next"] },
     { k: "trdef", c: "aparencia", t: "Definir transparência para {n}%", d: [50] },
-    { k: "trmud", c: "aparencia", t: "Mudar transparência por {n}", d: [10] },
     { k: "trfade", c: "aparencia", t: "Esmaecer até {n}% em {n} segundos", d: [100, 1] },
+    { k: "mostxt", c: "aparencia", t: "Mostrar texto {t} em X {n} Y {n} {p}", d: ["Pontos: {pontos}", 0, 80, ""] },
     { k: "escxt", c: "aparencia", t: "Esconder texto" },
+    { k: "animini", c: "aparencia", cont: true, t: "Adicionar animação {t} com {n} FPS", d: ["andar", 8] },
+    { k: "animacionar", c: "aparencia", t: "Acionar animação {m}", d: [""] },
     { k: "som", c: "som", t: "Tocar som {a}", d: [""] },
     { k: "parasom", c: "som", t: "Parar todos os sons" },
-    { k: "volume", c: "som", t: "Definir volume para {n}", d: [100] },
     { k: "esperar", c: "controle", t: "Esperar {n} segundos", d: [1] },
     { k: "esperaate", c: "controle", t: "Esperar até {n}", d: [""] },
     { k: "sempre", c: "controle", cont: true, t: "Sempre" },
@@ -1299,23 +1520,26 @@
     { k: "ate", c: "controle", cont: true, t: "Repetir até {n}", d: [""] },
     { k: "se", c: "controle", cont: true, t: "Se {n}", d: [""] },
     { k: "sesenao", c: "controle", cont: true, t: "Se {n}", pt: "Se {n} … Senão", d: [""] },
-    { k: "clonar", c: "copias", t: "Criar cópia deste objeto" },
-    { k: "clonaobj", c: "copias", t: "Criar cópia de {o}", d: [""] },
-    { k: "apaga", c: "copias", end: true, t: "Apagar esta cópia" },
+    { k: "parar", c: "controle", end: true, t: "Parar este script" },
+    { k: "clonar", c: "controle", t: "Criar cópia deste objeto" },
+    { k: "clonaobj", c: "controle", t: "Criar cópia de {o}", d: [""] },
+    { k: "apaga", c: "controle", end: true, t: "Apagar esta cópia" },
     { k: "cena", c: "controle", end: true, t: "Ir para a cena {s} com {z}", d: ["", "nenhuma"] },
     { k: "salvar", c: "controle", t: "Salvar jogo" },
     { k: "carregar", c: "controle", end: true, t: "Carregar jogo" },
     { k: "senao", c: "controle", cap: true, hid: true, t: "Senão" },
     { k: "fim", c: "controle", cap: true, hid: true, t: "Fim" },
-    { k: "criarlista", c: "listas", t: "Criar lista {t}", d: ["itens"] },
-    { k: "addlista", c: "listas", t: "Adicionar {n} à lista {t}", d: [1, "itens"] },
-    { k: "remlista", c: "listas", t: "Remover item {n} da lista {t}", d: [1, "itens"] },
-    { k: "deflista", c: "listas", t: "Definir item {n} da lista {t} para {n}", d: [1, "itens", 0] },
-    { k: "limpalista", c: "listas", t: "Esvaziar lista {t}", d: ["itens"] },
     { k: "defvar", c: "variaveis", t: "Definir variável {t} {n}", d: ["pontos", 0] },
     { k: "somvar", c: "variaveis", t: "Somar {n} a {t}", d: [1, "pontos"] },
-    { k: "mostvar", c: "variaveis", t: "Mostrar {t} na tela", d: ["pontos"] }
+    { k: "mostvar", c: "variaveis", t: "Mostrar {t} na tela", d: ["pontos"] },
+    { k: "addlista", c: "variaveis", t: "Adicionar {n} à lista {t}", d: [1, "itens"] },
+    { k: "remlista", c: "variaveis", t: "Remover item {n} da lista {t}", d: [1, "itens"] },
+    { k: "deflista", c: "variaveis", t: "Definir item {n} da lista {t} para {n}", d: [1, "itens", 0] },
+    { k: "limpalista", c: "variaveis", t: "Esvaziar lista {t}", d: ["itens"] }
   ];
+  var KEYS = [["espaco", "espaço"], ["esquerda", "seta ←"], ["direita", "seta →"], ["cima", "seta ↑"], ["baixo", "seta ↓"], ["enter", "enter"]]
+    .concat("abcdefghijklmnopqrstuvwxyz0123456789".split("").map(function (c) { return [c, c.toUpperCase()]; }));
+  function keyLabel(v) { var r = KEYS.filter(function (c) { return c[0] === v; })[0]; return r ? r[1] : v; }
   var TRANS = [["nenhuma", "sem animação"], ["escurecer", "escurecer"], ["clarear", "clarear"]];
   function transLabel(v) { var r = TRANS.filter(function (c) { return c[0] === v; })[0]; return r ? r[1] : v; }
   var COLT = [["estatico", "estático"], ["topdown", "dinâmico top-down"], ["plataforma", "dinâmico plataforma"]];
@@ -1326,6 +1550,15 @@
   var CONT = {}; BLOCKS.forEach(function (b) { if (b.cont) CONT[b.k] = true; });
   var tipT = 0;
   var TIPS = {
+ "tela": "Roda uma vez quando o jogador toca em qualquer lugar da tela. Combine com 'Apontar para o toque' ou 'Ir para X Y' para mirar e mover.",
+ "tecla": "Roda enquanto a tecla escolhida estiver pressionada (no computador). Ex.: tecla seta direita > Mudar X por 4. Ao soltar a tecla, para.",
+ "teclat": "Roda uma vez cada vez que a tecla escolhida é tocada (no computador). Ótimo para pular ou atirar.",
+ "girar": "Gira o objeto no sentido horário. Use um número negativo para girar para o outro lado. Combine com 'Andar para a frente'.",
+ "apontar": "Vira o objeto para olhar para o toque na tela ou para outro objeto. Depois, 'Andar para a frente' leva o objeto nessa direção.",
+ "passos": "Anda para a frente, na direção em que o objeto está virado (veja Girar e Apontar). Número negativo anda para trás.",
+ "movobj": "Move o objeto um pouco em direção ao toque ou a outro objeto, sem passar do alvo. Repita dentro de um 'Sempre' para perseguir.",
+"rebater": "Quando o objeto encosta na borda da tela, ele volta para dentro e inverte a direção, como uma bola quicando. Use com 'Andar para a frente' dentro de um 'Sempre'.",
+ "parar": "Para este script na hora: os blocos de baixo não rodam mais. Útil dentro de um 'Se'.",
  "animini": "Cria uma animação: dê um nome, escolha os quadros por segundo (FPS) e coloque dentro dele blocos 'Definir sprite', um por quadro. Termina no bloco Fim. Depois use 'Acionar animação'.",
  "quando": "Repete os blocos de baixo, o tempo todo, enquanto a condição for verdadeira. Ex.: Quando jogador = 1 > Mudar X por 5. Quando a condição fica falsa, para.",
  "bandeira": "Começa este script quando você toca na bandeira verde. É o ponto de partida do jogo: coloque aqui o que deve acontecer logo no início.",
@@ -1349,7 +1582,6 @@
  "campara": "A câmera para de seguir e fica onde está.",
  "fase": "Define o tamanho do mundo em telas (largura por altura). A câmera nunca sai dele.",
  "fixar": "Prende o objeto à tela: a câmera não o move. Use para placar, botões e outros itens da interface.",
- "soltatela": "Solta o objeto da tela para ele voltar a andar junto com o mundo.",
  "mostrar": "Faz o objeto aparecer.",
  "esconder": "Faz o objeto sumir. Ele continua existindo, só não aparece.",
  "tamanho": "Aumenta ou diminui o tamanho do objeto. Números negativos diminuem. O tamanho normal é 100.",
@@ -1359,11 +1591,9 @@
  "escxt": "Esconde o texto que este objeto mostrou na tela.",
  "animacionar": "Funciona como um Se: a animação só toca enquanto o evento estiver acontecendo (ex.: enquanto pressiona). Quando para de ser executado, a animação para e fica esperando outra ser acionada.",
  "trdef": "Define a transparência: 0 é totalmente visível e 100 é invisível.",
- "trmud": "Aumenta ou diminui a transparência aos poucos. Negativo deixa o objeto mais visível.",
  "trfade": "Muda a transparência suavemente até o valor escolhido, no tempo indicado. Bom para sumir e aparecer devagar.",
  "som": "Toca um som da lista de áudios do jogo. Toque no campo para escolher ou adicionar um arquivo.",
  "parasom": "Para todos os sons que estão tocando.",
- "volume": "Define o volume dos sons, de 0 (mudo) a 100 (máximo).",
  "esperar": "Pausa este script pelo número de segundos indicado e depois continua.",
  "esperaate": "Pausa este script até a condição ficar verdadeira. Ex.: esperar até estar tocando o chão.",
  "sempre": "Repete os blocos de dentro sem parar, até o jogo acabar. Termina no bloco Fim.",
@@ -1377,7 +1607,6 @@
  "cena": "Troca para outra cena do jogo, com uma transição opcional. Depois dele, nada mais roda neste script.",
  "salvar": "Salva o estado completo do jogo neste aparelho, para continuar depois.",
  "carregar": "Carrega o jogo salvo e volta exatamente de onde parou. Se não houver save, nada acontece.",
- "criarlista": "Cria uma lista vazia, para guardar vários valores, como itens ou pontuações.",
  "addlista": "Coloca um valor no fim da lista.",
  "remlista": "Remove o item da posição indicada. O primeiro item é o número 1.",
  "deflista": "Troca o valor de um item da lista. O primeiro item é o número 1.",
@@ -1388,7 +1617,7 @@
 };
   var tipK = null;
   function showTip(k) {
-    var d = DEF[k], tx = TIPS[k]; if (!d || !tx || settings.tips === false) return;
+    var d = DEF[k], tx = TIPS[k]; if (!d || !tx || settings.tips === false || settings.senior) return;
     var el = $("#btip");
     el.innerHTML = "<b></b><span></span>"; el.firstChild.textContent = d.t.replace(/\s*\{[a-z]\}/g, "…").trim(); el.lastChild.textContent = tx;
     tipK = k; el.hidden = false; placeTip(null);
@@ -1463,7 +1692,41 @@
     if (/^[0-9]/.test(s)) s = "j" + s;
     return s;
   }
+  /* limpa dados de projetos importados: tipos, cores, ids e tamanhos (evita quebrar ou injetar HTML/CSS) */
+  var hardened = typeof WeakSet === "function" ? new WeakSet() : null;
+  function hStr(v, n) { return typeof v === "string" ? v.slice(0, n) : (typeof v === "number" && isFinite(v) ? String(v) : ""); }
+  function hId(v) { var t = String(v == null ? "" : v).replace(/[^A-Za-z0-9_#.-]/g, "").slice(0, 40); return t || uid(); }
+  function hCol(v) { return typeof v === "string" && /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : null; }
+  function hImg(v) { return typeof v === "string" && /^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+\/=]*$/i.test(v) ? v : null; }
+  function hNum(v, d, lo, hi) { v = typeof v === "number" && isFinite(v) ? v : d; return Math.max(lo, Math.min(hi, v)); }
+  function harden(p) {
+    if (hardened) { if (hardened.has(p)) return; hardened.add(p); }
+    p.nome = hStr(p.nome, 60) || "Projeto"; p.id = hId(p.id);
+    p.pacote = typeof p.pacote === "string" ? p.pacote.replace(/[^A-Za-z0-9_.]/g, "").slice(0, 80) : "";
+    p.foto = hImg(p.foto);
+    p.vars = Array.isArray(p.vars) ? p.vars.slice(0, 200).map(function (v) { return hStr(v, 40); }).filter(Boolean) : [];
+    p.audios = Array.isArray(p.audios) ? p.audios.slice(0, 100).filter(function (a) { return a && typeof a === "object"; }).map(function (a) { a.id = hId(a.id); a.nome = hStr(a.nome, 60); return a; }) : [];
+    p.scenes = Array.isArray(p.scenes) ? p.scenes.slice(0, 50).filter(function (x) { return x && typeof x === "object"; }) : [];
+    p.scenes.forEach(function (sc) {
+      sc.id = hId(sc.id); sc.nome = hStr(sc.nome, 40) || "Cena";
+      sc.objects = Array.isArray(sc.objects) ? sc.objects.slice(0, 200).filter(function (o) { return o && typeof o === "object"; }) : [];
+      sc.objects.forEach(function (o) {
+        o.id = hId(o.id); o.nome = hStr(o.nome, 40) || "Objeto"; o.tipo = hStr(o.tipo, 20) || "sprite";
+        o.cor = hCol(o.cor); o.img = hImg(o.img);
+        o.x = hNum(o.x, 50, -2000, 2000); o.y = hNum(o.y, 50, -2000, 2000); if (o.tam != null) o.tam = hNum(o.tam, 100, 1, 2000);
+        o.fantasias = Array.isArray(o.fantasias) ? o.fantasias.slice(0, 100).filter(function (c) { return c && typeof c === "object"; }) : [];
+        o.fantasias.forEach(function (c) { c.id = hId(c.id); c.nome = hStr(c.nome, 40) || "Imagem"; c.cor = hCol(c.cor); c.img = hImg(c.img); });
+        o.stacks = Array.isArray(o.stacks) ? o.stacks.slice(0, 100).filter(function (k) { return k && typeof k === "object" && Array.isArray(k.blocks); }) : [];
+        o.stacks.forEach(function (k) {
+          k.x = hNum(k.x, 20, -5000, 5000); k.y = hNum(k.y, 20, -5000, 5000);
+          k.blocks = k.blocks.slice(0, 2000).filter(function (b) { return b && typeof b === "object" && typeof b.k === "string"; });
+          k.blocks.forEach(function (b) { b.v = Array.isArray(b.v) ? b.v.slice(0, 12).map(function (x) { return typeof x === "number" && isFinite(x) ? x : hStr(x, 500); }) : []; });
+        });
+      });
+    });
+  }
   function normalize(p) {
+    harden(p);
     p.pacote = p.pacote || ("com.strat." + slug(p.nome));
     p.foto = p.foto || null;
     p.audios = p.audios || [];
@@ -1485,7 +1748,7 @@
         }
         o.fi = Math.max(0, Math.min(o.fi | 0, o.fantasias.length - 1));
         var oldAn = (o.anims || []).filter(function (a) { return a && a.nome && a.frames && a.frames.length; });
-        var DROP = { criadado: 1, defdado: 1, somdado: 1, piscar: 1, volmud: 1, camdef: 1, cammov: 1, apagatodas: 1, animloop: 1, animdef: 1, animpara: 1, animvel: 1 };
+        var DROP = { criadado: 1, defdado: 1, somdado: 1, piscar: 1, volmud: 1, camdef: 1, cammov: 1, apagatodas: 1, animloop: 1, animdef: 1, animpara: 1, animvel: 1, soltatela: 1, volume: 1, criarlista: 1 };
         (o.stacks || []).forEach(function (stk) {
           if (!stk || !stk.blocks) return; var nb = [];
           stk.blocks.forEach(function (b) {
@@ -1493,6 +1756,7 @@
             if (b.k === "criavar") nb.push({ k: "defvar", v: [(b.v && b.v[0]) || "pontos", 0] });
             else if (b.k === "aleat") nb.push({ k: "ir", v: ["aleatorio(-80;80)", "aleatorio(-80;80)"] });
             else if (b.k === "animtocar") nb.push({ k: "animacionar", v: b.v || [] });
+            else if (b.k === "trmud") nb.push({ k: "trdef", v: ["transparencia + (" + ((b.v && b.v[0] != null && b.v[0] !== "") ? b.v[0] : 10) + ")"] });
             else if (!DROP[b.k]) nb.push(b);
           });
           stk.blocks = nb;
@@ -1567,6 +1831,8 @@
       ul.appendChild(li);
     });
   }
+  $("#p-imp2").addEventListener("click", function () { $("#p-import").click(); });
+  $("#p-new2").addEventListener("click", function () { $("#fab").click(); });
   $("#plist").addEventListener("click", function (e) {
     var li = e.target.closest(".pitem"); if (!li) return;
     var id = li.dataset.id;
@@ -1712,9 +1978,32 @@
       { cat: null, txt: "Toque no campo do **Se** e monte a fórmula **x > 60**. Use Objeto → x, depois **>**, **6** e **0**. Volte com a seta ⌄.", ok: function () { return anyStack(function (b) { var i = idxOf(b, "se"); return i >= 0 && /^x>=?\d+$/.test(String(b[i].v[0]).replace(/\s/g, "")) && fnum(String(b[i].v[0]).replace(/^x\s*>=?/, "")) === 60; }); } },
       { cat: "movimento", txt: "Em **Movimento**, arraste **Voltar ao início** para **dentro do Se**.", ok: function () { return anyStack(function (b) { return innerHas(b, "se", "inicio"); }); } },
       { cat: null, txt: "Execute: quando a bola passar de x = 60, ela volta ao início e recomeça.", ok: function (L) { return L.f.ran; } }
+    ] },
+    { titulo: "Girar, andar e quicar", resumo: "Bola que anda para a frente e rebate nas bordas", seed: "bandeira", passos: [
+      { cat: "controle", txt: "Em **Controle**, arraste **Sempre** e solte embaixo da bandeira.", ok: function () { return anyStack(function (b) { return b[0] && b[0].k === "bandeira" && b[1] && b[1].k === "sempre"; }); } },
+      { cat: "movimento", txt: "Em **Movimento**, arraste **Andar 10 para a frente** para **dentro** do Sempre.", ok: function () { return anyStack(function (b) { return innerHas(b, "sempre", "passos"); }); } },
+      { cat: "movimento", txt: "Arraste **Se tocar na borda, rebater** para dentro do Sempre, depois do Andar.", ok: function () { return anyStack(function (b) { return innerHas(b, "sempre", "rebater"); }); } },
+      { cat: "movimento", txt: "Arraste **Girar 15 graus** para o começo do Sempre (antes do Andar) e troque o número por **3**. A bola vai andar em curva.", ok: function () { return anyStack(function (b) { return innerHas(b, "sempre", "girar"); }); } },
+      { cat: null, txt: "Execute com a **bandeira verde**. A bola gira, anda e quica nas bordas da tela.", ok: function (L) { return L.f.ran; } }
+    ] },
+    { titulo: "Teclado, toque e direção", resumo: "Leitura rápida · 4 telas", paginas: [
+      { h: "Teclado e toque", t: ["Os blocos **Quando a tecla (X) for pressionada** e **Quando a tecla (X) for tocada** deixam o jogo funcionar no computador. O primeiro repete enquanto a tecla está apertada; o segundo roda uma vez por toque.", "**Quando a tela for tocada** roda em qualquer lugar da tela, e não só em cima do objeto. Nas fórmulas, `tecla(\"a\")` diz se a tecla está apertada e `toque_x` e `toque_y` dão o lugar do último toque."], box: "Dica: o celular não tem teclado. Se o seu jogo é para os dois, use também toques na tela." },
+      { h: "Direção do objeto", t: ["Cada objeto tem uma **direção**. **Girar** muda essa direção, **Andar para a frente** usa ela, e **Apontar para** vira o objeto para o toque ou para outro objeto.", "**Mover em direção a** faz tudo de uma vez: aponta e anda. É o jeito mais simples de fazer um inimigo perseguir o jogador."] },
+      { h: "Bordas e câmera", t: ["**Se tocar na borda, rebater** mantém o objeto dentro da fase e inverte a direção dele, como uma bola quicando.", "Os blocos de **câmera** seguem um objeto e aumentam o tamanho da fase. Para a pontuação ficar parada na tela, use o bloco **Fixar na tela** no objeto da interface."] },
+      { h: "Esperando uma condição", t: ["**Quando for verdadeiro** fica vigiando uma fórmula, como `vida < 1`. Enquanto ela for verdadeira, ele repete os blocos de baixo. Quando deixa de ser, ele para.", "Use junto com variáveis: um botão muda a variável `andando` para 1 e outro objeto reage a isso, sem precisar de mensagens."] }
+    ] },
+    { titulo: "Cópias e animações", resumo: "Leitura rápida · 3 telas", paginas: [
+      { h: "Criando cópias", t: ["**Criar cópia deste objeto** faz um novo objeto igual ao original, na mesma posição. Cada cópia roda o script **Ao nascer como cópia** e é apagada com **Apagar esta cópia**. Dá para ter até 200 cópias ao mesmo tempo.", "É assim que se faz tiros, moedas e inimigos que aparecem várias vezes. As fórmulas `e_copia` e `copias(\"Nome\")` ajudam a saber quem é quem."] },
+      { h: "Camadas", t: ["Na lista de objetos, a **faixa colorida** ao lado de cada um serve para arrastar. Quem está **no alto da lista fica atrás**; quem está **embaixo fica na frente**. O fundo também pode mudar de lugar."] },
+      { h: "Animação em dois blocos", t: ["**Adicionar animação** é um bloco com começo e fim. Dê um nome e os quadros por segundo, e coloque dentro dele um **Definir sprite** para cada imagem.", "**Acionar animação** toca a animação enquanto o bloco continua sendo executado. Quando ele para, o objeto fica no quadro atual, esperando a próxima animação."], box: "Dica: use Acionar animação dentro de um Quando for verdadeiro, ou de um evento de tecla." }
+    ] },
+    { titulo: "Editor de sprites e colisão", resumo: "Leitura rápida · 3 telas", paginas: [
+      { h: "Ferramentas de desenho", t: ["O editor tem **lápis, borracha, balde, conta-gotas, linha, quadrado e círculo**. O **conta-gotas** pega a cor de qualquer ponto do desenho e já volta para o lápis.", "Com **Transformar** você move, gira e muda o tamanho do desenho com dois dedos. Tem também os botões de girar 90° e espelhar."] },
+      { h: "Colisão automática", t: ["Em **Editar colisão** a área amarela é onde o objeto pode bater. O botão **Automático** contorna a sua imagem sozinho, e o **Caixa** faz um retângulo em volta dela.", "O **Balde** preenche ou esvazia uma região inteira com um toque. Use **Inverter** para trocar o que é colisão e o que não é."] },
+      { h: "Copiar e colar sprites", t: ["Na janela de imagens do objeto, **Copiar** guarda a imagem e **Colar** cria uma cópia logo abaixo da imagem em que você tocou. Dá para colar em outro objeto, inclusive no fundo."] }
     ] }
   ];
-  function md(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>"); }
+  function md(t) { return esc(t).replace(/`(.+?)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>"); }
   function renderLessons() {
     var h = "";
     AULAS.forEach(function (a, i) {
@@ -1903,7 +2192,7 @@
     closePanels();
     renderEditor();
     show("editor");
-    setPalette(true);
+    setPalette(true); syncCat();
     beep(660, 0.1);
   }
   function renderEditor() {
@@ -1981,9 +2270,11 @@
   function norm(s) { return String(s == null ? "" : s).trim().toLowerCase(); }
   function paint(st) {
     if (!st.el) return;
+    if (rt && rt.rc) rt.rc[st.id] = null;
     var cx = rt && rt.cam && !st.fix ? rt.cam.x / 2 : 0, cy = rt && rt.cam && !st.fix ? rt.cam.y / 2 : 0;
     if (!st.o.fixo) { st.el.style.left = (st.x - cx) + "%"; st.el.style.top = (st.y + cy) + "%"; }
     st.el.style.setProperty("--k", st.k); st.el.classList.toggle("hid", !st.vis);
+    if (st._r !== st.rot) { st._r = st.rot; st.el.style.setProperty("--rot", (st.rot || 0) + "deg"); }
     var op = (st.tr ? 1 - st.tr / 100 : 1) * (st.frozen ? 0.45 : 1); st.el.style.opacity = op === 1 ? "" : String(op);
   }
   /* animações: definidas por blocos 'Adicionar animação ... Fim' dentro do próprio objeto */
@@ -2039,16 +2330,15 @@
   var CLONE_MAX = 200;
   function mkClone(src, forceId) {
     if (!rt || !src || !src.el) return null;
-    var n = 0; Object.keys(rt.st).forEach(function (id) { if (rt.st[id].isClone) n++; });
-    if (n >= CLONE_MAX) return null;
+    if (rt.nCl >= CLONE_MAX) return null;
     var id = forceId || (src.o.id + "#" + (++rt.cloneN));
     var el = src.el.cloneNode(true); el.dataset.oid = id;
     rt.box.insertBefore(el, $(".stxt, .hud, .trans, .sn", rt.box));
-    var q = { id: id, o: src.o, el: el, x: src.x, y: src.y, k: src.k, vis: src.vis, held: false, col: {}, fi: src.fi, ar: src.ar || 1, ctype: src.ctype, vy: 0, frozen: src.frozen, anim: null, base: null, tr: src.tr || 0, data: JSON.parse(JSON.stringify(src.data || {})), fix: !!src.fix, isClone: true };
-    rt.st[id] = q; paint(q); return q;
+    var q = { id: id, rot: src.rot || 0, o: src.o, el: el, x: src.x, y: src.y, k: src.k, vis: src.vis, held: false, col: {}, fi: src.fi, ar: src.ar || 1, ctype: src.ctype, vy: 0, frozen: src.frozen, anim: null, base: null, tr: src.tr || 0, data: JSON.parse(JSON.stringify(src.data || {})), fix: !!src.fix, isClone: true };
+    rt.st[id] = q; rt.nCl++; paint(q); return q;
   }
   function killSt(st) {
-    st.dead = true; if (st.el) st.el.remove(); delete rt.st[st.id];
+    st.dead = true; if (st.el) st.el.remove(); if (rt.st[st.id] === st && st.isClone) rt.nCl--; delete rt.st[st.id];
     if (rt.texts[st.id]) { rt.texts[st.id].el.remove(); delete rt.texts[st.id]; }
     rt.threads.forEach(function (t) { if (t.st === st) t.done = true; });
   }
@@ -2209,10 +2499,11 @@
     });
   }
   function initScene(sc) {
-    rt.scene = sc; rt.pt = 0; rt.st = {}; rt.threads = []; rt.cam = { x: 0, y: 0, follow: null, snap: false, ww: null, hh: null, px: 0, py: 0 }; rt.cloneN = 0; rt.ad = {}; rt.hudKeys = []; rt.hudNames = {}; rt.texts = {};
+    rt.scene = sc; rt.pt = 0; rt.st = {}; rt.polls = {}; rt.rc = {}; rt.br = null; rt.nCl = 0; rt.names = {}; rt.threads = []; rt.cam = { x: 0, y: 0, follow: null, snap: false, ww: null, hh: null, px: 0, py: 0 }; rt.cloneN = 0; rt.ad = {}; rt.hudKeys = []; rt.hudNames = {}; rt.texts = {};
     $$(".stxt", rt.box).forEach(function (n) { n.remove(); });
     sc.objects.forEach(function (o) {
-      rt.st[o.id] = { id: o.id, tr: 0, data: {}, fix: false, isClone: false, o: o, el: $('.sp[data-oid="' + o.id + '"]', rt.box), x: o.x, y: o.y, k: (o.tam || 100) / 100, vis: true, held: false, col: {}, ar: curAr(o), fi: o.fi || 0, ctype: null, vy: 0, frozen: false };
+      rt.names[norm(o.nome)] = o.id;
+      rt.st[o.id] = { id: o.id, tr: 0, data: {}, rot: 0, fix: false, isClone: false, o: o, el: $('.sp[data-oid="' + o.id + '"]', rt.box), x: o.x, y: o.y, k: (o.tam || 100) / 100, vis: true, held: false, col: {}, ar: curAr(o), fi: o.fi || 0, ctype: null, vy: 0, frozen: false };
     });
     var cs = conflictSet();
     sc.objects.forEach(function (o) {
@@ -2220,37 +2511,47 @@
       if (q.frozen && q.el) q.el.style.opacity = "0.45";
     });
   }
+  var wlock = null;
+  function wakeOn() {
+    if (settings.awake === false || !navigator.wakeLock) return;
+    try { navigator.wakeLock.request("screen").then(function (l) { wlock = l; l.addEventListener("release", function () { if (wlock === l) wlock = null; }); }, function () {}); } catch (e) {}
+  }
+  function wakeOff() { try { if (wlock) wlock.release(); } catch (e) {} wlock = null; }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && rt && !wlock) wakeOn(); });
   function startRun(box) {
-    stopRun(false);
+    stopRun(false); wakeOn();
     conRun = [];
-    rt = { box: box, raf: 0, vars: {}, goto: null, lists: {}, vol: null, st: {}, threads: [], hudKeys: [], hudNames: {}, scene: null, sounds: [], texts: {}, fs: 0, t0: performance.now() };
+    rt = { box: box, keys: {}, touch: null, touchDown: false, raf: 0, vars: {}, goto: null, lists: {}, vol: null, st: {}, threads: [], hudKeys: [], hudNames: {}, scene: null, sounds: [], texts: {}, fs: 0, t0: performance.now() };
     preloadAudios(); preloadFonts();
     initScene(curScene());
     fire("bandeira");
     rt.raf = requestAnimationFrame(tick);
   }
   function stopRun(restore) {
+    wakeOff();
     if (!rt) return;
     cancelAnimationFrame(rt.raf); stopSounds();
     var box = rt.box, h = $(".hud", box); if (h) h.remove();
-    $$(".stxt, .trans", box).forEach(function (n) { n.remove(); });
+    $$(".stxt, .trans, .fpsb", box).forEach(function (n) { n.remove(); });
     rt = null;
     if (restore && proj && box === stageEl) drawStage(stageEl, curScene(), true);
   }
   function findSt(name) {
-    var k = norm(name), r = null;
+    var k = norm(name), r = rt.names && rt.st[rt.names[k]];
+    if (r) return r;
     Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; if (norm(q.o.nome) === k && (!r || r.isClone)) r = q; });
-    return r;
+    return r || null;
   }
   function shrink(r) { var w = r.width * 0.2, h = r.height * 0.2; return { l: r.left + w, r: r.right - w, t: r.top + h, b: r.bottom - h }; }
+  function rectOf(q) { return rt.rc[q.id] || (rt.rc[q.id] = q.el.getBoundingClientRect()); }
   function touching(st, name) {
     if (!st.vis || !st.el) return false;
-    var r = st.el.getBoundingClientRect();
-    if (norm(name) === "borda") { var q = rt.box.getBoundingClientRect(); return r.left <= q.left || r.right >= q.right || r.top <= q.top || r.bottom >= q.bottom; }
+    var r = rectOf(st);
+    if (norm(name) === "borda") { var q = rt.br || (rt.br = rt.box.getBoundingClientRect()); return r.left <= q.left || r.right >= q.right || r.top <= q.top || r.bottom >= q.bottom; }
     var k = norm(name), A = shrink(r), hit = false;
     Object.keys(rt.st).forEach(function (id) {
       var o = rt.st[id]; if (hit || o === st || o.o === st.o || norm(o.o.nome) !== k || !o.vis || !o.el) return;
-      var B = shrink(o.el.getBoundingClientRect());
+      var B = shrink(rectOf(o));
       if (A.l < B.r && A.r > B.l && A.t < B.b && A.b > B.t) hit = true;
     });
     return hit;
@@ -2291,7 +2592,7 @@
   function hasSave() { try { return !!localStorage.getItem(saveKey()); } catch (e) { return false; } }
   function saveGame() {
     var o = { v: 1, lists: JSON.parse(JSON.stringify(rt.lists)), cam: { x: rt.cam.x, y: rt.cam.y, follow: rt.cam.follow, ww: rt.cam.ww, hh: rt.cam.hh }, cloneN: rt.cloneN, scene: rt.scene.id, vars: JSON.parse(JSON.stringify(rt.vars)), hudKeys: rt.hudKeys.slice(), hudNames: JSON.parse(JSON.stringify(rt.hudNames)), t: (performance.now() - rt.t0) / 1000, objs: {}, texts: {}, threads: [] };
-    Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; o.objs[id] = { x: q.x, y: q.y, k: q.k, vis: q.vis, fi: q.fi, col: q.col, ct: q.ctype, vy: q.vy, tr: q.tr, fix: q.fix, data: q.data, an: q.anim ? { name: q.anim.name, i: q.anim.i } : null, cl: q.isClone ? q.o.id : null }; });
+    Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; o.objs[id] = { x: q.x, y: q.y, k: q.k, vis: q.vis, fi: q.fi, col: q.col, ct: q.ctype, vy: q.vy, tr: q.tr, rot: q.rot || 0, fix: q.fix, data: q.data, an: q.anim ? { name: q.anim.name, i: q.anim.i } : null, cl: q.isClone ? q.o.id : null }; });
     Object.keys(rt.texts).forEach(function (id) { var t = rt.texts[id]; o.texts[id] = { raw: t.raw, l: t.el.style.left, tp: t.el.style.top }; });
     rt.threads.forEach(function (th) {
       if (th.done || th.press) return;
@@ -2313,7 +2614,7 @@
     rt.vars = o.vars || {}; rt.hudKeys = o.hudKeys || []; rt.hudNames = o.hudNames || {}; rt.t0 = performance.now() - (o.t || 0) * 1000; rt.fs = 0;
     Object.keys(o.objs || {}).forEach(function (id) {
       var q = rt.st[id], d = o.objs[id]; if (!q) return;
-      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.an && d.an.name && animPlay(q, d.an.name)) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } paint(q);
+      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.rot = d.rot || 0; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.an && d.an.name && animPlay(q, d.an.name)) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } paint(q);
     });
     Object.keys(o.texts || {}).forEach(function (id) {
       var q = rt.st[id], d = o.texts[id]; if (!q) return;
@@ -2364,11 +2665,20 @@
   function tick(now) {
     if (!rt) return;
     rt.raf = requestAnimationFrame(tick);
+    rt.br = null; rt.rc = {};
+    if (settings.fps) {
+      if (!rt.fpsEl || !rt.fpsEl.isConnected) { rt.fpsEl = document.createElement("div"); rt.fpsEl.className = "fpsb"; rt.box.appendChild(rt.fpsEl); rt.fc = 0; rt.f0 = now; }
+      rt.fc++; if (now - rt.f0 >= 500) { rt.fpsEl.textContent = Math.round(rt.fc * 1000 / (now - rt.f0)) + " FPS"; rt.fc = 0; rt.f0 = now; }
+    }
     Object.keys(rt.st).forEach(function (id) {
       var st = rt.st[id]; if (!st) return;
-      st.o.stacks.forEach(function (stk, si) {
-        var h = stk.blocks[0]; if (!h) return;
+      var pl = rt.polls[st.o.id];
+      if (!pl) { pl = rt.polls[st.o.id] = []; st.o.stacks.forEach(function (stk, si) { var h0 = stk.blocks[0]; if (h0 && (h0.k === "pressionar" || h0.k === "tecla" || h0.k === "quando" || h0.k === "colidir")) pl.push([stk, si]); }); }
+      if (!pl.length) return;
+      pl.forEach(function (pp) {
+        var stk = pp[0], si = pp[1], h = stk.blocks[0];
         if (h.k === "pressionar" && st.held && !rt.threads.some(function (t) { return t.stk === stk && !t.done; })) spawn(st, stk, true);
+        if (h.k === "tecla") { var kn = norm(val(h, 0)); if (rt.keys[kn] && !rt.threads.some(function (t) { return t.stk === stk && !t.done; })) { var kth = spawn(st, stk, true); kth.key = kn; } }
         if (h.k === "quando" && cond(st, h) && !rt.threads.some(function (t) { return t.stk === stk && !t.done; })) spawn(st, stk, false);
         if (h.k === "colidir") {
           var on = touching(st, val(h, 0));
@@ -2377,11 +2687,11 @@
         }
       });
     });
-    rt.threads.forEach(function (t) { if (t.press && !t.st.held) t.done = true; });
+    rt.threads.forEach(function (t) { if (t.press && !(t.key ? rt.keys[t.key] : t.st.held)) t.done = true; });
     for (var i = 0; i < rt.threads.length; i++) {
       var t = rt.threads[i];
       if (t.done || t.st.dead || t.wake > now) continue;
-      var r; try { r = t.g.next(); } catch (err) { conLog("erro", "Erro ao executar um bloco de '" + t.st.o.nome + "': " + (err && err.message || err), "Confira as fórmulas e os nomes usados nos blocos deste objeto.", t.st.o.nome); t.done = true; continue; }
+      var r; try { r = t.g.next(); } catch (err) { if (err === STOPSCRIPT) { t.done = true; continue; } conLog("erro", "Erro ao executar um bloco de '" + t.st.o.nome + "': " + (err && err.message || err), "Confira as fórmulas e os nomes usados nos blocos deste objeto.", t.st.o.nome); t.done = true; continue; }
       if (rt.goto != null && gotoScene()) return;
       if (rt.load && doLoad()) return;
       if (r.done) t.done = true; else t.wake = r.value > 0 ? now + r.value : 0;
@@ -2390,6 +2700,22 @@
     animStep(now); physics(now); camStep();
     hud();
   }
+  var STOPSCRIPT = { stop: true };
+  function wrapAng(a) { a = a % 360; if (a > 180) a -= 360; else if (a <= -180) a += 360; return a; }
+  function tgtPt(v) {
+    if (!rt) return null;
+    if (String(v) === "__toque") return rt.touch;
+    var q = findSt(String(v)); return q ? { x: q.x, y: q.y } : null;
+  }
+  function boxWH() { return { w: Math.max(1, rt.box.clientWidth), h: Math.max(1, rt.box.clientHeight) }; }
+  /* anda 'd' unidades na direção 'ang' (0 = direita, positivo = horário); 1 unidade = 1/200 da largura */
+  function stepDir(st, d, ang) {
+    var wh = boxWH(), r = ang * Math.PI / 180, ux = d * Math.cos(r), uy = -d * Math.sin(r) * (wh.w / wh.h);
+    if (!movePhys(st, ux, uy)) { st.x += ux / 2; st.y -= uy / 2; }
+    paint(st);
+  }
+  function angTo(st, p) { var wh = boxWH(); return Math.atan2((p.y - st.y) / 100 * wh.h, (p.x - st.x) / 100 * wh.w) * 180 / Math.PI; }
+  function distTo(st, p) { var wh = boxWH(); return Math.hypot((p.x - st.x) / 100 * wh.w, (p.y - st.y) / 100 * wh.h) / wh.w * 200; }
   function* exec(st, list, th, d, rs) {
     var i0 = 0;
     if (rs && rs[d]) { i0 = rs[d].i; var nd0 = list[i0]; if (!nd0 || !nd0.body || (rs.length <= d + 1 && !rs[d].loop)) i0++; }
@@ -2423,48 +2749,45 @@
         case "tamanho": st.k = Math.max(0.1, st.k + num(b, 0) / 100); paint(st); yield 0; break;
         case "esperar": yield Math.max(0, num(b, 0)) * 1000; break;
         case "esperaate": while (!cond(st, b)) yield 0; break;
-        case "volume": rt.vol = Math.max(0, Math.min(100, num(b, 0))); rt.sounds.forEach(function (a) { try { a.volume = rt.vol / 100; } catch (e) {} }); break;
         case "tamdef": st.k = Math.max(0.1, num(b, 0) / 100); paint(st); yield 0; break;
-        case "aleat": st.x = 10 + Math.random() * 80; st.y = 10 + Math.random() * 80; paint(st); yield 0; break;
         case "ate":
           th.path[d].loop = true;
           while (rsd || !cond(st, b)) { yield* exec(st, n.body, th, d + 1, rsd); rsd = null; th.path.length = d + 1; yield 0; }
           break;
         case "animacionar": if (!animPlay(st, String(val(b, 0)))) conLog("aviso", "A animação '" + val(b, 0) + "' não existe ou está sem imagens.", "Crie com 'Adicionar animação' e coloque 'Definir sprite' dentro dele.", st.o.nome); yield 0; break;
         case "trdef": st.tr = pct(num(b, 0)); paint(st); yield 0; break;
-        case "trmud": st.tr = pct((st.tr || 0) + num(b, 0)); paint(st); yield 0; break;
         case "trfade":
           var fto = pct(num(b, 0)), fdur = Math.max(0, num(b, 1)) * 1000, ft0 = performance.now(), ffr = st.tr || 0;
           if (fdur <= 0) { st.tr = fto; paint(st); yield 0; break; }
           while (true) { var fp = Math.min(1, (performance.now() - ft0) / fdur); st.tr = ffr + (fto - ffr) * fp; paint(st); if (fp >= 1) break; yield 0; }
           break;
-        case "piscar":
-          var pn = Math.min(50, Math.max(0, Math.floor(num(b, 0)))), pfr = st.tr || 0;
-          for (var pi = 0; pi < pn; pi++) { st.tr = 100; paint(st); yield 150; st.tr = pfr; paint(st); yield 150; }
-          break;
-        case "volmud": rt.vol = pct((rt.vol == null ? 100 : rt.vol) + num(b, 0)); rt.sounds.forEach(function (a) { try { a.volume = rt.vol / 100; } catch (e) {} }); break;
+        case "girar": st.rot = wrapAng((st.rot || 0) + num(b, 0)); paint(st); yield 0; break;
+        case "apontar": var apt = tgtPt(val(b, 0)); if (apt) { st.rot = wrapAng(angTo(st, apt)); paint(st); } yield 0; break;
+        case "passos": stepDir(st, num(b, 0), st.rot || 0); yield 0; break;
+        case "movobj":
+          var mpt = tgtPt(val(b, 1)), mn = num(b, 0);
+          if (mpt && mn) { var mrem = distTo(st, mpt), mdd = Math.min(Math.abs(mn), mrem); if (mdd > 0.01) stepDir(st, mn < 0 ? -mdd : mdd, angTo(st, mpt)); }
+          yield 0; break;
+        case "rebater":
+          var rr = rectOf(st), rwh = boxWH(), rhw = rr.width / rwh.w * 50, rhh = rr.height / rwh.h * 50, rW = 100 * (rt.cam.ww || 1), rH = 100 * (rt.cam.hh || 1), ra = st.rot || 0, rhit = false, rc = Math.cos(ra * Math.PI / 180), rsn = Math.sin(ra * Math.PI / 180);
+          if (st.x - rhw < 0) { st.x = rhw; if (rc < 0) ra = 180 - ra; rhit = true; } else if (st.x + rhw > rW) { st.x = rW - rhw; if (rc > 0) ra = 180 - ra; rhit = true; }
+          if (st.y - rhh < 0) { st.y = rhh; if (rsn < 0) ra = -ra; rhit = true; } else if (st.y + rhh > rH) { st.y = rH - rhh; if (rsn > 0) ra = -ra; rhit = true; }
+          if (rhit) { st.rot = wrapAng(ra); paint(st); }
+          yield 0; break;
+        case "parar": throw STOPSCRIPT;
         case "irobj": var gto = findSt(String(val(b, 0))); if (gto) { st.x = gto.x; st.y = gto.y; paint(st); } else conLog("aviso", "Não encontrei o objeto '" + val(b, 0) + "' para ir até ele.", "Escolha um objeto que exista nesta cena.", st.o.nome); yield 0; break;
         case "camseguir": var cft = String(val(b, 0)) ? findSt(String(val(b, 0))) : st; if (cft) { rt.cam.follow = cft.id; rt.cam.snap = true; } else conLog("aviso", "A câmera não achou o objeto '" + val(b, 0) + "' para seguir.", "Escolha um objeto que exista nesta cena.", st.o.nome); break;
         case "campara": rt.cam.follow = null; break;
-        case "camdef": rt.cam.follow = null; rt.cam.x = num(b, 0); rt.cam.y = num(b, 1); clampCam(rt.cam); paintAll(); break;
-        case "cammov": rt.cam.follow = null; rt.cam.x += num(b, 0); rt.cam.y += num(b, 1); clampCam(rt.cam); paintAll(); break;
         case "fase": rt.cam.ww = Math.max(1, num(b, 0)); rt.cam.hh = Math.max(1, num(b, 1)); clampCam(rt.cam); break;
         case "fixar": st.fix = true; paint(st); break;
-        case "soltatela": st.fix = false; paint(st); break;
         case "clonar": var cq = mkClone(st); if (cq) fire("nascer", undefined, cq.id); else conLog("aviso", "Limite de 200 cópias atingido: nenhuma cópia nova foi criada.", "Apague cópias com 'Apagar esta cópia' ou espere um pouco entre uma cópia e outra.", st.o.nome); yield 0; break;
         case "clonaobj": var csrc = String(val(b, 0)) ? findSt(String(val(b, 0))) : null; var cq2 = csrc ? mkClone(csrc) : null; if (cq2) fire("nascer", undefined, cq2.id); else if (!csrc) conLog("aviso", "Não encontrei o objeto '" + val(b, 0) + "' para copiar.", "Escolha um objeto que exista nesta cena.", st.o.nome); else conLog("aviso", "Limite de 200 cópias atingido: nenhuma cópia nova foi criada.", "Apague cópias com 'Apagar esta cópia'.", st.o.nome); yield 0; break;
         case "apaga": if (st.isClone) killSt(st); yield 0; return;
-        case "apagatodas": var ak = norm(val(b, 0)); Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; if (q && q.isClone && norm(q.o.nome) === ak) killSt(q); }); break;
-        case "criadado": st.data[norm(val(b, 0))] = 0; break;
-        case "defdado": st.data[norm(val(b, 0))] = num(b, 1); break;
-        case "somdado": key = norm(val(b, 1)); st.data[key] = (st.data[key] || 0) + num(b, 0); break;
-        case "criarlista": rt.lists[norm(val(b, 0))] = []; break;
         case "addlista": var l1 = listOf(val(b, 1)); if (l1.length < 5000) l1.push(rawv(b, 0)); break;
         case "remlista": var l2 = listOf(val(b, 1)), i2 = Math.floor(num(b, 0)) - 1; if (i2 >= 0 && i2 < l2.length) l2.splice(i2, 1); break;
         case "deflista": var l3 = listOf(val(b, 1)), i3 = Math.floor(num(b, 0)) - 1; if (i3 >= 0 && i3 < l3.length) l3[i3] = rawv(b, 2); else if (i3 === l3.length && l3.length < 5000) l3.push(rawv(b, 2)); break;
         case "limpalista": listOf(val(b, 0)).length = 0; break;
         case "envia": fire("recebe", norm(val(b, 0))); break;
-        case "criavar": rt.vars[norm(val(b, 0))] = 0; break;
         case "defvar": rt.vars[norm(val(b, 0))] = num(b, 1); break;
         case "somvar": key = norm(val(b, 1)); rt.vars[key] = (rt.vars[key] || 0) + num(b, 0); break;
         case "mostvar":
@@ -2498,14 +2821,41 @@
       }
     }
   }
+  function setTouch(e) {
+    var r = rt.box.getBoundingClientRect(); if (!r.width || !r.height) return;
+    var cx = rt.cam ? rt.cam.x / 2 : 0, cy = rt.cam ? rt.cam.y / 2 : 0;
+    rt.touch = { x: (e.clientX - r.left) / r.width * 100 + cx, y: (e.clientY - r.top) / r.height * 100 - cy };
+  }
   function tapRun(e) {
     if (!rt || e.currentTarget !== rt.box) return;
+    setTouch(e); rt.touchDown = true; fire("tela");
     var sp = e.target.closest(".sp"), st = sp && rt.st[sp.dataset.oid];
     if (!st) return;
     st.held = true; fire("tocar", undefined, sp.dataset.oid);
   }
+  function moveRun(e) { if (rt && rt.touchDown && e.currentTarget === rt.box) setTouch(e); }
+  var KEYMAP = { ArrowLeft: "esquerda", ArrowRight: "direita", ArrowUp: "cima", ArrowDown: "baixo", " ": "espaco", Enter: "enter" };
+  function keyName(e) {
+    var k = KEYMAP[e.key]; if (k) return k;
+    if (e.key && e.key.length === 1) { var c = e.key.toLowerCase(); if (/[a-z0-9]/.test(c)) return c; }
+    return null;
+  }
+  function keyIgnored(e) { var tg = e.target; return !rt || e.ctrlKey || e.metaKey || e.altKey || (tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable)); }
+  window.addEventListener("keydown", function (e) {
+    if (keyIgnored(e)) return;
+    var n = keyName(e); if (!n) return;
+    if (n === "espaco" || n === "enter" || n.length > 5) e.preventDefault();
+    if (!rt.keys[n]) { rt.keys[n] = true; fire("teclat", n); }
+  });
+  window.addEventListener("keyup", function (e) {
+    if (!rt) return; var n = keyName(e); if (!n) return;
+    if (n === "espaco" || n === "enter") e.preventDefault();
+    delete rt.keys[n];
+  });
+  window.addEventListener("blur", function () { if (rt) rt.keys = {}; });
   function releaseAll(e) {
     if (!rt) return;
+    rt.touchDown = false;
     Object.keys(rt.st).forEach(function (id) {
       var was = rt.st[id].held; rt.st[id].held = false;
       if (was && e && e.type === "pointerup") fire("soltar", undefined, id);
@@ -2513,6 +2863,8 @@
   }
   stageEl.addEventListener("pointerdown", tapRun);
   $("#play-stage").addEventListener("pointerdown", tapRun);
+  stageEl.addEventListener("pointermove", moveRun);
+  $("#play-stage").addEventListener("pointermove", moveRun);
   document.addEventListener("pointerup", releaseAll);
   document.addEventListener("pointercancel", releaseAll);
 
@@ -2546,10 +2898,10 @@
     b.className = "blk" + (def.hat ? " hat" : "") + (def.cap ? " cap" : "") + (SOON[def.k] ? " soon" : ""); b.dataset.cat = def.c; b.dataset.k = def.k;
     if (SOON[def.k]) b.title = "Ainda não executa (em breve)";
     function get(i) { return vals && vals[i] != null ? vals[i] : (def.d ? def.d[i] : ""); }
-    var parts = (pal && def.pt ? def.pt : def.t).split(/(\{[ntcosafwhpzqm]\})/), vi = 0;
+    var parts = (pal && def.pt ? def.pt : def.t).split(/(\{[ntcosafwhpzqmgk]\})/), vi = 0;
     parts.forEach(function (p) {
       if (!p) return;
-      var m = /^\{([ntcosafwhpzqm])\}$/.exec(p), node;
+      var m = /^\{([ntcosafwhpzqmgk])\}$/.exec(p), node;
       if (!m) { node = document.createElement("span"); node.textContent = p.trim(); if (node.textContent) b.appendChild(node); return; }
       var kind = m[1], idx;
       if (kind === "n") {
@@ -2579,6 +2931,12 @@
         idx = vi++;
         var ans = animDefs(proj ? curObj() : { stacks: [] }).map(function (a) { return [a.nome, a.nome]; });
         b.appendChild(editable ? selectEl(idx, ans, get(idx)) : valEl(get(idx) || "animação"));
+      } else if (kind === "g") {
+        idx = vi++;
+        b.appendChild(editable ? selectEl(idx, [["__toque", "o toque"]].concat(objOptions()), get(idx)) : valEl(get(idx) === "__toque" ? "o toque" : get(idx)));
+      } else if (kind === "k") {
+        idx = vi++;
+        b.appendChild(editable ? selectEl(idx, KEYS, get(idx) || "espaco") : valEl(keyLabel(get(idx) || "espaco")));
       } else if (kind === "z") {
         idx = vi++;
         b.appendChild(editable ? selectEl(idx, TRANS, get(idx) || "nenhuma") : valEl(transLabel(get(idx) || "nenhuma")));
@@ -2630,6 +2988,7 @@
       var btn = document.createElement("button");
       btn.type = "button"; btn.className = "cat"; btn.dataset.cat = c.id; btn.title = c.nome;
       btn.setAttribute("aria-label", c.nome); btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = "<i></i><span>" + esc(c.nome) + "</span>";
       cats.appendChild(btn);
       var g = document.createElement("div"); g.className = "grp"; g.dataset.cat = c.id;
       BLOCKS.filter(function (b) { return b.c === c.id && !b.hid; }).forEach(function (b) { g.appendChild(blockEl(b, b.d, false, true)); });
@@ -2652,9 +3011,12 @@
   function syncCat() {
     var strip = $("#strip"), cur = CATS[0].id;
     $$(".grp", strip).forEach(function (g) { if (g.offsetLeft - 32 <= strip.scrollLeft + 4) cur = g.dataset.cat; });
-    if (strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2) cur = CATS[CATS.length - 1].id;
+    if (strip.scrollWidth > strip.clientWidth + 4 && strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2) cur = CATS[CATS.length - 1].id;
     if (Date.now() < forcedUntil) cur = forcedCat;
-    $$(".cat").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cat === cur ? "true" : "false"); });
+    $$(".cat").forEach(function (b) {
+      var on = b.dataset.cat === cur; b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) { var L = $("#cats"), l = b.offsetLeft, r = l + b.offsetWidth; if (l < L.scrollLeft) L.scrollLeft = Math.max(0, l - 8); else if (r > L.scrollLeft + L.clientWidth) L.scrollLeft = r - L.clientWidth + 8; }
+    });
   }
 
   /* paleta: abrir e fechar */
@@ -2989,6 +3351,8 @@
     zone.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPanel(side); } });
   }
   setupZone($("#z-r"), "r"); setupZone($("#z-l"), "l");
+  $("#t-scn").addEventListener("click", function () { openPanel("l"); });
+  $("#t-obj").addEventListener("click", function () { openPanel("r"); });
 
   var ICON_PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>';
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -3002,7 +3366,7 @@
     saveNow(); renderEditor(); renderPanels(); beep(560, 0.05);
   }
   function renderPanels() {
-    var s = curScene(), h = "";
+    var s = curScene(), h = '<div class="lbl">Atrás<i></i></div>';
     s.objects.forEach(function (o, i) {
       h += '<div class="card' + (i === proj.objIdx ? " on" : "") + " lc" + (o.fixo ? "" : " hasdup") + '" data-i="' + i + '" tabindex="0" role="button" aria-label="Escolher ' + esc(o.nome) + '">' +
         '<button class="thumb" type="button" aria-label="Imagens de ' + esc(o.nome) + '">' + sprite(o) + '</button>' +
@@ -3011,6 +3375,7 @@
         (s.objects.length > 1 && !o.fixo ? '<button class="del" type="button" aria-label="Apagar ' + esc(o.nome) + '">' + ICON_X + '</button>' : "") +
         '<button class="lay" type="button" data-i="' + i + '" aria-label="Mover camada de ' + esc(o.nome) + ' (setas cima e baixo)" title="Segure e arraste: em cima fica atrás, embaixo fica na frente">' + ICON_GRIP + '</button></div>';
     });
+    h += '<div class="lbl">Na frente<i></i></div>';
     h += '<div class="laynote">Segure a faixa colorida e arraste. Em cima fica atrás, embaixo fica na frente.</div>';
     h += '<button class="card add" type="button" id="o-add"><span class="plus">+</span>Novo objeto</button>';
     $("#o-grid").innerHTML = h;
@@ -3165,9 +3530,58 @@
     htx.clearRect(0, 0, 32, 32); htx.fillStyle = "#ffd60a";
     for (var i = 0; i < 1024; i++) if (ht.m[i]) htx.fillRect(i % 32, (i / 32) | 0, 1, 1);
   }
+  /* mapa de transparência da imagem do objeto em 32x32 (1 = tem imagem) */
+  function htAlpha(o, h) {
+    if (!o.img) { var m = new Uint8Array(1024); m.fill(1); if (o.tipo === "blob" && !o.cor) { for (var i = 0; i < 1024; i++) { var dx = (i % 32 - 15.5) / 15.5, dy = ((i / 32 | 0) - 15.5) / 15.5; m[i] = dx * dx + dy * dy <= 1 ? 1 : 0; } } h.a = m; return; }
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var c = document.createElement("canvas"); c.width = c.height = 32; var g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(im, 0, 0, 32, 32); var d = g.getImageData(0, 0, 32, 32).data, m = new Uint8Array(1024);
+        for (var i = 0; i < 1024; i++) m[i] = d[i * 4 + 3] > 24 ? 1 : 0;
+        h.a = m;
+      } catch (x) { var f = new Uint8Array(1024); f.fill(1); h.a = f; }
+    };
+    im.onerror = function () { var f = new Uint8Array(1024); f.fill(1); h.a = f; };
+    im.src = o.img;
+  }
+  function htFlood(x0, y0, val) {
+    var m = ht.m, from = m[y0 * 32 + x0]; if (from === val) return;
+    var st = [y0 * 32 + x0]; m[st[0]] = val;
+    while (st.length) {
+      var p = st.pop(), x = p % 32, y = (p / 32) | 0;
+      if (x > 0 && m[p - 1] === from) { m[p - 1] = val; st.push(p - 1); }
+      if (x < 31 && m[p + 1] === from) { m[p + 1] = val; st.push(p + 1); }
+      if (y > 0 && m[p - 32] === from) { m[p - 32] = val; st.push(p - 32); }
+      if (y < 31 && m[p + 32] === from) { m[p + 32] = val; st.push(p + 32); }
+    }
+  }
+  function htAuto(box) {
+    if (!ht.a) return; var a = ht.a, m = new Uint8Array(1024), any = false, i;
+    for (i = 0; i < 1024; i++) if (a[i]) { m[i] = 1; any = true; }
+    if (!any) return; htSnap();
+    if (box) {
+      var x0 = 32, x1 = -1, y0 = 32, y1 = -1;
+      for (i = 0; i < 1024; i++) if (m[i]) { var x = i % 32, y = (i / 32) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      m.fill(0); for (var yy = y0; yy <= y1; yy++) for (var xx = x0; xx <= x1; xx++) m[yy * 32 + xx] = 1;
+    } else {
+      /* tapa buracos: o vazio que não toca a borda vira área */
+      var out = new Uint8Array(1024), st = [];
+      for (i = 0; i < 32; i++) [i, 992 + i, i * 32, i * 32 + 31].forEach(function (p) { if (!m[p] && !out[p]) { out[p] = 1; st.push(p); } });
+      while (st.length) {
+        var p = st.pop(), px = p % 32, py = (p / 32) | 0;
+        [[px - 1, py], [px + 1, py], [px, py - 1], [px, py + 1]].forEach(function (n) {
+          if (n[0] < 0 || n[0] > 31 || n[1] < 0 || n[1] > 31) return; var q = n[1] * 32 + n[0]; if (!m[q] && !out[q]) { out[q] = 1; st.push(q); }
+        });
+      }
+      for (i = 0; i < 1024; i++) if (!out[i]) m[i] = 1;
+    }
+    ht.m = m; htDraw();
+  }
   function htSnap() { ht.h.push(ht.m.slice()); if (ht.h.length > 60) ht.h.shift(); $("#ht-undo").disabled = false; }
   function openHit(o) {
-    ht = { o: o, m: new Uint8Array(1024), h: [], tool: "pen", last: null };
+    ht = { o: o, m: new Uint8Array(1024), h: [], tool: "pen", last: null, a: null };
+    htAlpha(o, ht);
     if (o.hit) for (var i = 0; i < 1024; i++) ht.m[i] = o.hit.charAt(i) === "1" ? 1 : 0; else ht.m.fill(1);
     $("#ht-name").textContent = "Colisão · " + o.nome; $("#ht-bg").innerHTML = sprite(o);
     $("#ht-grid").style.backgroundSize = (100 / 32) + "% " + (100 / 32) + "%";
@@ -3190,7 +3604,9 @@
   }
   htcv.addEventListener("pointerdown", function (e) {
     if (!ht) return; e.preventDefault(); try { htcv.setPointerCapture(e.pointerId); } catch (x) {}
-    htSnap(); var c = htCell(e); ht.last = c; htLine(c, c); htDraw();
+    htSnap(); var c = htCell(e);
+    if (ht.tool === "bucket") { htFlood(c[0], c[1], ht.m[c[1] * 32 + c[0]] ? 0 : 1); htDraw(); return; }
+    ht.last = c; htLine(c, c); htDraw();
   });
   htcv.addEventListener("pointermove", function (e) {
     if (!ht || !ht.last) return; var c = htCell(e); htLine(ht.last, c); ht.last = c; htDraw();
@@ -3200,6 +3616,9 @@
   $$("[data-ht]", hitEl).forEach(function (b) { b.addEventListener("click", function () { ht.tool = b.dataset.ht; htTools(); }); });
   $("#ht-undo").addEventListener("click", function () { if (!ht || !ht.h.length) return; ht.m = ht.h.pop(); $("#ht-undo").disabled = !ht.h.length; htDraw(); });
   $("#ht-full").addEventListener("click", function () { htSnap(); ht.m.fill(1); htDraw(); });
+  $("#ht-auto").addEventListener("click", function () { htAuto(false); });
+  $("#ht-box").addEventListener("click", function () { htAuto(true); });
+  $("#ht-inv").addEventListener("click", function () { htSnap(); for (var i = 0; i < 1024; i++) ht.m[i] = ht.m[i] ? 0 : 1; htDraw(); });
   $("#ht-clear").addEventListener("click", function () { htSnap(); ht.m.fill(0); htDraw(); });
   $("#ht-cancel").addEventListener("click", closeHit);
   $("#ht-save").addEventListener("click", function () {
@@ -3234,7 +3653,7 @@
     return t || d.t.replace(/\s*\{[a-z]\}/g, "").trim();
   }
   function lint() {
-    var out = [], dyn = dominant(), conf = conflictSet(), declared = {}, sends = {}, recvs = {}, anyFlag = false, anyFase = false, anyCam = false, anyBlocks = false;
+    var out = [], dyn = dominant(), conf = conflictSet(), declared = {}, sends = {}, recvs = {}, anyFlag = false, anyFase = false, anyCam = false, anyBlocks = false, anyKey = false, anyTap = false;
     (proj.vars || []).forEach(function (n) { declared[norm(n)] = 1; });
     var scNames = {}; proj.scenes.forEach(function (s2) { scNames[norm(s2.nome)] = 1; });
     function add(lv, sc, o, msg, fix) { out.push({ lv: lv, si: Math.max(0, proj.scenes.indexOf(sc)), oi: o ? sc.objects.indexOf(o) : -1, obj: o ? o.nome : "", scene: sc ? sc.nome : "", msg: msg, fix: fix }); }
@@ -3242,6 +3661,8 @@
       anyBlocks = true; var sl = slotsOf(b);
       if (b.k === "defvar" && sl[0]) declared[norm(sl[0].v)] = 1;
       if (b.k === "bandeira") anyFlag = true;
+      if (b.k === "tecla" || b.k === "teclat") anyKey = true;
+      if (b.k === "tela" || b.k === "tocar" || b.k === "pressionar") anyTap = true;
       if (b.k === "fase") anyFase = true;
       if (b.k === "camseguir" || b.k === "camdef" || b.k === "cammov") anyCam = true;
       if (b.k === "envia" && sl[0]) sends[norm(sl[0].v)] = sl[0].v;
@@ -3281,6 +3702,8 @@
               if (k === "o") {
                 if (!v.trim()) add("erro", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' está sem objeto escolhido.", "Toque no campo do bloco e escolha um objeto da lista.");
                 else if (!names[norm(v)]) add("erro", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' usa o objeto '" + v + "', que não existe nesta cena.", "Escolha outro objeto na lista do bloco, ou crie um objeto com esse nome.");
+              } else if (k === "g") {
+                if (v && v !== "__toque" && !names[norm(v)]) add("erro", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' usa o objeto '" + v + "', que não existe nesta cena.", "Escolha 'o toque' ou outro objeto na lista do bloco.");
               } else if (k === "q") {
                 if (v && !names[norm(v)]) add("erro", sc, o, "A câmera de '" + o.nome + "' deveria seguir '" + v + "', que não existe nesta cena.", "Escolha um objeto da lista, ou 'este objeto'.");
               } else if (k === "s") {
@@ -3327,19 +3750,20 @@
     var sc0 = proj.scenes[0];
     if (!anyBlocks) add("dica", sc0, null, "O projeto ainda não tem blocos.", "Abra a barra de blocos e arraste 'Ao tocar a bandeira verde' para começar.");
     else if (!anyFlag) add("aviso", sc0, null, "Nenhum bloco 'Ao tocar a bandeira verde' foi usado. Nada começa sozinho quando o jogo abre.", "Adicione esse bloco no topo do primeiro script do jogo.");
+    if (anyKey && !anyTap) add("dica", sc0, null, "O jogo só usa teclas para jogar, e o celular não tem teclado.", "Para funcionar no celular, adicione também toques: use 'Quando a tela for tocada' ou 'Ao pressionar este objeto'.");
     if (anyCam && !anyFase) add("dica", sc0, null, "A câmera é usada, mas o tamanho da fase não foi definido, então ela pode mostrar espaço vazio.", "Use 'Definir tamanho da fase' no começo do jogo.");
     Object.keys(sends).forEach(function (k) { if (!recvs[k]) add("dica", sc0, null, "A mensagem '" + sends[k] + "' é enviada, mas ninguém a recebe.", "Adicione 'Ao receber a mensagem " + sends[k] + "' em algum objeto."); });
     Object.keys(recvs).forEach(function (k) { if (!sends[k]) add("dica", sc0, null, "O objeto espera a mensagem '" + recvs[k] + "', mas nenhum bloco a envia.", "Use 'Enviar mensagem " + recvs[k] + "' em algum script."); });
     return out;
   }
   function conItem(x, withGo) {
-    var multi = proj.scenes.length > 1, who = x.obj ? esc(x.obj) + (multi ? " (" + esc(x.scene) + ")" : "") + ": " : "";
+    var multi = proj.scenes.length > 1, who = x.obj ? esc(x.obj) + (multi && x.scene ? " (" + esc(x.scene) + ")" : "") + ": " : "";
     var go = withGo && x.oi >= 0;
     return '<li class="cit lv-' + x.lv + (go ? " go" : "") + '"' + (go ? ' role="button" tabindex="0" data-si="' + x.si + '" data-oi="' + x.oi + '"' : "") + '><p><strong>' + who + '</strong>' + esc(x.msg) + (x.n > 1 ? " (" + x.n + "x)" : "") + '</p>' +
       (x.fix ? '<p class="fx">' + esc(x.fix) + '</p>' : "") + '</li>';
   }
   function renderCon() {
-    var L = lint().concat(conRun), ord = { erro: 0, aviso: 1, dica: 2 }, n = { erro: 0, aviso: 0, dica: 0 };
+    var L = lint().concat(conRun).filter(function (x) { return !(settings.senior && x.lv === "dica"); }), ord = { erro: 0, aviso: 1, dica: 2 }, n = { erro: 0, aviso: 0, dica: 0 };
     L.sort(function (a, b) { return ord[a.lv] - ord[b.lv]; }); L.forEach(function (x) { n[x.lv]++; });
     var parts = []; if (n.erro) parts.push(n.erro + (n.erro > 1 ? " erros" : " erro")); if (n.aviso) parts.push(n.aviso + (n.aviso > 1 ? " avisos" : " aviso")); if (n.dica) parts.push(n.dica + (n.dica > 1 ? " dicas" : " dica"));
     $("#con-sum").textContent = parts.length ? parts.join(" · ") + ". Toque em um item para ir ao objeto." : "Tudo certo por aqui.";
@@ -3731,6 +4155,12 @@
     if (vCount() >= 2) { vRevert(); return; }
     if (stroke) return;
     var q = ptr(e);
+    if (spS.tool === "pick") {
+      vfirst = { id: e.pointerId, snapped: false };
+      var px1 = cx.getImageData(Math.max(0, Math.min(SZ - 1, q.x | 0)), Math.max(0, Math.min(SZ - 1, q.y | 0)), 1, 1).data;
+      if (px1[3] < 16) { sprMsg("Área transparente"); return; }
+      spS.color = rgb2hex([px1[0], px1[1], px1[2]]); spS.tool = "pen"; updTools(); sprMsg("Cor " + spS.color); return;
+    }
     snap(); vfirst = { id: e.pointerId, snapped: true };
     if (spS.tool === "fill") { floodFill(q.x, q.y); return; }
     if (SHAPES[spS.tool]) { stroke = { id: e.pointerId, shape: true, x0: q.x, y0: q.y, i0: cell(q.x), j0: cell(q.y), base: cx.getImageData(0, 0, SZ, SZ) }; drawShape(stroke, q); return; }
@@ -3871,6 +4301,9 @@
           case "e_copia": return !!st.isClone;
           case "camera_x": return rt && rt.cam ? rt.cam.x : 0;
           case "camera_y": return rt && rt.cam ? rt.cam.y : 0;
+          case "angulo": return ((st.rot || 0) % 360 + 360) % 360;
+          case "toque_x": return rt && rt.touch ? (rt.touch.x - 50) * 2 : 0;
+          case "toque_y": return rt && rt.touch ? (50 - rt.touch.y) * 2 : 0;
         }
         return (rt && rt.vars[norm(n.n)]) || 0;
       case "f":
@@ -3888,6 +4321,8 @@
           case "potencia": var pw = Math.pow(p0, p1); return isFinite(pw) ? pw : 0;
           case "seno": return Math.sin(p0 * Math.PI / 180);
           case "cosseno": return Math.cos(p0 * Math.PI / 180);
+          case "tecla": return !cx.preview && !!rt && !!rt.keys && !!rt.keys[norm(v[0])];
+          case "distancia": var dpt = rt && !cx.preview ? tgtPt(String(v[0])) : null; return dpt ? distTo(st, dpt) : 0;
           case "tocando": return !cx.preview && !!rt && touching(st, String(v[0]));
           case "dado": return (st.data && st.data[norm(v[0])]) || 0;
           case "dado_de": var dq = rt && !cx.preview ? findSt(String(v[0])) : null; return (dq && dq.data && dq.data[norm(v[1])]) || 0;
@@ -3960,6 +4395,7 @@
     var f = function (n, d) { return { l: n + "( )", d: d, run: function () { fmInsert([ids(n), ops("("), ops(")")], 1); } }; };
     return [f("aleatorio", "número ao acaso entre a e b"), f("arredondar", "arredonda para o inteiro mais próximo"), f("piso", "arredonda para baixo"), f("teto", "arredonda para cima"),
       f("abs", "valor sem sinal"), f("raiz", "raiz quadrada"), f("resto", "resto da divisão de a por b"), f("minimo", "o menor entre a e b"), f("maximo", "o maior entre a e b"),
+      f("tecla", "verdadeiro se a tecla está pressionada, ex: tecla(\"a\")"), f("distancia", "distância até um objeto, ex: distancia(\"Inimigo\")"),
       f("potencia", "a elevado a b"), f("seno", "seno, em graus"), f("cosseno", "cosseno, em graus"),
       { l: ";", d: "separa os valores de uma função", run: function () { fmInsert([ops(";")]); } }];
   }
@@ -3974,7 +4410,7 @@
   }
   function qs(n) { return { t: "str", v: '"' + String(n).replace(/"/g, "'") + '"' }; }
   function dadosItems() {
-    var r = [], ln = namesOf({ criarlista: 0, addlista: 1, remlista: 1, deflista: 1, limpalista: 0 }), objs = curScene().objects.filter(function (o) { return !o.fixo; });
+    var r = [], ln = namesOf({ addlista: 1, remlista: 1, deflista: 1, limpalista: 0 }), objs = curScene().objects.filter(function (o) { return !o.fixo; });
     ln.forEach(function (n) {
       r.push({ l: 'item da lista "' + n + '"', d: "digite o número do item", run: function () { fmInsert([ids("item"), ops("("), qs(n), ops(";"), ops(")")], 1); } });
       r.push({ l: 'tamanho da lista "' + n + '"', d: "quantos itens", run: function () { fmInsert([ids("tamanho_lista"), ops("("), qs(n), ops(")")]); } });
@@ -3991,7 +4427,10 @@
       { l: "tamanho", d: "100 é o tamanho normal", run: function () { fmInsert([ids("tamanho")]); } },
       { l: "imagem", d: "número da imagem atual", run: function () { fmInsert([ids("imagem")]); } },
       { l: "animando", d: "verdadeiro se há animação tocando", run: function () { fmInsert([ids("animando")]); } },
-      { l: "transparencia", d: "0 é opaco, 100 é invisível", run: function () { fmInsert([ids("transparencia")]); } }];
+      { l: "transparencia", d: "0 é opaco, 100 é invisível", run: function () { fmInsert([ids("transparencia")]); } },
+      { l: "angulo", d: "direção do objeto, de 0 a 359", run: function () { fmInsert([ids("angulo")]); } },
+      { l: "toque x", d: "onde a tela foi tocada (horizontal)", run: function () { fmInsert([ids("toque_x")]); } },
+      { l: "toque y", d: "onde a tela foi tocada (vertical)", run: function () { fmInsert([ids("toque_y")]); } }];
     if (P === "sensores") return [
       { l: "tocando em…", d: "verdadeiro se encostar", run: function () { fm.panel = "alvos"; fmRender(); } },
       { l: "pressionado", d: "verdadeiro enquanto o dedo está no objeto", run: function () { fmInsert([ids("pressionado")]); } },
@@ -4367,6 +4806,7 @@
 
   /* ---------- executar em tela cheia (segue a orientação do jogo) ---------- */
   var play = $("#play"), playOpen = false;
+  function isDesk() { try { return window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(pointer: coarse)").matches; } catch (e) { return false; } }
   function layoutPlay() {
     var W = window.innerWidth, H = window.innerHeight, hor = proj.orientacao !== "vertical";
     var bw = W, bh = H, box = $("#play-box");
@@ -4374,7 +4814,7 @@
     var ar = hor ? 16 / 9 : 9 / 16, w = Math.min(bw, bh * ar), h = w / ar, st = $("#play-stage");
     st.style.width = w + "px"; st.style.height = h + "px";
     var wrong = hor ? H > W : W > H, rh = $("#rothint");
-    rh.hidden = !wrong; $("#rothint-t").textContent = hor ? "Gire o aparelho para a horizontal" : "Gire o aparelho para a vertical";
+    rh.hidden = !wrong || isDesk(); $("#rothint-t").textContent = hor ? "Gire o aparelho para a horizontal" : "Gire o aparelho para a vertical";
   }
   function enterFull() {
     var pr = null;
@@ -4403,7 +4843,7 @@
   $("#play-close").addEventListener("click", closePlay);
   window.addEventListener("resize", function () { if (playOpen) layoutPlay(); });
   window.addEventListener("orientationchange", function () { setTimeout(function () { if (playOpen) layoutPlay(); }, 150); });
-  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && playOpen) closePlay(); });
+  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && playOpen && !PLAYER) closePlay(); });
 
   /* ---------- teclado e sons ---------- */
   document.addEventListener("keydown", function (e) {
@@ -4422,8 +4862,14 @@
     else if (playOpen) closePlay();
     else if (!dObj.hidden) closeObj();
     else if (!dNew.hidden) closeNew();
+    else if (rt && editor.dataset.run === "1" && !editor.hidden) $("#e-stop").click();
     else closePanels();
   });
+  document.addEventListener("keydown", function (e) {
+    if (PLAYER || !(e.ctrlKey || e.metaKey) || e.key !== "Enter" || playOpen || editor.hidden || !proj) return;
+    e.preventDefault(); $("#e-flag").click();
+  });
+  $("#e-flag").title = "Executar (Ctrl+Enter)"; $("#e-stop").title = "Parar (Esc)";
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("button");
     if (b && !b.closest("#f-new") && !b.closest("#f-obj") && !b.closest("#d-spr") && !b.closest("#d-hit") && !b.closest("#d-fml") && !b.closest("#d-aud") && !b.closest("#d-aname") && !b.closest("#d-img") && !b.closest("#editor") && !b.closest(".panel") && b.id !== "b-reset" && !b.classList.contains("cat") && !b.classList.contains("pdel") && !b.classList.contains("zone") && !b.classList.contains("zbtn") && b.id !== "pal-close" && b.id !== "pal-open") beep(520, 0.07);
@@ -4439,8 +4885,12 @@
     Object.keys(PD.audios || {}).forEach(function (id) { var bl = dataToBlob(PD.audios[id]); if (bl) memAud[proj.id + ":" + id] = bl; });
     screens.forEach(function (sc) { sc.hidden = true; });
     var sp = $("#splash"); sp.hidden = false;
+    if (isDesk()) $(".tap", sp).textContent = "Clique para jogar";
+    var spReady = false, spT0 = Date.now(), reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    setTimeout(function () { spReady = true; }, reduce ? 0 : 1900);
     function go() {
-      if (sp.hidden) return; sp.hidden = true;
+      if (sp.hidden || !spReady) return; sp.hidden = true;
       playOpen = true; drawStage($("#play-stage"), curScene(), false);
       play.hidden = false; $("#play-close").hidden = true; layoutPlay(); startRun($("#play-stage")); enterFull();
     }
