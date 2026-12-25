@@ -292,7 +292,7 @@
   .sp { position: absolute; width: calc(30cqmin * var(--k, 1) * var(--wf, 1)); aspect-ratio: var(--ar, 1); transform: translate(-50%, -50%) rotate(var(--rot, 0deg)); transition: filter 0.14s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .editor:not([data-run="1"]) .stage .sp { cursor: grab; transition: transform 0.14s ease, filter 0.14s ease; }
   .editor:not([data-run="1"]) .stage .sp.sel { outline: 1.5px dashed var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .sp.lift { transform: translate(-50%, -50%) scale(1.18); filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.38)); z-index: 5; cursor: grabbing !important; }
+  .sp.lift { z-index: 5; cursor: grabbing !important; outline: 2px solid var(--accent) !important; outline-offset: 3px; background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
   .sp.hid { display: none; }
   .sp.bg { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; z-index: 0; }
   .sp.bg img { object-fit: cover; }
@@ -808,7 +808,7 @@
           <h1 id="t-menu" tabindex="-1">Strat</h1>
           <p class="tip">Engine 2D em blocos</p>
         </div>
-        <span class="ver">3.0.1</span>
+        <span class="ver">3.0.3</span>
       </div>
     </header>
     <div class="content">
@@ -834,7 +834,7 @@
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <p class="foot pad">Strat 3.0.1 · editor</p>
+      <p class="foot pad">Strat 3.0.3 · editor</p>
     </div>
   </section>
 
@@ -957,7 +957,7 @@
     <div class="content pad cred">
       <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
       <h3>Strat</h3>
-      <p class="cver">Versão 3.0.1</p>
+      <p class="cver">Versão 3.0.3</p>
       <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
       <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
       <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
@@ -1195,6 +1195,18 @@
 <div class="overlay" id="d-pcfg" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-label="Configurações do projeto">
     <h2>Configurações do projeto</h2>
+    <div class="photo">
+      <button class="photo-btn" id="pc-photo" type="button" aria-label="Escolher o ícone do jogo">
+        <span id="pc-prev"></span>
+        <span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      </button>
+      <div>
+        <strong>Ícone do jogo</strong>
+        <p class="hint" id="pc-photo-hint">Aparece na lista de projetos e no jogo exportado.</p>
+        <button class="linkbtn" id="pc-photo-rm" type="button" hidden>Voltar ao robô</button>
+      </div>
+      <input type="file" id="pc-file" accept="image/*" hidden>
+    </div>
     <div class="field">
       <label for="pc-name">Nome do projeto</label>
       <input class="text" id="pc-name" type="text" maxlength="30" autocomplete="off" spellcheck="false">
@@ -1518,6 +1530,7 @@
     { k: "tela", c: "eventos", hat: true, t: "Quando a tela for tocada" },
     { k: "tecla", c: "eventos", hat: true, t: "Quando a tecla {k} for pressionada", d: ["espaco"] },
     { k: "teclat", c: "eventos", hat: true, t: "Quando a tecla {k} for tocada", d: ["espaco"] },
+    { k: "teclasolta", c: "eventos", hat: true, t: "Quando a tecla {k} for solta", d: ["espaco"] },
     { k: "nascer", c: "eventos", hat: true, t: "Ao nascer como cópia" },
     { k: "colidir", c: "eventos", hat: true, t: "Ao colidir com {o}", d: [""] },
     { k: "recebe", c: "eventos", hat: true, t: "Ao receber a mensagem {t}", d: ["aviso"] },
@@ -1529,6 +1542,7 @@
     { k: "dy", c: "movimento", t: "Definir Y para {n}", d: [0] },
     { k: "ir", c: "movimento", t: "Ir para X {n} Y {n}", d: [0, 0] },
     { k: "irobj", c: "movimento", t: "Ir para o objeto {o}", d: [""] },
+    { k: "deslizar", c: "movimento", t: "Deslizar para X {n} Y {n} por {n} s", d: [0, 0, 1] },
     { k: "inicio", c: "movimento", t: "Voltar ao início" },
     { k: "girar", c: "movimento", t: "Girar {n} graus", d: [15] },
     { k: "apontar", c: "movimento", t: "Apontar para {g}", d: ["__toque"] },
@@ -1594,6 +1608,7 @@
  "tela": "Roda uma vez quando o jogador toca em qualquer lugar da tela. Combine com 'Apontar para o toque' ou 'Ir para X Y' para mirar e mover.",
  "tecla": "Roda enquanto a tecla escolhida estiver pressionada (no computador). Ex.: tecla seta direita > Mudar X por 4. Ao soltar a tecla, para.",
  "teclat": "Roda uma vez cada vez que a tecla escolhida é tocada (no computador). Ótimo para pular ou atirar.",
+ "teclasolta": "Roda uma vez no momento em que você solta a tecla escolhida (no computador). Ótimo para parar o personagem ou soltar um tiro carregado.",
  "girar": "Gira o objeto no sentido horário. Use um número negativo para girar para o outro lado. Combine com 'Andar para a frente'.",
  "apontar": "Vira o objeto para olhar para o toque na tela ou para outro objeto. Depois, 'Andar para a frente' leva o objeto nessa direção.",
  "passos": "Anda para a frente, na direção em que o objeto está virado (veja Girar e Apontar). Número negativo anda para trás.",
@@ -1619,6 +1634,7 @@
  "colisao": "Define como o objeto colide: estático (parado, serve de chão e parede), dinâmico top-down (anda para todos os lados) ou dinâmico plataforma (cai com gravidade). Toque em 'editar' para desenhar a área de colisão.",
  "pular": "Faz o objeto pular com a força indicada, mas só se ele estiver no chão. Precisa de colisão do tipo dinâmico plataforma.",
  "irobj": "Leva este objeto até a posição de outro objeto.",
+ "deslizar": "Desliza suavemente até a posição X e Y no tempo indicado, em segundos. Quanto mais tempo, mais devagar; quanto menos, mais rápido. O script só continua quando o objeto chega. Exemplo: Deslizar para 0, 0 por 5 s.",
  "camseguir": "A câmera passa a acompanhar um objeto (ou este mesmo). Boa para fases maiores que a tela.",
  "campara": "A câmera para de seguir e fica onde está.",
  "fase": "Define o tamanho do mundo em telas (largura por altura). A câmera nunca sai dele.",
@@ -1919,7 +1935,7 @@
       var json = JSON.stringify({ v: 1, proj: p, audios: auds, fontes: fonts || {} }).replace(/</g, "\\u003c");
       var page = BOOT.html.replace(/<title>[\s\S]*?<\/title>/, "").replace(/<meta name="claude:viewport-fit-sides"[^>]*>/, "");
       var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>' + esc(p.nome) +
-        '</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + page +
+        '</title>' + (p.foto ? '<link rel="icon" href="' + esc(p.foto) + '"><link rel="apple-touch-icon" href="' + esc(p.foto) + '">' : '') + '<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + page +
         '<script id="strat-data" type="application/json">' + json + '<\/script><script>' + BOOT.js + '<\/script></body></html>';
       cb(html);
     }
@@ -2275,8 +2291,7 @@
     if (editor.dataset.run === "1") return;
     var sp = e.target.closest(".sp"); if (!sp) return;
     var objs = curScene().objects, idx = -1; objs.forEach(function (o, i) { if (o.id === sp.dataset.oid) idx = i; });
-    if (idx < 0) return; if (dg) { clearTimeout(dg.timer); dg.sp.classList.remove("lift"); dg = null; }
-    selectObj(idx); openOc(objs[idx]);
+    if (dg) { clearTimeout(dg.timer); dg.sp.classList.remove("lift"); dg = null; }
   });
   stageEl.addEventListener("pointerdown", function (e) {
     if (editor.dataset.run === "1" || dg) return;
@@ -2316,11 +2331,23 @@
     return isFinite(r) ? r : 0;
   }
   function norm(s) { return String(s == null ? "" : s).trim().toLowerCase(); }
-  function paint(st) {
+  /* movimento suave: ao andar (Mudar X/Y, Andar, gravidade, câmera) a imagem desliza até a nova posição
+     no tempo do último passo; teletransportes (Ir para, Definir X/Y, Voltar ao início) são instantâneos */
+  function paint(st, snap) {
     if (!st.el) return;
     if (rt && rt.rc) rt.rc[st.id] = null;
     var cx = rt && rt.cam && !st.fix ? rt.cam.x / 2 : 0, cy = rt && rt.cam && !st.fix ? rt.cam.y / 2 : 0;
-    if (!st.o.fixo) { st.el.style.left = (st.x - cx) + "%"; st.el.style.top = (st.y + cy) + "%"; }
+    if (!st.o.fixo) {
+      var px = st.x - cx, py = st.y + cy;
+      if (st._px !== px || st._py !== py) {
+        var nw = performance.now(), tr;
+        if (snap || st._px === undefined || !rt) tr = "none";
+        else { var dd = Math.round(Math.max(30, Math.min(120, nw - (st._pt || 0)))); tr = "left " + dd + "ms linear, top " + dd + "ms linear"; }
+        if (st._tr !== tr) { st._tr = tr; st.el.style.transition = tr; }
+        st._px = px; st._py = py; st._pt = nw;
+        st.el.style.left = px + "%"; st.el.style.top = py + "%";
+      }
+    }
     st.el.style.setProperty("--k", st.k); st.el.classList.toggle("hid", !st.vis);
     if (st._r !== st.rot) { st._r = st.rot; st.el.style.setProperty("--rot", (st.rot || 0) + "deg"); }
     var op = (st.tr ? 1 - st.tr / 100 : 1) * (st.frozen ? 0.45 : 1); st.el.style.opacity = op === 1 ? "" : String(op);
@@ -2581,6 +2608,7 @@
     cancelAnimationFrame(rt.raf); stopSounds();
     var box = rt.box, h = $(".hud", box); if (h) h.remove();
     $$(".stxt, .trans, .fpsb", box).forEach(function (n) { n.remove(); });
+    $$(".sp", box).forEach(function (n) { n.style.transition = ""; });
     rt = null;
     if (restore && proj && box === stageEl) drawStage(stageEl, curScene(), true);
   }
@@ -2662,7 +2690,7 @@
     rt.vars = o.vars || {}; rt.hudKeys = o.hudKeys || []; rt.hudNames = o.hudNames || {}; rt.t0 = performance.now() - (o.t || 0) * 1000; rt.fs = 0;
     Object.keys(o.objs || {}).forEach(function (id) {
       var q = rt.st[id], d = o.objs[id]; if (!q) return;
-      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.rot = d.rot || 0; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.an && d.an.name && animPlay(q, d.an.name)) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } paint(q);
+      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.rot = d.rot || 0; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.an && d.an.name && animPlay(q, d.an.name)) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } paint(q, true);
     });
     Object.keys(o.texts || {}).forEach(function (id) {
       var q = rt.st[id], d = o.texts[id]; if (!q) return;
@@ -2773,12 +2801,12 @@
       switch (b.k) {
         case "mx": if (!movePhys(st, num(b, 0), 0)) st.x += num(b, 0) / 2; paint(st); yield 0; break;
         case "my": if (!movePhys(st, 0, num(b, 0))) st.y -= num(b, 0) / 2; paint(st); yield 0; break;
-        case "dx": if (!movePhys(st, num(b, 0) - (st.x - 50) * 2, 0)) st.x = 50 + num(b, 0) / 2; paint(st); yield 0; break;
-        case "dy": if (!movePhys(st, 0, num(b, 0) - (50 - st.y) * 2)) st.y = 50 - num(b, 0) / 2; paint(st); yield 0; break;
-        case "ir": if (!movePhys(st, num(b, 0) - (st.x - 50) * 2, num(b, 1) - (50 - st.y) * 2)) { st.x = 50 + num(b, 0) / 2; st.y = 50 - num(b, 1) / 2; } paint(st); yield 0; break;
+        case "dx": if (!movePhys(st, num(b, 0) - (st.x - 50) * 2, 0)) st.x = 50 + num(b, 0) / 2; paint(st, true); yield 0; break;
+        case "dy": if (!movePhys(st, 0, num(b, 0) - (50 - st.y) * 2)) st.y = 50 - num(b, 0) / 2; paint(st, true); yield 0; break;
+        case "ir": if (!movePhys(st, num(b, 0) - (st.x - 50) * 2, num(b, 1) - (50 - st.y) * 2)) { st.x = 50 + num(b, 0) / 2; st.y = 50 - num(b, 1) / 2; } paint(st, true); yield 0; break;
         case "colisao": var ct = String(b.v[0]); if (COLT.some(function (c) { return c[0] === ct; })) { st.ctype = ct; st.vy = 0; } break;
         case "pular": if (onGround(st)) st.vy = -Math.sqrt(2 * GRAV * Math.max(0, num(b, 0))); yield 0; break;
-        case "inicio": st.tr = 0; st.vy = 0; st.x = st.o.x; st.y = st.o.y; st.k = (st.o.tam || 100) / 100; st.vis = true; setCostume(st, st.o.fi || 0); paint(st); yield 0; break;
+        case "inicio": st.tr = 0; st.vy = 0; st.x = st.o.x; st.y = st.o.y; st.k = (st.o.tam || 100) / 100; st.vis = true; setCostume(st, st.o.fi || 0); paint(st, true); yield 0; break;
         case "fantasia":
           var fv = String(val(b, 0)), cs = st.o.fantasias, ni = -1;
           if (fv === "__next") ni = (st.fi + 1) % cs.length; else cs.forEach(function (c, ci) { if (norm(c.nome) === norm(fv)) ni = ci; });
@@ -2823,7 +2851,16 @@
           if (rhit) { st.rot = wrapAng(ra); paint(st); }
           yield 0; break;
         case "parar": throw STOPSCRIPT;
-        case "irobj": var gto = findSt(String(val(b, 0))); if (gto) { st.x = gto.x; st.y = gto.y; paint(st); } else conLog("aviso", "Não encontrei o objeto '" + val(b, 0) + "' para ir até ele.", "Escolha um objeto que exista nesta cena.", st.o.nome); yield 0; break;
+        case "deslizar":
+          var sx0 = st.x, sy0 = st.y, ex0 = 50 + num(b, 0) / 2, ey0 = 50 - num(b, 1) / 2, sdur = Math.max(0, num(b, 2)) * 1000, st0 = performance.now();
+          if (sdur <= 0) { if (!movePhys(st, num(b, 0) - (sx0 - 50) * 2, num(b, 1) - (50 - sy0) * 2)) { st.x = ex0; st.y = ey0; } paint(st, true); yield 0; break; }
+          while (!st.dead) {
+            var sp0 = Math.min(1, (performance.now() - st0) / sdur), wx = sx0 + (ex0 - sx0) * sp0, wy = sy0 + (ey0 - sy0) * sp0;
+            if (!movePhys(st, (wx - st.x) * 2, (st.y - wy) * 2)) { st.x = wx; st.y = wy; }
+            paint(st); if (sp0 >= 1) break; yield 0;
+          }
+          break;
+        case "irobj": var gto = findSt(String(val(b, 0))); if (gto) { st.x = gto.x; st.y = gto.y; paint(st, true); } else conLog("aviso", "Não encontrei o objeto '" + val(b, 0) + "' para ir até ele.", "Escolha um objeto que exista nesta cena.", st.o.nome); yield 0; break;
         case "camseguir": var cft = String(val(b, 0)) ? findSt(String(val(b, 0))) : st; if (cft) { rt.cam.follow = cft.id; rt.cam.snap = true; } else conLog("aviso", "A câmera não achou o objeto '" + val(b, 0) + "' para seguir.", "Escolha um objeto que exista nesta cena.", st.o.nome); break;
         case "campara": rt.cam.follow = null; break;
         case "fase": rt.cam.ww = Math.max(1, num(b, 0)); rt.cam.hh = Math.max(1, num(b, 1)); clampCam(rt.cam); break;
@@ -2901,10 +2938,11 @@
   window.addEventListener("keyup", function (e) {
     if (!rt) return; var n = keyName(e); if (!n) return;
     if (n === "espaco" || n === "enter") e.preventDefault();
-    delete rt.keys[n];
+    if (rt.keys[n]) { delete rt.keys[n]; fire("teclasolta", n); }
   });
   window.addEventListener("blur", function () {
-    if (!rt) return; rt.keys = {}; rt.ptrs = {}; rt.touchDown = false;
+    if (!rt) return; var held = Object.keys(rt.keys); rt.keys = {}; rt.ptrs = {}; rt.touchDown = false;
+    held.forEach(function (kn) { fire("teclasolta", kn); });
     Object.keys(rt.st).forEach(function (id) { rt.st[id].hn = 0; rt.st[id].held = false; });
   });
   function releaseAll(e) {
@@ -3528,7 +3566,30 @@
   })();
   /* configurações do projeto */
   var dPc = $("#d-pcfg");
+  function pcPhoto() {
+    $("#pc-prev").innerHTML = proj.foto ? '<img src="' + esc(proj.foto) + '" alt="Ícone do jogo">' : '<svg aria-hidden="true"><use href="#robot"/></svg>';
+    $("#pc-photo-rm").hidden = !proj.foto;
+    $("#pc-photo-hint").textContent = proj.foto ? "Ícone escolhido. Aparece na lista e no jogo exportado." : "Sem escolher, usa o robô. Aparece na lista e no jogo exportado.";
+  }
+  $("#pc-photo").addEventListener("click", function () { $("#pc-file").click(); });
+  $("#pc-photo-rm").addEventListener("click", function () { $("#pc-file").value = ""; proj.foto = null; pcPhoto(); save(); beep(520, 0.06); });
+  $("#pc-file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      try {
+        var size = 256, c = document.createElement("canvas"); c.width = size; c.height = size;
+        var ctx = c.getContext("2d"), q = Math.min(img.width, img.height);
+        ctx.drawImage(img, (img.width - q) / 2, (img.height - q) / 2, q, q, 0, 0, size, size);
+        proj.foto = c.toDataURL("image/jpeg", 0.85); pcPhoto(); save(); beep(620, 0.06);
+      } catch (err) { $("#pc-photo-hint").textContent = "Não consegui usar essa imagem."; }
+      URL.revokeObjectURL(url); $("#pc-file").value = "";
+    };
+    img.onerror = function () { $("#pc-photo-hint").textContent = "Não consegui abrir essa imagem."; URL.revokeObjectURL(url); };
+    img.src = url;
+  });
   function openPc() {
+    pcPhoto();
     $("#pc-name").value = proj.nome;
     $$('input[name="pc-ori"]', dPc).forEach(function (r) { r.checked = r.value === proj.orientacao; });
     $$('input[name="pc-fil"]', dPc).forEach(function (r) { r.checked = r.value === proj.filtro; });
@@ -3737,7 +3798,7 @@
       anyBlocks = true; var sl = slotsOf(b);
       if (b.k === "defvar" && sl[0]) declared[norm(sl[0].v)] = 1;
       if (b.k === "bandeira") anyFlag = true;
-      if (b.k === "tecla" || b.k === "teclat") anyKey = true;
+      if (b.k === "tecla" || b.k === "teclat" || b.k === "teclasolta") anyKey = true;
       if (b.k === "tela" || b.k === "tocar" || b.k === "pressionar") anyTap = true;
       if (b.k === "fase") anyFase = true;
       if (b.k === "camseguir" || b.k === "camdef" || b.k === "cammov") anyCam = true;
