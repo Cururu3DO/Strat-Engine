@@ -310,15 +310,27 @@
   @keyframes blink { 50% { opacity: 0; } }
   .fml-info { flex: none; padding-block: 0.4rem; font-size: 0.88rem; color: var(--muted); min-height: 2rem; }
   .fml-info.err { color: var(--danger); }
-  .fml-mid { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-block: 0.4rem; }
-  .fml-mid h4 { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-  .fml-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .fml-mid { flex: 1 1 0; min-height: 5rem; overflow-y: auto; padding-block: 0.4rem; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .fml-mid h4 { position: sticky; top: -0.4rem; z-index: 1; margin: 0 0 0.4rem; padding: 0.35rem 0; background: var(--bg); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .fml-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
   .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 0.55rem 0.85rem; font-weight: 500; color: var(--ink); text-align: left; }
+  .fml-list .chip { display: flex; align-items: baseline; justify-content: space-between; gap: 0.9rem; width: 100%; min-height: 2.9rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 0.7rem 0.9rem; touch-action: manipulation; }
+  .fml-list .chip:last-child { border-bottom: 0; }
+  .fml-list .chip:active { background: var(--stage); }
+  .fml-list .chip .cl { flex: 0 1 auto; min-width: 0; font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 0.92rem; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+  .fml-list .chip small { display: block; flex: 1 1 0; min-width: 0; text-align: right; }
+  .fgrp { padding: 0.4rem 0.9rem; background: var(--stage); border-bottom: 1px solid var(--line); font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+  .fml-keys button:disabled { opacity: 0.35; }
+  .fml-text { position: absolute; inset: 0; z-index: 5; display: grid; align-items: start; justify-items: center; padding: 22% 1rem 0; background: rgba(8, 14, 20, 0.62); }
+  .fml-text[hidden] { display: none; }
+  .fml-text form { width: min(26rem, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; display: grid; gap: 0.6rem; }
+  .fml-text label { font-weight: 500; }
+  .fml-text .ft-act { display: flex; gap: 0.5rem; justify-content: flex-end; }
   .chip small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted); }
   .fml-new { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
   .fml-new .text { flex: 1; min-width: 0; }
   .fml-keys { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  .fml-keys button { min-height: 3.3rem; background: var(--surface); color: var(--ink); font-size: 1.25rem; font-weight: 500; border: 0; display: grid; place-items: center; padding: 0; }
+  .fml-keys button { min-height: 2.9rem; background: var(--surface); color: var(--ink); font-size: 1.25rem; font-weight: 500; border: 0; display: grid; place-items: center; padding: 0; }
   .fml-keys { touch-action: none; user-select: none; -webkit-user-select: none; }
   .fml-keys button:active, .fml-keys button.press { background: var(--stage); }
   .stack-b .blk { -webkit-touch-callout: none; }
@@ -808,7 +820,7 @@
           <h1 id="t-menu" tabindex="-1">Strat</h1>
           <p class="tip">Engine 2D em blocos</p>
         </div>
-        <span class="ver">3.0.3</span>
+        <span class="ver">3.0.4</span>
       </div>
     </header>
     <div class="content">
@@ -834,7 +846,7 @@
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <p class="foot pad">Strat 3.0.3 · editor</p>
+      <p class="foot pad">Strat 3.0.4 · editor</p>
     </div>
   </section>
 
@@ -957,7 +969,7 @@
     <div class="content pad cred">
       <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
       <h3>Strat</h3>
-      <p class="cver">Versão 3.0.3</p>
+      <p class="cver">Versão 3.0.4</p>
       <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
       <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
       <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
@@ -1171,9 +1183,18 @@
   <div class="fml-box pad" id="fm-box" tabindex="0" aria-label="Fórmula"></div>
   <div class="fml-info pad" id="fm-info" role="status"></div>
   <div class="fml-mid pad" id="fm-mid"></div>
+  <div class="fml-text" id="fm-text" hidden>
+    <form id="fm-tform" autocomplete="off">
+      <label for="fm-tin">Digite o texto</label>
+      <input class="text" id="fm-tin" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">
+      <p class="hint">O texto entra na fórmula entre aspas, ex.: "Jogador".</p>
+      <div class="ft-act"><button class="btn" id="fm-tcancel" type="button">Cancelar</button><button class="btn contained" id="fm-tok" type="submit">Inserir</button></div>
+    </form>
+  </div>
   <div class="fml-keys" id="fm-keys">
     <button class="fn c2" type="button" data-p="funcoes">Funções</button><button class="fn c2" type="button" data-p="objeto">Objeto</button><button class="fn c2" type="button" data-p="dados">Listas</button>
     <button class="fn c2" type="button" data-p="sensores">Sensores</button><button class="fn c2" type="button" data-p="logica">Lógica</button><button class="fn c2" type="button" data-p="vars">Variáveis</button>
+    <button class="fn c2" type="button" data-act="text" aria-label="Digitar texto com o teclado do aparelho">Texto</button><button class="fn c2" type="button" data-act="prev" id="fm-prev">◀ Campo</button><button class="fn c2" type="button" data-act="next" id="fm-next">Campo ▶</button>
     <button class="fn" type="button" data-act="close" aria-label="Concluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
     <button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button>
     <button class="c2" type="button" data-act="back" aria-label="Apagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M12 9l6 6M18 9l-6 6"/></svg></button>
@@ -2408,7 +2429,11 @@
     if (rt.nCl >= CLONE_MAX) return null;
     var id = forceId || (src.o.id + "#" + (++rt.cloneN));
     var el = src.el.cloneNode(true); el.dataset.oid = id;
-    rt.box.insertBefore(el, $(".stxt, .hud, .trans, .sn", rt.box));
+    /* a cópia entra na mesma camada do objeto original: objetos acima dele continuam por cima das cópias */
+    var root = rt.st[src.o.id] || src, anc = rt.lay && rt.lay[src.o.id];
+    if (!anc || !anc.isConnected) anc = root.el && root.el.isConnected ? root.el : (src.el.isConnected ? src.el : null);
+    if (anc && anc.parentNode === rt.box) anc.after(el); else rt.box.insertBefore(el, $(".stxt, .hud, .trans, .sn", rt.box));
+    (rt.lay || (rt.lay = {}))[src.o.id] = el;
     var q = { id: id, rot: src.rot || 0, o: src.o, el: el, x: src.x, y: src.y, k: src.k, vis: src.vis, held: false, col: {}, fi: src.fi, ar: src.ar || 1, ctype: src.ctype, vy: 0, frozen: src.frozen, anim: null, base: null, tr: src.tr || 0, data: JSON.parse(JSON.stringify(src.data || {})), fix: !!src.fix, isClone: true };
     rt.st[id] = q; rt.nCl++; paint(q); return q;
   }
@@ -4524,17 +4549,22 @@
     var vals = (fm.cfg.blk.v || []).slice(); vals[fm.cfg.idx] = fmCur();
     var bl = $("#fm-block"); bl.innerHTML = ""; bl.appendChild(blockEl(fm.cfg.def, vals, false));
     $("#fm-undo").disabled = !fm.hist.length; $("#fm-redo").disabled = !fm.redo.length;
+    var fp = fm.fields.indexOf(fm.cfg.idx);
+    $("#fm-prev").disabled = !(fp > 0); $("#fm-next").disabled = !(fp >= 0 && fp < fm.fields.length - 1);
+    $("#d-fml .ttl strong").textContent = fm.fields.length > 1 ? "Fórmula · campo " + (fp + 1) + " de " + fm.fields.length : "Editor de fórmula";
     fmMid();
   }
   function ids(name) { return { t: "id", v: name }; }
   function ops(v) { return { t: "op", v: v }; }
   function fnItems() {
-    var f = function (n, d) { return { l: n + "( )", d: d, run: function () { fmInsert([ids(n), ops("("), ops(")")], 1); } }; };
-    return [f("aleatorio", "número ao acaso entre a e b"), f("arredondar", "arredonda para o inteiro mais próximo"), f("piso", "arredonda para baixo"), f("teto", "arredonda para cima"),
-      f("abs", "valor sem sinal"), f("raiz", "raiz quadrada"), f("resto", "resto da divisão de a por b"), f("minimo", "o menor entre a e b"), f("maximo", "o maior entre a e b"),
-      f("tecla", "verdadeiro se a tecla está pressionada, ex: tecla(\"a\")"), f("distancia", "distância até um objeto, ex: distancia(\"Inimigo\")"),
-      f("potencia", "a elevado a b"), f("seno", "seno, em graus"), f("cosseno", "cosseno, em graus"),
-      { l: ";", d: "separa os valores de uma função", run: function () { fmInsert([ops(";")]); } }];
+    var f = function (g, n, d) { return { g: g, l: n + "( )", d: d, run: function () { fmInsert([ids(n), ops("("), ops(")")], 1); } }; };
+    return [f("Sorteio e arredondamento", "aleatorio", "número ao acaso entre a e b"), f("Sorteio e arredondamento", "arredondar", "arredonda para o inteiro mais próximo"),
+      f("Sorteio e arredondamento", "piso", "arredonda para baixo"), f("Sorteio e arredondamento", "teto", "arredonda para cima"),
+      f("Matemática", "abs", "valor sem sinal"), f("Matemática", "raiz", "raiz quadrada"), f("Matemática", "resto", "resto da divisão de a por b"),
+      f("Matemática", "minimo", "o menor entre a e b"), f("Matemática", "maximo", "o maior entre a e b"), f("Matemática", "potencia", "a elevado a b"),
+      f("Matemática", "seno", "seno, em graus"), f("Matemática", "cosseno", "cosseno, em graus"),
+      f("Jogo", "tecla", "verdadeiro se a tecla está pressionada, ex: tecla(\"a\")"), f("Jogo", "distancia", "distância até um objeto, ex: distancia(\"Inimigo\")"),
+      { g: "Separador", l: ";", d: "separa os valores de uma função", run: function () { fmInsert([ops(";")]); } }];
   }
   function namesOf(map) {
     var seen = {}, out = [];
@@ -4559,24 +4589,24 @@
     var P = fm.panel, o = curObj(), k = [];
     if (P === "funcoes") return fnItems();
     if (P === "objeto") return [
-      { l: "x", d: "posição horizontal (0 é o centro)", run: function () { fmInsert([ids("x")]); } },
-      { l: "y", d: "posição vertical (0 é o centro)", run: function () { fmInsert([ids("y")]); } },
-      { l: "tamanho", d: "100 é o tamanho normal", run: function () { fmInsert([ids("tamanho")]); } },
-      { l: "imagem", d: "número da imagem atual", run: function () { fmInsert([ids("imagem")]); } },
-      { l: "animando", d: "verdadeiro se há animação tocando", run: function () { fmInsert([ids("animando")]); } },
-      { l: "transparencia", d: "0 é opaco, 100 é invisível", run: function () { fmInsert([ids("transparencia")]); } },
-      { l: "angulo", d: "direção do objeto, de 0 a 359", run: function () { fmInsert([ids("angulo")]); } },
-      { l: "toque x", d: "onde a tela foi tocada (horizontal)", run: function () { fmInsert([ids("toque_x")]); } },
-      { l: "toque y", d: "onde a tela foi tocada (vertical)", run: function () { fmInsert([ids("toque_y")]); } }];
+      { g: "Posição", l: "x", d: "posição horizontal (0 é o centro)", run: function () { fmInsert([ids("x")]); } },
+      { g: "Posição", l: "y", d: "posição vertical (0 é o centro)", run: function () { fmInsert([ids("y")]); } },
+      { g: "Aparência", l: "tamanho", d: "100 é o tamanho normal", run: function () { fmInsert([ids("tamanho")]); } },
+      { g: "Aparência", l: "imagem", d: "número da imagem atual", run: function () { fmInsert([ids("imagem")]); } },
+      { g: "Aparência", l: "animando", d: "verdadeiro se há animação tocando", run: function () { fmInsert([ids("animando")]); } },
+      { g: "Aparência", l: "transparencia", d: "0 é opaco, 100 é invisível", run: function () { fmInsert([ids("transparencia")]); } },
+      { g: "Aparência", l: "angulo", d: "direção do objeto, de 0 a 359", run: function () { fmInsert([ids("angulo")]); } },
+      { g: "Toque na tela", l: "toque x", d: "onde a tela foi tocada (horizontal)", run: function () { fmInsert([ids("toque_x")]); } },
+      { g: "Toque na tela", l: "toque y", d: "onde a tela foi tocada (vertical)", run: function () { fmInsert([ids("toque_y")]); } }];
     if (P === "sensores") return [
-      { l: "tocando em…", d: "verdadeiro se encostar", run: function () { fm.panel = "alvos"; fmRender(); } },
-      { l: "pressionado", d: "verdadeiro enquanto o dedo está no objeto", run: function () { fmInsert([ids("pressionado")]); } },
-      { l: "tempo", d: "segundos desde o início do jogo", run: function () { fmInsert([ids("tempo")]); } },
-      { l: "tem save", d: "verdadeiro se existe um jogo salvo", run: function () { fmInsert([ids("tem_save")]); } },
-      { l: "no chão", d: "verdadeiro se o objeto plataforma está apoiado", run: function () { fmInsert([ids("no_chao")]); } },
-      { l: "é cópia", d: "verdadeiro se este objeto é uma cópia", run: function () { fmInsert([ids("e_copia")]); } },
-      { l: "câmera x", d: "posição horizontal da câmera", run: function () { fmInsert([ids("camera_x")]); } },
-      { l: "câmera y", d: "posição vertical da câmera", run: function () { fmInsert([ids("camera_y")]); } }];
+      { g: "Contato", l: "tocando em…", d: "verdadeiro se encostar", run: function () { fm.panel = "alvos"; fmRender(); } },
+      { g: "Contato", l: "pressionado", d: "verdadeiro enquanto o dedo está no objeto", run: function () { fmInsert([ids("pressionado")]); } },
+      { g: "Jogo", l: "tempo", d: "segundos desde o início do jogo", run: function () { fmInsert([ids("tempo")]); } },
+      { g: "Jogo", l: "tem save", d: "verdadeiro se existe um jogo salvo", run: function () { fmInsert([ids("tem_save")]); } },
+      { g: "Contato", l: "no chão", d: "verdadeiro se o objeto plataforma está apoiado", run: function () { fmInsert([ids("no_chao")]); } },
+      { g: "Contato", l: "é cópia", d: "verdadeiro se este objeto é uma cópia", run: function () { fmInsert([ids("e_copia")]); } },
+      { g: "Câmera", l: "câmera x", d: "posição horizontal da câmera", run: function () { fmInsert([ids("camera_x")]); } },
+      { g: "Câmera", l: "câmera y", d: "posição vertical da câmera", run: function () { fmInsert([ids("camera_y")]); } }];
     if (P === "dados") return dadosItems();
     if (P === "alvos") {
       var t = [{ l: "a borda", d: "limite da tela", run: function () { fmInsert([ids("tocando"), ops("("), { t: "str", v: '"borda"' }, ops(")")]); } }];
@@ -4584,8 +4614,9 @@
       return t;
     }
     if (P === "logica") {
-      var L = [["e", "e", "e"], ["ou", "ou", "ou"], ["não", "nao", "nega"], ["verdadeiro", null, ""], ["falso", null, ""], ["=", "=", "igual a"], ["≠", "!=", "diferente de"], ["<", "<", "menor que"], [">", ">", "maior que"], ["≤", "<=", "menor ou igual a"], ["≥", ">=", "maior ou igual a"]];
-      return L.map(function (x) { return { l: x[0], d: x[2], run: function () { fmInsert([x[1] ? ops(x[1]) : ids(x[0])]); } }; });
+      var L = [["e", "e", "as duas condições são verdadeiras"], ["ou", "ou", "pelo menos uma é verdadeira"], ["não", "nao", "inverte verdadeiro e falso"], ["verdadeiro", null, "sempre sim"], ["falso", null, "sempre não"], ["=", "=", "igual a"], ["≠", "!=", "diferente de"], ["<", "<", "menor que"], [">", ">", "maior que"], ["≤", "<=", "menor ou igual a"], ["≥", ">=", "maior ou igual a"]];
+      var LG = { "e": "Combinar", "ou": "Combinar", "não": "Combinar", "verdadeiro": "Valores", "falso": "Valores" };
+      return L.map(function (x) { return { g: LG[x[0]] || "Comparar", l: x[0], d: x[2], run: function () { fmInsert([x[1] ? ops(x[1]) : ids(x[0])]); } }; });
     }
     if (P === "vars") return allVars().map(function (n) { return { l: n, d: "variável", run: function () { fmInsert([ids(n)]); } }; });
     return k;
@@ -4593,25 +4624,66 @@
   var FM_TITLES = { funcoes: "Funções", objeto: "Objeto", sensores: "Sensores", alvos: "Tocando em", logica: "Lógica", vars: "Variáveis", dados: "Listas e cópias" };
   function fmMid() {
     var mid = $("#fm-mid");
-    if (!fm.panel) { mid.innerHTML = '<p class="hint">Toque em Funções, Objeto, Listas, Sensores, Lógica ou Variáveis para inserir na fórmula.</p>'; return; }
+    if (!fm.panel) { fm.midH = null; mid.innerHTML = '<p class="hint">Toque em Funções, Objeto, Listas, Sensores, Lógica ou Variáveis para inserir na fórmula.</p>'; return; }
     fm.items = fmItems();
     var h = "<h4>" + FM_TITLES[fm.panel] + "</h4><div class=\"fml-list\">";
-    fm.items.forEach(function (it, i) { h += '<button class="chip" type="button" data-i="' + i + '">' + esc(it.l) + (it.d ? "<small>" + esc(it.d) + "</small>" : "") + "</button>"; });
+    var lastG = null;
+    fm.items.forEach(function (it, i) {
+      if (it.g && it.g !== lastG) { h += '<div class="fgrp">' + esc(it.g) + "</div>"; lastG = it.g; }
+      h += '<button class="chip" type="button" data-i="' + i + '"><span class="cl">' + esc(it.l) + "</span>" + (it.d ? "<small>" + esc(it.d) + "</small>" : "") + "</button>";
+    });
     h += "</div>";
     if (fm.panel === "dados" && !fm.items.length) h = "<h4>Listas e cópias</h4><p class=\"hint\">Crie listas com os blocos de Listas e elas aparecem aqui.</p>";
     if (fm.panel === "vars") {
       if (!fm.items.length) h = "<h4>Variáveis</h4><p class=\"hint\">Ainda não há variáveis. Crie a primeira abaixo.</p>";
       h += '<div class="fml-new"><input class="text" id="fm-newvar" maxlength="20" placeholder="Nome da nova variável" autocomplete="off" spellcheck="false"><button class="btn contained" id="fm-addvar" type="button">Criar</button></div>';
     }
+    if (fm.midH === h) return;
+    var keepT = mid.scrollTop, same = fm.midP === fm.panel; fm.midH = h; fm.midP = fm.panel;
+    var nv = $("#fm-newvar"), nvv = nv ? nv.value : "", hadFocus = nv && document.activeElement === nv;
     mid.innerHTML = h;
+    if (same) mid.scrollTop = keepT; else mid.scrollTop = 0;
+    var nv2 = $("#fm-newvar"); if (nv2 && nvv) { nv2.value = nvv; if (hadFocus) nv2.focus(); }
   }
-  function openFormula(cfg) {
+  /* campos de fórmula de um bloco, na ordem em que aparecem (cada tipo de campo ocupa um número de posição) */
+  function fmFields(def) {
+    var out = [], vi = 0;
+    def.t.split(/(\{[ntcosafwhpzqmgk]\})/).forEach(function (p) {
+      var m = /^\{([ntcosafwhpzqmgk])\}$/.exec(p); if (!m) return;
+      if (m[1] === "h") return;
+      if (m[1] === "n") out.push(vi);
+      vi += (m[1] === "c" ? 4 : 1);
+    });
+    return out;
+  }
+  function fmStart(cfg) {
     var cur0 = cfg.blk.v && cfg.blk.v[cfg.idx] != null ? cfg.blk.v[cfg.idx] : (cfg.def.d || [])[cfg.idx];
     var tk = ftok(cur0);
-    fm = { cfg: cfg, tk: tk, caret: tk.length, hist: [], redo: [], panel: null, msg: null, err: false, items: [] };
-    dFml.hidden = false; fmRender(); $("#fm-keys button[data-act=close]").focus();
+    fm = { cfg: cfg, tk: tk, caret: tk.length, hist: [], redo: [], panel: null, msg: null, err: false, items: [], midH: null, midP: null, fields: fmFields(cfg.def) };
+    fmRender();
   }
-  function closeFml() { dFml.hidden = true; fm = null; }
+  function openFormula(cfg) { dFml.hidden = false; fmStart(cfg); $("#fm-keys button[data-act=close]").focus(); }
+  function fmGo(dir) {
+    var pos = fm.fields.indexOf(fm.cfg.idx), n = fm.fields[pos + dir];
+    if (pos < 0 || n == null) return;
+    if (fm.tk.length && !parseF(fm.tk)) { fm.msg = "Corrija a fórmula antes de mudar de campo"; fm.err = true; fmRender(); beep(200, 0.12); return; }
+    var c = fm.cfg; c.onSave(fmCur());
+    if (!c.mk) return;
+    fmStart(c.mk(n)); beep(640, 0.04);
+  }
+  function fmText() {
+    $("#fm-tin").value = ""; $("#fm-text").hidden = false;
+    setTimeout(function () { $("#fm-tin").focus(); }, 30);
+  }
+  function fmTextClose() { $("#fm-text").hidden = true; }
+  $("#fm-tform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("#fm-tin").value.trim(); fmTextClose();
+    if (v && fm) fmInsert([qs(v)]);
+  });
+  $("#fm-tcancel").addEventListener("click", fmTextClose);
+  $("#fm-text").addEventListener("pointerdown", function (e) { if (e.target === $("#fm-text")) fmTextClose(); });
+  function closeFml() { dFml.hidden = true; fm = null; fmTextClose(); }
   function fmSave() {
     if (fm.tk.length && !parseF(fm.tk)) { fm.msg = "Corrija a fórmula antes de salvar"; fm.err = true; fmRender(); beep(200, 0.12); return; }
     var c = fm.cfg, str = fmCur(); closeFml(); c.onSave(str);
@@ -4633,17 +4705,30 @@
     else if (b.dataset.op) fmInsert([ops(b.dataset.op)]);
     else if (b.dataset.p) { fm.panel = fm.panel === b.dataset.p ? null : b.dataset.p; fmRender(); }
     else if (b.dataset.act === "back") fmBack();
+    else if (b.dataset.act === "text") fmText();
+    else if (b.dataset.act === "prev") fmGo(-1);
+    else if (b.dataset.act === "next") fmGo(1);
     else if (b.dataset.act === "calc") fmCalc();
     else if (b.dataset.act === "close") fmSave();
   }
   $("#fm-keys").addEventListener("pointerdown", function (e) {
-    var b = e.target.closest("button"); if (!b || (e.pointerType === "mouse" && e.button !== 0)) return;
+    var b = e.target.closest("button"); if (!b || b.disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
     e.preventDefault(); b.classList.add("press"); setTimeout(function () { b.classList.remove("press"); }, 110); keyPress(b);
   });
-  $("#fm-keys").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && e.detail === 0) keyPress(b); });
+  $("#fm-keys").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && !b.disabled && e.detail === 0) keyPress(b); });
+  /* itens das listas: dispara ao levantar o dedo (sem esperar o clique), ignorando quando o gesto foi rolagem */
+  var midTap = null;
+  $("#fm-mid").addEventListener("pointerdown", function (e) { var c = e.target.closest(".chip"); midTap = c ? { c: c, x: e.clientX, y: e.clientY, id: e.pointerId } : null; });
+  $("#fm-mid").addEventListener("pointercancel", function () { midTap = null; });
+  $("#fm-mid").addEventListener("pointerup", function (e) {
+    var t = midTap; midTap = null;
+    if (!t || t.id !== e.pointerId || !fm) return;
+    if (Math.abs(e.clientX - t.x) > 9 || Math.abs(e.clientY - t.y) > 9) return;
+    var it = fm.items[+t.c.dataset.i]; if (it) { fm.err = false; it.run(); fm.tapAt = Date.now(); }
+  });
   $("#fm-mid").addEventListener("click", function (e) {
     var chip = e.target.closest(".chip");
-    if (chip) { var it = fm.items[+chip.dataset.i]; if (it) it.run(); return; }
+    if (chip) { if (e.detail !== 0 && fm.tapAt && Date.now() - fm.tapAt < 800) return; var it = fm.items[+chip.dataset.i]; if (it) it.run(); return; }
     if (e.target.closest("#fm-addvar")) {
       var inp = $("#fm-newvar"), name = inp.value.trim();
       var msg = !name ? "Dê um nome à variável." : (!/^[\p{L}_][\p{L}\p{N}_]*$/u.test(name) ? "Use só letras, números e _, sem espaços." : (RESERVED[norm(name)] ? "Esse nome é reservado." : (allVars().some(function (v) { return norm(v) === norm(name); }) ? "Essa variável já existe." : "")));
@@ -4659,7 +4744,8 @@
     var fb = e.target.closest("button.fbtn"); if (!fb) return;
     var b = fb.closest(".blk"), st = fb.closest(".stack-b");
     var blk = curObj().stacks[+st.dataset.i].blocks[+b.dataset.i], idx = +fb.dataset.v;
-    openFormula({ def: DEF[blk.k], blk: blk, idx: idx, onSave: function (str) { blk.v[idx] = str; renderWs(); save(); } });
+    var mk = function (i) { return { def: DEF[blk.k], blk: blk, idx: i, mk: mk, onSave: function (str) { if (!blk.v) blk.v = []; blk.v[i] = str; renderWs(); save(); } }; };
+    openFormula(mk(idx));
   });
 
   /* ---------- áudios do jogo ---------- */
