@@ -773,6 +773,9 @@
     #s-projects .pitem:hover { border-color: var(--accent); }
     #l-list .item:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
   }
+#st-warn { position: fixed; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 9999; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 6px; background: #5a1f24; color: #ffd9dc; border: 1px solid #e5484d; font-size: .8rem; line-height: 1.35; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+#st-warn span { flex: 1; min-width: 0; }
+#st-warn button { flex: none; min-height: 2.2rem; padding: 0 14px; border-radius: 4px; border: 1px solid #e5484d; background: transparent; color: #fff; font: inherit; font-weight: 600; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -820,7 +823,7 @@
           <h1 id="t-menu" tabindex="-1">Strat</h1>
           <p class="tip">Engine 2D em blocos</p>
         </div>
-        <span class="ver">3.0.4</span>
+        <span class="ver">3.0.5</span>
       </div>
     </header>
     <div class="content">
@@ -846,7 +849,7 @@
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <p class="foot pad">Strat 3.0.4 · editor</p>
+      <p class="foot pad">Strat 3.0.5 · editor</p>
     </div>
   </section>
 
@@ -969,7 +972,7 @@
     <div class="content pad cred">
       <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
       <h3>Strat</h3>
-      <p class="cver">Versão 3.0.4</p>
+      <p class="cver">Versão 3.0.5</p>
       <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
       <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
       <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
@@ -1432,6 +1435,80 @@
   try { for (var bn = ME && ME.parentNode ? ME.parentNode.firstChild : null; bn && bn !== ME; bn = bn.nextSibling) if (bn.nodeType === 1 && bn.tagName !== "SCRIPT") BOOT.html += bn.outerHTML; } catch (e) {}
   var PD = null; try { var pe = document.getElementById("strat-data"); if (pe) PD = JSON.parse(pe.textContent); } catch (e) {}
   var PLAYER = !!PD;
+
+  /* ---------- armazenamento dos projetos: IndexedDB (sem o limite de ~5 MB do localStorage) ---------- */
+  var DBC = null, PRE = { projects: null };
+  function openDB(cb) {
+    var once = false; function fin(d) { if (once) return; once = true; cb(d); }
+    try {
+      var rq = indexedDB.open("strat", 2);
+      rq.onupgradeneeded = function () { var d = rq.result; if (!d.objectStoreNames.contains("audios")) d.createObjectStore("audios"); if (!d.objectStoreNames.contains("kv")) d.createObjectStore("kv"); };
+      rq.onsuccess = function () { fin(rq.result); };
+      rq.onerror = function () { fin(null); };
+      rq.onblocked = function () { fin(null); };
+    } catch (e) { fin(null); }
+  }
+  function hashStr(s) { var h = 5381 | 0, n = s.length; for (var i = 0; i < n; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return s.length + ":" + h; }
+  var LAST = {}, LASTIDX = "";
+  function preload(cb) {
+    if (PLAYER || !window.indexedDB) return cb();
+    var done = false, tm = setTimeout(function () { if (!done) { done = true; cb(); } }, 4000);
+    function fin() { if (done) return; done = true; clearTimeout(tm); cb(); }
+    function fail() { DBC = null; PRE.projects = null; fin(); }
+    openDB(function (db) {
+      if (done) return;
+      if (!db) return fail();
+      DBC = db;
+      try {
+        var r0 = db.transaction("kv", "readonly").objectStore("kv").get("index");
+        r0.onerror = fail;
+        r0.onsuccess = function () { if (r0.result) loadAll(r0.result); else migrate(); };
+      } catch (e) { fail(); }
+    });
+    function loadAll(ids) {
+      var out = {}, tx;
+      try {
+        tx = DBC.transaction("kv", "readonly"); var st = tx.objectStore("kv");
+        ids.forEach(function (id) { var q = st.get("p:" + id); q.onsuccess = function () { if (typeof q.result === "string") out[id] = q.result; }; });
+        tx.oncomplete = function () {
+          var list = [];
+          ids.forEach(function (id) { if (out[id] == null) return; try { var p = JSON.parse(out[id]); list.push(p); LAST[id] = hashStr(out[id]); } catch (e) {} });
+          LASTIDX = ids.join("|"); PRE.projects = list;
+          if (list.length) { try { localStorage.removeItem("strat.projetos"); } catch (e) {} }
+          fin();
+        };
+        tx.onerror = tx.onabort = fail;
+      } catch (e) { fail(); }
+    }
+    function migrate() {
+      var raw = null, legacy = null;
+      try { raw = localStorage.getItem("strat.projetos"); } catch (e) {}
+      if (raw) { try { legacy = JSON.parse(raw); } catch (e) { legacy = null; } }
+      if (!Array.isArray(legacy) || !legacy.length) { if (raw && !Array.isArray(legacy)) { DBC = null; PRE.projects = null; return fin(); } PRE.projects = []; return fin(); }
+      legacy = legacy.filter(function (p) { return p && !p.aula; });
+      var strs = {}, ids = [];
+      legacy.forEach(function (p) { if (!p.id) p.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); ids.push(p.id); strs[p.id] = JSON.stringify(p); });
+      try {
+        var tx = DBC.transaction("kv", "readwrite"), st = tx.objectStore("kv");
+        ids.forEach(function (id) { st.put(strs[id], "p:" + id); }); st.put(ids, "index");
+        tx.oncomplete = function () {
+          var chk = DBC.transaction("kv", "readonly").objectStore("kv"), good = 0;
+          ids.forEach(function (id) { var q = chk.get("p:" + id); q.onsuccess = function () { if (q.result === strs[id]) good++; }; });
+          chk.transaction.oncomplete = function () {
+            if (good === ids.length) {
+              try { localStorage.removeItem("strat.projetos"); } catch (e) {}
+              ids.forEach(function (id) { LAST[id] = hashStr(strs[id]); }); LASTIDX = ids.join("|"); PRE.projects = legacy;
+            } else { DBC = null; PRE.projects = null; }
+            fin();
+          };
+          chk.transaction.onerror = chk.transaction.onabort = fail;
+        };
+        tx.onerror = tx.onabort = fail;
+      } catch (e) { fail(); }
+    }
+  }
+  preload(function () { main(); });
+  function main() {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -1450,12 +1527,47 @@
   }
   var settings = Object.assign({}, DEFAULTS, read(KEY_SET, {}));
   if (settings.tv !== 2) { settings.tv = 2; settings.theme = "dark"; }
-  var projects = read(KEY_PROJ, []).filter(function (p) { return !p.aula; });
+  var projects = (PRE.projects || read(KEY_PROJ, [])).filter(function (p) { return !p.aula; });
   if (!Array.isArray(projects)) projects = [];
   var saveTimer = null;
   function persistable() { return projects.filter(function (p) { return !p.aula; }); }
-  function save() { conBadgeSoon(); clearTimeout(saveTimer); saveTimer = setTimeout(function () { write(KEY_PROJ, persistable()); }, 120); }
-  function saveNow() { clearTimeout(saveTimer); write(KEY_PROJ, persistable()); }
+  var bigSave = false, stWarned = false;
+  function storageState(ok, err) {
+    var el = document.getElementById("st-warn");
+    if (ok) { if (el) el.remove(); if (stWarned) { stWarned = false; try { toast("Projeto salvo"); } catch (e) {} } return; }
+    stWarned = true;
+    try { console.error("Strat: falha ao salvar", err); } catch (e) {}
+    if (el) return;
+    el = document.createElement("div"); el.id = "st-warn"; el.setAttribute("role", "alert");
+    el.innerHTML = '<span>Não foi possível salvar o projeto: o armazenamento do navegador está cheio ou bloqueado. Exporte o projeto agora para não perder o trabalho.</span><button type="button" aria-label="Fechar">OK</button>';
+    el.querySelector("button").addEventListener("click", function () { el.remove(); });
+    document.body.appendChild(el);
+  }
+  function persistAll() {
+    if (PLAYER) return;
+    var list = persistable();
+    if (!DBC) { storageState(write(KEY_PROJ, list), "localStorage"); return; }
+    var puts = [], ids = [], big = false;
+    list.forEach(function (p) {
+      if (!p.id) p.id = uid(); ids.push(p.id);
+      var str = JSON.stringify(p); if (str.length > 2000000) big = true;
+      var h = hashStr(str); if (LAST[p.id] !== h) puts.push([p.id, str, h]);
+    });
+    bigSave = big;
+    var gone = Object.keys(LAST).filter(function (id) { return ids.indexOf(id) < 0; }), idxStr = ids.join("|");
+    if (!puts.length && !gone.length && idxStr === LASTIDX) return;
+    try {
+      var tx = DBC.transaction("kv", "readwrite"), st = tx.objectStore("kv");
+      puts.forEach(function (x) { st.put(x[1], "p:" + x[0]); });
+      gone.forEach(function (id) { st.delete("p:" + id); });
+      st.put(ids, "index");
+      tx.oncomplete = function () { puts.forEach(function (x) { LAST[x[0]] = x[2]; }); gone.forEach(function (id) { delete LAST[id]; }); LASTIDX = idxStr; storageState(true); };
+      tx.onerror = tx.onabort = function () { storageState(false, tx.error); };
+    } catch (e) { storageState(false, e); }
+  }
+  function save() { conBadgeSoon(); clearTimeout(saveTimer); saveTimer = setTimeout(persistAll, bigSave ? 500 : 120); }
+  function saveNow() { clearTimeout(saveTimer); persistAll(); }
+  if (!PLAYER && DBC) { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }
 
   /* ---------- som ---------- */
   var ac;
@@ -4752,11 +4864,8 @@
   var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   var memAud = {}, audUrls = {}, idb = null;
   (function () {
-    try {
-      var rq = indexedDB.open("strat", 1);
-      rq.onupgradeneeded = function () { rq.result.createObjectStore("audios"); };
-      rq.onsuccess = function () { idb = rq.result; };
-    } catch (e) {}
+    if (DBC) { idb = DBC; return; }
+    try { openDB(function (d) { idb = d; }); } catch (e) {}
   })();
   function audKey(a) { return proj.id + ":" + a.id; }
   function audPut(k, blob) { memAud[k] = blob; try { if (idb) idb.transaction("audios", "readwrite").objectStore("audios").put(blob, k); } catch (e) {} }
@@ -5098,6 +5207,7 @@
     if (b && !b.closest("#f-new") && !b.closest("#f-obj") && !b.closest("#d-spr") && !b.closest("#d-hit") && !b.closest("#d-fml") && !b.closest("#d-aud") && !b.closest("#d-aname") && !b.closest("#d-img") && !b.closest("#editor") && !b.closest(".panel") && b.id !== "b-reset" && !b.classList.contains("cat") && !b.classList.contains("pdel") && !b.classList.contains("zone") && !b.classList.contains("zbtn") && b.id !== "pal-close" && b.id !== "pal-open") beep(520, 0.07);
   });
   window.addEventListener("pagehide", saveNow);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) saveNow(); });
 
   applySettings();
   syncControls();
@@ -5122,6 +5232,7 @@
     sp.focus();
   }
   if (PLAYER) bootPlayer(); else show("menu");
+  }
 })();
 </script>
 
