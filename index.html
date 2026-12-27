@@ -855,7 +855,7 @@
           <h1 id="t-menu" tabindex="-1">Strat</h1>
           <p class="tip">Engine 2D em blocos</p>
         </div>
-        <span class="ver">3.0.7</span>
+        <span class="ver">3.0.8</span>
       </div>
     </header>
     <div class="content">
@@ -881,7 +881,7 @@
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <p class="foot pad">Strat 3.0.7 · editor</p>
+      <p class="foot pad">Strat 3.0.8 · editor</p>
     </div>
   </section>
 
@@ -1009,7 +1009,7 @@
     <div class="content pad cred">
       <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
       <h3>Strat</h3>
-      <p class="cver">Versão 3.0.7</p>
+      <p class="cver">Versão 3.0.8</p>
       <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
       <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
       <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
@@ -1782,6 +1782,9 @@
     { k: "animini", c: "aparencia", cont: true, t: "Adicionar animação {t} com {n} FPS", d: ["andar", 8] },
     { k: "animacionar", c: "aparencia", t: "Acionar animação {m}", d: [""] },
     { k: "som", c: "som", t: "Tocar som {a}", d: [""] },
+    { k: "somloop", c: "som", t: "Tocar som {a} em loop", d: [""] },
+    { k: "voldef", c: "som", t: "Definir volume de {a} para {n}%", d: ["", 50] },
+    { k: "volgeral", c: "som", t: "Alterar volume geral para {n}%", d: [100] },
     { k: "parasom", c: "som", t: "Parar todos os sons" },
     { k: "esperar", c: "controle", t: "Esperar {n} segundos", d: [1] },
     { k: "esperaate", c: "controle", t: "Esperar até {n}", d: [""] },
@@ -1864,7 +1867,10 @@
  "animacionar": "Funciona como um Se: a animação só toca enquanto o evento estiver acontecendo (ex.: enquanto pressiona). Quando para de ser executado, a animação para e fica esperando outra ser acionada.",
  "trdef": "Define a transparência: 0 é totalmente visível e 100 é invisível.",
  "trfade": "Muda a transparência suavemente até o valor escolhido, no tempo indicado. Bom para sumir e aparecer devagar.",
- "som": "Toca um som da lista de áudios do jogo. Toque no campo para escolher ou adicionar um arquivo.",
+ "som": "Toca um som da lista de áudios do jogo, uma vez. Toque no campo para escolher ou adicionar um arquivo. Não use dentro de um Sempre sem Esperar: para música ou som contínuo, use Tocar som em loop.",
+ "somloop": "Toca o som sem parar: quando ele termina, começa de novo. Se o som já estiver em loop, não toca outro por cima, então pode ficar dentro de um Sempre sem problema. Use Parar todos os sons para encerrar.",
+ "voldef": "Define o volume de um som específico, de 0 a 100%. Escolha o áudio no campo e digite o volume, por exemplo 50 para metade. Vale para os próximos sons e para o que já está tocando.",
+ "volgeral": "Altera o volume de todos os sons do jogo, de 0 a 100%. Serve para uma tela de configurações: ligue o valor a uma variável, por exemplo a posição de uma barra de volume.",
  "parasom": "Para todos os sons que estão tocando.",
  "esperar": "Pausa este script pelo número de segundos indicado e depois continua.",
  "esperaate": "Pausa este script até a condição ficar verdadeira. Ex.: esperar até estar tocando o chão.",
@@ -2889,7 +2895,7 @@
   function startRun(box, first) {
     stopRun(false); wakeOn();
     conRun = [];
-    rt = { box: box, keys: {}, touch: null, touchDown: false, ptrs: {}, raf: 0, vars: {}, goto: null, lists: {}, vol: null, st: {}, threads: [], hudKeys: [], hudNames: {}, scene: null, sounds: [], texts: {}, fs: 0, t0: performance.now() };
+    rt = { box: box, keys: {}, touch: null, touchDown: false, ptrs: {}, raf: 0, vars: {}, goto: null, lists: {}, vol: null, audVol: {}, looping: {}, sndBusy: {}, sndWarn: {}, st: {}, threads: [], hudKeys: [], hudNames: {}, scene: null, sounds: [], texts: {}, fs: 0, t0: performance.now() };
     preloadAudios(); preloadFonts();
     initScene(first || curScene());
     fire("bandeira");
@@ -3105,7 +3111,10 @@
           if (fv === "__next") ni = (st.fi + 1) % cs.length; else cs.forEach(function (c, ci) { if (norm(c.nome) === norm(fv)) ni = ci; });
           if (ni >= 0) setCostume(st, ni); else conLog("aviso", "A imagem '" + fv + "' não existe em '" + st.o.nome + "'.", "Escolha uma imagem da lista do bloco.", st.o.nome);
           break;
-        case "som": playSound(val(b, 0)); break;
+        case "som": playSound(val(b, 0), false, st.o.nome); break;
+        case "somloop": playSound(val(b, 0), true, st.o.nome); break;
+        case "voldef": setAudVol(String(val(b, 0)), num(b, 1), st.o.nome); break;
+        case "volgeral": setMasterVol(num(b, 0)); break;
         case "parasom": stopSounds(); break;
         case "mostxt":
           var tx = rt.texts[st.id];
@@ -4249,7 +4258,7 @@
         });
         o.stacks.forEach(function (stk) {
           var bl = stk.blocks; if (!bl.length) return;
-          var first = DEF[bl[0].k], depth = 0, hasLoop = bl.some(function (b) { return b.k === "sempre" || b.k === "repetir" || b.k === "ate" || b.k === "esperaate"; });
+          var lstk = [], first = DEF[bl[0].k], depth = 0, hasLoop = bl.some(function (b) { return b.k === "sempre" || b.k === "repetir" || b.k === "ate" || b.k === "esperaate"; });
           if ((!first || !first.hat) && bl[0].k !== "animini") add("aviso", sc, o, "Um grupo de blocos de '" + o.nome + "' não começa com um bloco de Eventos, então nunca vai rodar.", "Encaixe um bloco de Eventos (como 'Ao tocar a bandeira verde') no topo do grupo.");
           bl.forEach(function (b, i) {
             var def = DEF[b.k]; if (!def) return;
@@ -4289,6 +4298,24 @@
             if (b.k === "pular" && !hasPlat) add("aviso", sc, o, "'" + o.nome + "' usa 'Pular com força', mas não tem colisão 'dinâmico plataforma'. O pulo não vai acontecer.", "No começo do script, adicione 'Adicionar tipo de colisão' com 'dinâmico plataforma'.");
             if (b.k === "trdef" && sl[0] && /^-?\d+(\.\d+)?$/.test(String(sl[0].v)) && (+sl[0].v < 0 || +sl[0].v > 100)) add("dica", sc, o, "A transparência de '" + o.nome + "' vai de 0 a 100; o valor " + sl[0].v + " será limitado.", "Use um número entre 0 (visível) e 100 (invisível).");
             if (b.k === "repetir" && sl[0] && /^-?\d+(\.\d+)?$/.test(String(sl[0].v)) && +sl[0].v <= 0) add("aviso", sc, o, "Um 'Repetir' de '" + o.nome + "' está com " + sl[0].v + " vezes, então não roda nunca.", "Use um número maior que zero.");
+            if (b.k === "som" || b.k === "salvar") {
+              var risk = null, qh = bl[0].k === "quando" && i > 0;
+              lstk.forEach(function (lp) {
+                if (risk) return;
+                if (lp.b.k !== "sempre" && lp.b.k !== "ate" && lp.b.k !== "repetir") return;
+                var rb = lp.b, rn = String(slotsOf(rb)[0] ? slotsOf(rb)[0].v : "");
+                if (rb.k === "repetir" && /^\d+(\.\d+)?$/.test(rn) && +rn <= 20) return;
+                var inn = bl.slice(lp.i + 1, sliceEnd(bl, lp.i + 1));
+                var waits = inn.some(function (x) { var xs = slotsOf(x)[0]; return (x.k === "esperar" && !(xs && /^\d+(\.\d+)?$/.test(String(xs.v)) && +xs.v < 0.05)) || x.k === "esperaate"; });
+                if (!waits) risk = rb;
+              });
+              if (!risk && qh && !bl.some(function (x) { return x.k === "esperar" || x.k === "esperaate"; })) risk = bl[0];
+              if (risk) {
+                var rnm = blkName(risk);
+                if (b.k === "som") add("erro", sc, o, "O bloco '" + rnm + "' de '" + o.nome + "' toca o som" + (sl[0] && sl[0].v ? " '" + sl[0].v + "'" : "") + " a cada volta, umas 30 vezes por segundo. Isso enche a memória e pode travar o jogo.", "Para música ou som contínuo, use 'Tocar som em loop' (ele começa uma vez só). Para repetir um efeito, coloque 'Esperar' com a duração do som dentro do loop.");
+                else add("aviso", sc, o, "O bloco '" + rnm + "' de '" + o.nome + "' salva o jogo a cada volta. Isso grava dezenas de vezes por segundo e deixa o jogo lento.", "Salve só em momentos certos, como ao tocar num botão, ou coloque 'Esperar' de alguns segundos dentro do loop.");
+              }
+            }
             if (b.k === "apaga" && (!first || first.hat !== true || bl[0].k !== "nascer") && !bl.some(function (x) { return x.k === "nascer"; })) add("dica", sc, o, "'Apagar esta cópia' só apaga cópias. No objeto original, ele não faz nada.", "Use este bloco em scripts que rodam nas cópias, como 'Ao nascer como cópia'.");
             if (b.k === "sempre" || b.k === "repetir" || b.k === "ate" || b.k === "se" || b.k === "sesenao") {
               var inner = bl.slice(i + 1, sliceEnd(bl, i + 1));
@@ -4297,8 +4324,8 @@
               if ((b.k === "se" || b.k === "sesenao") && depth === 0 && bl[0].k === "bandeira" && !hasLoop) add("dica", sc, o, "Um 'Se' de '" + o.nome + "' confere a condição só uma vez, quando o jogo começa.", "Para conferir o tempo todo, coloque o Se dentro de um 'Sempre'.");
             }
             if (def.end && bl[i + 1] && bl[i + 1].k !== "fim" && bl[i + 1].k !== "senao") add("aviso", sc, o, "Os blocos depois de '" + nm + "' em '" + o.nome + "' nunca rodam.", "Mova esses blocos para antes de '" + nm + "'.");
-            if (CONT[b.k]) depth++;
-            if (b.k === "fim") depth--;
+            if (CONT[b.k]) { depth++; lstk.push({ b: b, i: i }); }
+            if (b.k === "fim") { depth--; lstk.pop(); }
           });
         });
       });
@@ -5229,14 +5256,34 @@
   }
   function audUrl(k, blob) { return audUrls[k] || (audUrls[k] = URL.createObjectURL(blob)); }
   function findAud(name) { var n = norm(name), a = null; (proj.audios || []).forEach(function (x) { if (norm(x.nome) === n) a = x; }); return a; }
-  function stopSounds() { if (!rt) return; rt.sounds.forEach(function (a) { try { a.pause(); } catch (e) {} }); rt.sounds = []; }
-  function playSound(name) {
-    var a = findAud(name), r0 = rt; if (!a && r0) conLog("aviso", "O som '" + name + "' não está na lista de áudios.", "Toque no campo do bloco Tocar som e escolha ou adicione o arquivo.", ""); if (!a || !r0) return;
+  function stopSounds() { if (!rt) return; rt.sounds.forEach(function (a) { try { a.pause(); } catch (e) {} }); rt.sounds = []; rt.looping = {}; }
+  function effVol(r, n) { var v = r.audVol[n], m = r.vol; v = v == null ? 100 : v; m = m == null ? 100 : m; return Math.max(0, Math.min(1, v / 100 * m / 100)); }
+  function applyVols(r) { r.sounds.forEach(function (el) { try { el.volume = effVol(r, el._n); } catch (e) {} }); }
+  function setAudVol(name, v, obj) {
+    var a = findAud(name), r0 = rt; if (!r0) return;
+    if (!a) { conLog("aviso", "O som '" + name + "' não está na lista de áudios.", "Toque no campo do bloco Definir volume e escolha o áudio.", obj || ""); return; }
+    r0.audVol[norm(a.nome)] = Math.max(0, Math.min(100, isFinite(v) ? v : 0)); applyVols(r0);
+  }
+  function setMasterVol(v) { if (!rt) return; rt.vol = Math.max(0, Math.min(100, isFinite(v) ? v : 0)); applyVols(rt); }
+  var MAXSND = 4, MAXALL = 24;
+  function playSound(name, loop, obj) {
+    var a = findAud(name), r0 = rt; if (!a && r0) conLog("aviso", "O som '" + name + "' não está na lista de áudios.", "Toque no campo do bloco Tocar som e escolha ou adicione o arquivo.", obj || ""); if (!a || !r0) return;
+    var n = norm(a.nome);
+    if (loop) { if (r0.looping[n]) return; r0.looping[n] = 1; }
+    else {
+      var cnt = (r0.sndBusy[n] || 0) + r0.sounds.filter(function (x) { return x._n === n && !x.loop; }).length;
+      if (cnt >= MAXSND || r0.sounds.length + (r0.sndBusy[n] || 0) >= MAXALL) {
+        if (!r0.sndWarn[n]) { r0.sndWarn[n] = 1; conLog("aviso", "O som '" + a.nome + "' foi pedido muitas vezes seguidas, então a engine ignorou os pedidos extras para o jogo não travar.", "Não use 'Tocar som' dentro de um 'Sempre' sem pausa. Para música, use 'Tocar som em loop'. Para repetir um efeito, coloque 'Esperar' com a duração do som.", obj || ""); }
+        return;
+      }
+      r0.sndBusy[n] = (r0.sndBusy[n] || 0) + 1;
+    }
     audGet(audKey(a), function (blob) {
-      if (!blob || rt !== r0) return;
-      var el = new Audio(audUrl(audKey(a), blob)); if (r0.vol != null) el.volume = r0.vol / 100; r0.sounds.push(el);
+      if (!loop) r0.sndBusy[n] = Math.max(0, (r0.sndBusy[n] || 1) - 1);
+      if (!blob || rt !== r0) { if (loop && r0.looping) delete r0.looping[n]; return; }
+      var el = new Audio(audUrl(audKey(a), blob)); el._n = n; el.loop = !!loop; el.volume = effVol(r0, n); r0.sounds.push(el);
       el.onended = function () { var i = r0.sounds.indexOf(el); if (i >= 0) r0.sounds.splice(i, 1); };
-      var pr = el.play(); if (pr && pr.catch) pr.catch(function () {});
+      var pr = el.play(); if (pr && pr.catch) pr.catch(function () { var i = r0.sounds.indexOf(el); if (i >= 0) r0.sounds.splice(i, 1); if (loop && r0.looping) delete r0.looping[n]; });
     });
   }
   function preloadAudios() { (proj.audios || []).forEach(function (a) { audGet(audKey(a), function () {}); }); }
