@@ -405,6 +405,12 @@
   .rbtn.ipx[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .an-strip:empty::before { content: "Nenhuma imagem"; color: var(--muted); font-size: 0.8rem; align-self: center; }
   .alist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; overflow: hidden auto; max-height: 48vh; }
+  #d-var { z-index: 70; }
+  .vlist .vrow { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; padding: 0.5rem 0.8rem; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+  .vlist .vrow:last-child { border-bottom: 0; }
+  .vlist .vrow.on { background: var(--stage); box-shadow: inset 3px 0 0 var(--accent); }
+  .vlist .vrow .mono { font-family: var(--mono, monospace); }
+  .vlist .vrow svg { width: 1.1rem; height: 1.1rem; margin-left: auto; color: var(--accent); }
   .arow { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); background: var(--surface); }
   .arow:last-child { border-bottom: 0; }
   .arow.on { background: var(--stage); box-shadow: inset 3px 0 0 var(--accent); }
@@ -855,7 +861,7 @@
           <h1 id="t-menu" tabindex="-1">Strat</h1>
           <p class="tip">Engine 2D em blocos</p>
         </div>
-        <span class="ver">3.0.8</span>
+        <span class="ver">3.0.9</span>
       </div>
     </header>
     <div class="content">
@@ -881,7 +887,7 @@
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <p class="foot pad">Strat 3.0.8 · editor</p>
+      <p class="foot pad">Strat 3.0.9 · editor</p>
     </div>
   </section>
 
@@ -1009,7 +1015,7 @@
     <div class="content pad cred">
       <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
       <h3>Strat</h3>
-      <p class="cver">Versão 3.0.8</p>
+      <p class="cver">Versão 3.0.9</p>
       <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
       <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
       <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
@@ -1146,6 +1152,21 @@
     <button class="btn contained" id="a-add" type="button">+ Adicionar áudio</button>
     <input type="file" id="a-file" accept="audio/*" hidden>
     <div class="actions"><button class="btn" id="a-close" type="button">Fechar</button></div>
+  </div>
+</div>
+<div class="overlay" id="d-var" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="v-title">
+    <h2 id="v-title">Variáveis</h2>
+    <ul class="alist vlist" id="v-list"></ul>
+    <form id="f-vnew" novalidate hidden>
+      <div class="field">
+        <label for="v-name">Nome da variável</label>
+        <input class="text" id="v-name" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="curva">
+        <p class="error" id="v-err" role="alert"></p>
+      </div>
+      <div class="actions"><button class="btn" id="v-back" type="button">Voltar</button><button class="btn contained" type="submit">Criar</button></div>
+    </form>
+    <div class="actions" id="v-actions"><button class="btn" id="v-close" type="button">Fechar</button><button class="btn contained" id="v-create" type="button">Criar variável</button></div>
   </div>
 </div>
 <div class="overlay" id="d-srn" hidden>
@@ -1802,9 +1823,9 @@
     { k: "carregar", c: "controle", end: true, t: "Carregar jogo" },
     { k: "senao", c: "controle", cap: true, hid: true, t: "Senão" },
     { k: "fim", c: "controle", cap: true, hid: true, t: "Fim" },
-    { k: "defvar", c: "variaveis", t: "Definir variável {t} {n}", d: ["pontos", 0] },
-    { k: "somvar", c: "variaveis", t: "Somar {n} a {t}", d: [1, "pontos"] },
-    { k: "mostvar", c: "variaveis", t: "Mostrar {t} na tela", d: ["pontos"] },
+    { k: "defvar", c: "variaveis", t: "Definir variável {v} {n}", d: ["pontos", 0] },
+    { k: "somvar", c: "variaveis", t: "Adicionar {n} à variável {v}", d: [1, "pontos"] },
+    { k: "mostvar", c: "variaveis", t: "Mostrar {v} na tela", d: ["pontos"] },
     { k: "addlista", c: "variaveis", t: "Adicionar {n} à lista {t}", d: [1, "itens"] },
     { k: "remlista", c: "variaveis", t: "Remover item {n} da lista {t}", d: [1, "itens"] },
     { k: "deflista", c: "variaveis", t: "Definir item {n} da lista {t} para {n}", d: [1, "itens", 0] },
@@ -1890,7 +1911,7 @@
  "deflista": "Troca o valor de um item da lista. O primeiro item é o número 1.",
  "limpalista": "Apaga todos os itens da lista.",
  "defvar": "Cria a variável (se ainda não existir) e define o valor dela. Use no início do jogo para o valor inicial e também depois para mudar o valor. Ex.: Definir variável pontos 0.",
- "somvar": "Soma um valor a uma variável. Use números negativos para diminuir. Ex.: somar 1 a pontos.",
+ "somvar": "Adiciona um valor a uma variável. Use números negativos para diminuir. Ex.: adicionar 1 à variável pontos.",
  "mostvar": "Mostra o valor da variável na tela durante o jogo."
 };
   var tipK = null;
@@ -2310,8 +2331,8 @@
     ] },
     { titulo: "Toque e variáveis", resumo: "Contar pontos quando tocar no objeto", passos: [
       { cat: "eventos", txt: "Em **Eventos**, arraste **Ao tocar neste objeto** para a área de blocos.", ok: function () { return anyStack(function (b) { return b[0] && b[0].k === "tocar"; }); } },
-      { cat: "variaveis", txt: "Em **Variáveis**, arraste **Somar 1 a pontos** e encaixe embaixo.", ok: function () { return anyStack(function (b) { return b[0] && b[0].k === "tocar" && b[1] && b[1].k === "somvar"; }); } },
-      { cat: "variaveis", txt: "Arraste **Mostrar pontos na tela** e encaixe embaixo do Somar.", ok: function () { return anyStack(function (b) { return b[0] && b[0].k === "tocar" && b[2] && b[2].k === "mostvar"; }); } },
+      { cat: "variaveis", txt: "Em **Variáveis**, arraste **Adicionar 1 à variável pontos** e encaixe embaixo.", ok: function () { return anyStack(function (b) { return b[0] && b[0].k === "tocar" && b[1] && b[1].k === "somvar"; }); } },
+      { cat: "variaveis", txt: "Arraste **Mostrar pontos na tela** e encaixe embaixo do Adicionar.", ok: function () { return anyStack(function (b) { return b[0] && b[0].k === "tocar" && b[2] && b[2].k === "mostvar"; }); } },
       { cat: null, txt: "Toque na **bandeira verde** e depois toque na bola **3 vezes**. Veja os pontos subirem.", ok: function (L) { return L.f.pontos3; } }
     ] },
     { titulo: "Decisões com Se e fórmulas", resumo: "Voltar ao início ao chegar na borda", seed: "andar", passos: [
@@ -3054,7 +3075,12 @@
         var stk = pp[0], si = pp[1], h = stk.blocks[0];
         if (h.k === "pressionar" && st.held && !rt.threads.some(function (t) { return t.stk === stk && !t.done; })) spawn(st, stk, true);
         if (h.k === "tecla") { var kn = norm(val(h, 0)); if (rt.keys[kn] && !rt.threads.some(function (t) { return t.stk === stk && !t.done; })) { var kth = spawn(st, stk, true); kth.key = kn; } }
-        if (h.k === "quando" && cond(st, h) && !rt.threads.some(function (t) { return t.stk === stk && !t.done; })) spawn(st, stk, false);
+        if (h.k === "quando") {
+          var qon = cond(st, h);
+          if (qon) {
+            if (!rt.threads.some(function (t) { return t.stk === stk && !t.done; })) { var qth = spawn(st, stk, false); qth.rep = !!(st.qon && st.qon[si]); (st.qon = st.qon || {})[si] = true; }
+          } else if (st.qon) st.qon[si] = false;
+        }
         if (h.k === "colidir") {
           var on = touching(st, val(h, 0));
           if (on && !st.col[si]) spawn(st, stk, false);
@@ -3091,12 +3117,15 @@
   }
   function angTo(st, p) { var wh = boxWH(); return Math.atan2((p.y - st.y) / 100 * wh.h, (p.x - st.x) / 100 * wh.w) * 180 / Math.PI; }
   function distTo(st, p) { var wh = boxWH(); return Math.hypot((p.x - st.x) / 100 * wh.w, (p.y - st.y) / 100 * wh.h) / wh.w * 200; }
+  /* "Quando for verdadeiro" repete a pilha enquanto a condição vale, mas estes blocos instantâneos só rodam na primeira vez */
+  var ONCE = { defvar: 1, somvar: 1, som: 1, voldef: 1, volgeral: 1, parasom: 1, salvar: 1, addlista: 1, remlista: 1, deflista: 1, limpalista: 1, clonar: 1, clonaobj: 1 };
   function* exec(st, list, th, d, rs) {
     var i0 = 0;
     if (rs && rs[d]) { i0 = rs[d].i; var nd0 = list[i0]; if (!nd0 || !nd0.body || (rs.length <= d + 1 && !rs[d].loop)) i0++; }
     for (var i = i0; i < list.length; i++) {
       var n = list[i], b = n.b, key, rsi = rs && rs[d] && i === rs[d].i ? rs[d] : null, rsd = rsi && rs.length > d + 1 ? rs : null; cur = st;
       th.path.length = d; th.path[d] = { i: i };
+      if (th.rep && ONCE[b.k] && !th.path.slice(0, d).some(function (p) { return p && p.loop; })) continue;
       switch (b.k) {
         case "mx": if (!movePhys(st, num(b, 0), 0)) st.x += num(b, 0) / 2; paint(st); yield 0; break;
         case "my": if (!movePhys(st, 0, num(b, 0))) st.y -= num(b, 0) / 2; paint(st); yield 0; break;
@@ -3296,10 +3325,10 @@
     b.className = "blk" + (def.hat ? " hat" : "") + (def.cap ? " cap" : "") + (SOON[def.k] ? " soon" : ""); b.dataset.cat = def.c; b.dataset.k = def.k;
     if (SOON[def.k]) b.title = "Ainda não executa (em breve)";
     function get(i) { return vals && vals[i] != null ? vals[i] : (def.d ? def.d[i] : ""); }
-    var parts = (pal && def.pt ? def.pt : def.t).split(/(\{[ntcosafwhpzqmgk]\})/), vi = 0;
+    var parts = (pal && def.pt ? def.pt : def.t).split(/(\{[ntcosafwhpzqmgkv]\})/), vi = 0;
     parts.forEach(function (p) {
       if (!p) return;
-      var m = /^\{([ntcosafwhpzqmgk])\}$/.exec(p), node;
+      var m = /^\{([ntcosafwhpzqmgkv])\}$/.exec(p), node;
       if (!m) { node = document.createElement("span"); node.textContent = p.trim(); if (node.textContent) b.appendChild(node); return; }
       var kind = m[1], idx;
       if (kind === "n") {
@@ -3308,6 +3337,12 @@
           var fb = document.createElement("button"); fb.type = "button"; fb.className = "sl fbtn"; fb.dataset.v = idx;
           fb.textContent = ftext(get(idx)) || "…"; fb.setAttribute("aria-label", "Editar valor"); b.appendChild(fb);
         } else { var vn = valEl(ftext(get(idx))); vn.dataset.fslot = idx; b.appendChild(vn); }
+      } else if (kind === "v") {
+        idx = vi++;
+        if (editable) {
+          var vb = document.createElement("button"); vb.type = "button"; vb.className = "sl vpick"; vb.dataset.v = idx;
+          vb.textContent = get(idx) || "escolher…"; vb.setAttribute("aria-label", "Escolher variável"); b.appendChild(vb);
+        } else b.appendChild(valEl(get(idx)));
       } else if (kind === "t") {
         idx = vi++; b.appendChild(editable ? inputEl(idx, kind, get(idx)) : valEl(get(idx)));
       } else if (kind === "o" || kind === "s") {
@@ -3892,8 +3927,8 @@
     var ko = norm(oldN);
     proj.scenes.forEach(function (sc) { sc.objects.forEach(function (o) { o.stacks.forEach(function (stk) { stk.blocks.forEach(function (b) {
       var def = DEF[b.k]; if (!def || def.t.indexOf("{s}") < 0) return;
-      var vi = 0; def.t.split(/(\{[ntcosafwhpzqmgk]\})/).forEach(function (p) {
-        var m = /^\{([ntcosafwhpzqmgk])\}$/.exec(p); if (!m || m[1] === "h") return;
+      var vi = 0; def.t.split(/(\{[ntcosafwhpzqmgkv]\})/).forEach(function (p) {
+        var m = /^\{([ntcosafwhpzqmgkv])\}$/.exec(p); if (!m || m[1] === "h") return;
         if (m[1] === "s" && b.v && b.v[vi] != null && norm(b.v[vi]) === ko) b.v[vi] = newN;
         vi += (m[1] === "c" ? 4 : 1);
       });
@@ -4284,7 +4319,7 @@
               } else if (k === "m") {
                 if (!v) add("aviso", sc, o, "O bloco '" + nm + "' de '" + o.nome + "' está sem animação escolhida.", "Crie uma animação com 'Adicionar animação' e escolha-a na lista do bloco.");
                 else if (!animDefs(o).some(function (a) { return norm(a.nome) === norm(v); })) add("erro", sc, o, "A animação '" + v + "' do bloco '" + nm + "' não existe em '" + o.nome + "'.", "Escolha outra animação na lista do bloco.");
-              } else if (k === "t" && (b.k === "somvar" || b.k === "mostvar")) {
+              } else if (k === "v" && (b.k === "somvar" || b.k === "mostvar")) {
                 if (v && !declared[norm(v)]) add("aviso", sc, o, "A variável '" + v + "' é usada em '" + o.nome + "', mas nenhum bloco 'Definir variável' a cria.", "Coloque 'Definir variável " + v + " 0' no começo do jogo, logo abaixo de 'Ao tocar a bandeira verde'.");
               } else if (k === "n") {
                 var re = /\b(tocando|dado_de|copias)\(\s*"([^"]*)"/g, m;
@@ -4299,7 +4334,7 @@
             if (b.k === "trdef" && sl[0] && /^-?\d+(\.\d+)?$/.test(String(sl[0].v)) && (+sl[0].v < 0 || +sl[0].v > 100)) add("dica", sc, o, "A transparência de '" + o.nome + "' vai de 0 a 100; o valor " + sl[0].v + " será limitado.", "Use um número entre 0 (visível) e 100 (invisível).");
             if (b.k === "repetir" && sl[0] && /^-?\d+(\.\d+)?$/.test(String(sl[0].v)) && +sl[0].v <= 0) add("aviso", sc, o, "Um 'Repetir' de '" + o.nome + "' está com " + sl[0].v + " vezes, então não roda nunca.", "Use um número maior que zero.");
             if (b.k === "som" || b.k === "salvar") {
-              var risk = null, qh = bl[0].k === "quando" && i > 0;
+              var risk = null, qh = (bl[0].k === "pressionar" || bl[0].k === "tecla") && i > 0, held = false;
               lstk.forEach(function (lp) {
                 if (risk) return;
                 if (lp.b.k !== "sempre" && lp.b.k !== "ate" && lp.b.k !== "repetir") return;
@@ -4309,10 +4344,11 @@
                 var waits = inn.some(function (x) { var xs = slotsOf(x)[0]; return (x.k === "esperar" && !(xs && /^\d+(\.\d+)?$/.test(String(xs.v)) && +xs.v < 0.05)) || x.k === "esperaate"; });
                 if (!waits) risk = rb;
               });
-              if (!risk && qh && !bl.some(function (x) { return x.k === "esperar" || x.k === "esperaate"; })) risk = bl[0];
+              if (!risk && qh && !bl.some(function (x) { return x.k === "esperar" || x.k === "esperaate"; })) { risk = bl[0]; held = true; }
               if (risk) {
                 var rnm = blkName(risk);
-                if (b.k === "som") add("erro", sc, o, "O bloco '" + rnm + "' de '" + o.nome + "' toca o som" + (sl[0] && sl[0].v ? " '" + sl[0].v + "'" : "") + " a cada volta, umas 30 vezes por segundo. Isso enche a memória e pode travar o jogo.", "Para música ou som contínuo, use 'Tocar som em loop' (ele começa uma vez só). Para repetir um efeito, coloque 'Esperar' com a duração do som dentro do loop.");
+                if (b.k === "som" && held) add("aviso", sc, o, "O bloco '" + rnm + "' de '" + o.nome + "' repete enquanto você segura, então o som" + (sl[0] && sl[0].v ? " '" + sl[0].v + "'" : "") + " toca de novo a cada volta.", "Para não repetir o som, ponha 'Esperar' com a duração dele, ou toque o som em outro evento, como 'Ao tocar neste objeto'.");
+                else if (b.k === "som") add("erro", sc, o, "O bloco '" + rnm + "' de '" + o.nome + "' toca o som" + (sl[0] && sl[0].v ? " '" + sl[0].v + "'" : "") + " a cada volta, umas 30 vezes por segundo. Isso enche a memória e pode travar o jogo.", "Para música ou som contínuo, use 'Tocar som em loop' (ele começa uma vez só). Para repetir um efeito, coloque 'Esperar' com a duração do som dentro do loop.");
                 else add("aviso", sc, o, "O bloco '" + rnm + "' de '" + o.nome + "' salva o jogo a cada volta. Isso grava dezenas de vezes por segundo e deixa o jogo lento.", "Salve só em momentos certos, como ao tocar num botão, ou coloque 'Esperar' de alguns segundos dentro do loop.");
               }
             }
@@ -5134,8 +5170,8 @@
   /* campos de fórmula de um bloco, na ordem em que aparecem (cada tipo de campo ocupa um número de posição) */
   function fmFields(def) {
     var out = [], vi = 0;
-    def.t.split(/(\{[ntcosafwhpzqmgk]\})/).forEach(function (p) {
-      var m = /^\{([ntcosafwhpzqmgk])\}$/.exec(p); if (!m) return;
+    def.t.split(/(\{[ntcosafwhpzqmgkv]\})/).forEach(function (p) {
+      var m = /^\{([ntcosafwhpzqmgkv])\}$/.exec(p); if (!m) return;
       if (m[1] === "h") return;
       if (m[1] === "n") out.push(vi);
       vi += (m[1] === "c" ? 4 : 1);
@@ -5351,7 +5387,48 @@
       }
     }
   });
+  var dVar = $("#d-var"), vCfg = null, vOpener = null;
+  function renderVarList() {
+    var vs = allVars(), cur = vCfg ? norm(vCfg.current) : "";
+    $("#v-list").innerHTML = vs.length ? vs.map(function (n) {
+      var on = norm(n) === cur;
+      return '<li><button type="button" class="vrow' + (on ? " on" : "") + '" data-n="' + esc(n) + '"><span class="mono">' + esc(n) + '</span>' + (on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : "") + '</button></li>';
+    }).join("") : '<li class="aempty">Nenhuma variável ainda. Toque em Criar variável.</li>';
+  }
+  function openVarPick(cfg) {
+    vCfg = cfg; vOpener = document.activeElement; renderVarList();
+    $("#f-vnew").hidden = true; $("#v-actions").hidden = false; $("#v-list").hidden = false; $("#v-err").textContent = "";
+    dVar.hidden = false; beep(560, 0.06);
+  }
+  function closeVar() { dVar.hidden = true; vCfg = null; if (vOpener && vOpener.focus && vOpener.isConnected) vOpener.focus(); }
+  function pickVar(name) { var c = vCfg; closeVar(); if (c && c.onPick) c.onPick(name); }
+  $("#v-list").addEventListener("click", function (e) { var r = e.target.closest(".vrow"); if (r) { beep(700, 0.05); pickVar(r.dataset.n); } });
+  $("#v-close").addEventListener("click", closeVar);
+  dVar.addEventListener("click", function (e) { if (e.target === dVar) closeVar(); });
+  dVar.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeVar(); } });
+  $("#v-create").addEventListener("click", function () {
+    $("#f-vnew").hidden = false; $("#v-actions").hidden = true; $("#v-list").hidden = true; $("#v-name").value = ""; $("#v-err").textContent = ""; $("#v-name").focus();
+  });
+  $("#v-back").addEventListener("click", function () { $("#f-vnew").hidden = true; $("#v-actions").hidden = false; $("#v-list").hidden = false; });
+  $("#f-vnew").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inp = $("#v-name"), name = inp.value.trim(), msg = "";
+    if (!name) msg = "Dê um nome à variável.";
+    else if (!/^[\p{L}_][\p{L}\p{N}_]*$/u.test(name)) msg = "Use só letras, números e _, sem espaços.";
+    else if (RESERVED[norm(name)]) msg = "Esse nome é reservado.";
+    else if (allVars().some(function (v) { return norm(v) === norm(name); })) msg = "Já existe uma variável com esse nome.";
+    if (msg) { $("#v-err").textContent = msg; inp.setAttribute("aria-invalid", "true"); inp.focus(); beep(200, 0.15); return; }
+    inp.removeAttribute("aria-invalid");
+    proj.vars.push(name); saveNow(); beep(780, 0.1); pickVar(name);
+  });
   $("#ws").addEventListener("click", function (e) {
+    var vb = e.target.closest("button.vpick");
+    if (vb) {
+      var b2 = vb.closest(".blk"), st2 = vb.closest(".stack-b");
+      var blk2 = curObj().stacks[+st2.dataset.i].blocks[+b2.dataset.i], idx2 = +vb.dataset.v;
+      openVarPick({ current: blk2.v[idx2], onPick: function (name) { blk2.v[idx2] = name; renderWs(); save(); } });
+      return;
+    }
     var pb = e.target.closest("button.pick"); if (!pb) return;
     var b = pb.closest(".blk"), st = pb.closest(".stack-b");
     var blk = curObj().stacks[+st.dataset.i].blocks[+b.dataset.i], idx = +pb.dataset.v;
@@ -5584,6 +5661,7 @@
     else if (hitOpen) closeHit();
     else if (fmOpen()) closeFml();
     else if (sprOpen) { if (pl) endPlace(); else cancelSprite(); }
+    else if (!dVar.hidden) closeVar();
     else if (!dSrn.hidden) closeSrn();
     else if (!dAN.hidden) closeAN();
     else if (!dObj.hidden) closeObj();
