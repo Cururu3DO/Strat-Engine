@@ -861,7 +861,7 @@
           <h1 id="t-menu" tabindex="-1">Strat</h1>
           <p class="tip">Engine 2D em blocos</p>
         </div>
-        <span class="ver">3.0.9</span>
+        <span class="ver">3.0.10</span>
       </div>
     </header>
     <div class="content">
@@ -887,7 +887,7 @@
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <p class="foot pad">Strat 3.0.9 · editor</p>
+      <p class="foot pad">Strat 3.0.10 · editor</p>
     </div>
   </section>
 
@@ -1015,7 +1015,7 @@
     <div class="content pad cred">
       <svg class="clogo" role="img" aria-label="Robô da Strat"><use href="#robot"/></svg>
       <h3>Strat</h3>
-      <p class="cver">Versão 3.0.9</p>
+      <p class="cver">Versão 3.0.10</p>
       <div class="cblk"><span class="cl">Criado por</span><strong>Adriano DSI - Developer</strong></div>
       <div class="cblk"><span class="cl">Programação assistida por</span><strong>Claude</strong><small>Anthropic</small></div>
       <div class="cblk"><span class="cl">Fontes</span><strong>Inter e JetBrains Mono</strong><small>Licença SIL Open Font</small></div>
@@ -1342,7 +1342,7 @@
     </div>
     <div class="field" id="oc-szf">
       <label for="oc-size">Tamanho padrão (%)</label>
-      <input class="text" id="oc-size" type="number" min="10" max="500" step="5" inputmode="numeric">
+      <input class="text" id="oc-size" type="number" min="10" max="5000" step="5" inputmode="numeric">
       <p class="hint">Tamanho inicial do objeto no editor e ao começar o jogo. 100 é o tamanho normal.</p>
     </div>
     <div class="src-row"><button class="src" id="oc-img" type="button">Imagens do objeto<small>Ver, trocar e criar</small></button></div>
@@ -1434,6 +1434,7 @@
       <button class="tbtn ic" type="button" id="sp-rotr" aria-label="Girar 90° para a direita" title="Girar 90° para a direita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0 1 5"/><path d="M20 4v5h-5"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-fliph" aria-label="Espelhar na horizontal" title="Espelhar na horizontal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M8 7L3 17h5zM16 7l5 10h-5z"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-flipv" aria-label="Espelhar na vertical" title="Espelhar na vertical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 8L17 3v5zM7 16l10 5v-5z" transform="translate(0 0)"/></svg></button>
+      <button class="tbtn ic" type="button" id="sp-trim" aria-label="Cortar área vazia" title="Cortar área vazia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/></svg></button>
       <span class="sep"></span>
       <button class="tbtn ic" type="button" id="sp-img" aria-label="Importar imagem" title="Importar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></button>
       <button class="tbtn ic" type="button" id="sp-clear" aria-label="Limpar tudo" title="Limpar tudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
@@ -1852,7 +1853,7 @@
  "apontar": "Vira o objeto para olhar para o toque na tela ou para outro objeto. Depois, 'Andar para a frente' leva o objeto nessa direção.",
  "passos": "Anda para a frente, na direção em que o objeto está virado (veja Girar e Apontar). Número negativo anda para trás.",
  "movobj": "Move o objeto um pouco em direção ao toque ou a outro objeto, sem passar do alvo. Repita dentro de um 'Sempre' para perseguir.",
-"rebater": "Quando o objeto encosta na borda da tela, ele volta para dentro e inverte a direção, como uma bola quicando. Use com 'Andar para a frente' dentro de um 'Sempre'.",
+"rebater": "Basta colocar este bloco no script (por exemplo, logo depois da bandeira verde): dali em diante o objeto nunca sai da tela e quica ao encostar na borda, sem precisar de Sempre. Só a direção do 'Andar para a frente' muda; a imagem, o tamanho e a rotação continuam iguais.",
  "parar": "Para este script na hora: os blocos de baixo não rodam mais. Útil dentro de um 'Se'.",
  "animini": "Cria uma animação: dê um nome, escolha os quadros por segundo (FPS) e coloque dentro dele blocos 'Definir sprite', um por quadro. Termina no bloco Fim. Depois use 'Acionar animação'.",
  "quando": "Repete os blocos de baixo, o tempo todo, enquanto a condição for verdadeira. Ex.: Quando jogador = 1 > Mudar X por 5. Quando a condição fica falsa, para.",
@@ -2344,7 +2345,7 @@
     { titulo: "Girar, andar e quicar", resumo: "Bola que anda para a frente e rebate nas bordas", seed: "bandeira", passos: [
       { cat: "controle", txt: "Em **Controle**, arraste **Sempre** e solte embaixo da bandeira.", ok: function () { return anyStack(function (b) { return b[0] && b[0].k === "bandeira" && b[1] && b[1].k === "sempre"; }); } },
       { cat: "movimento", txt: "Em **Movimento**, arraste **Andar 10 para a frente** para **dentro** do Sempre.", ok: function () { return anyStack(function (b) { return innerHas(b, "sempre", "passos"); }); } },
-      { cat: "movimento", txt: "Arraste **Se tocar na borda, rebater** para dentro do Sempre, depois do Andar.", ok: function () { return anyStack(function (b) { return innerHas(b, "sempre", "rebater"); }); } },
+      { cat: "movimento", txt: "Arraste **Se tocar na borda, rebater** para o fim do script, **fora** do Sempre. Ele já funciona sozinho.", ok: function () { return anyStack(function (b) { return b.some(function (x) { return x && x.k === "rebater"; }) || innerHas(b, "sempre", "rebater"); }); } },
       { cat: "movimento", txt: "Arraste **Girar 15 graus** para o começo do Sempre (antes do Andar) e troque o número por **3**. A bola vai andar em curva.", ok: function () { return anyStack(function (b) { return innerHas(b, "sempre", "girar"); }); } },
       { cat: null, txt: "Execute com a **bandeira verde**. A bola gira, anda e quica nas bordas da tela.", ok: function (L) { return L.f.ran; } }
     ] },
@@ -2620,8 +2621,8 @@
     }
     e.preventDefault();
     dg.moved = true;
-    dg.o.x = Math.max(0, Math.min(100, dg.ox + dx / dg.r.width * 100));
-    dg.o.y = Math.max(0, Math.min(100, dg.oy + dy / dg.r.height * 100));
+    dg.o.x = Math.max(-1000, Math.min(1100, dg.ox + dx / dg.r.width * 100));
+    dg.o.y = Math.max(-1000, Math.min(1100, dg.oy + dy / dg.r.height * 100));
     dg.sp.style.left = dg.o.x + "%"; dg.sp.style.top = dg.o.y + "%";
   });
   stageEl.addEventListener("pointerup", function (e) { if (dg && e.pointerId === dg.pid) endDrag(true); });
@@ -2720,7 +2721,7 @@
     if (!anc || !anc.isConnected) anc = root.el && root.el.isConnected ? root.el : (src.el.isConnected ? src.el : null);
     if (anc && anc.parentNode === rt.box) anc.after(el); else rt.box.insertBefore(el, $(".stxt, .hud, .trans, .sn", rt.box));
     (rt.lay || (rt.lay = {}))[src.o.id] = el;
-    var q = { id: id, rot: src.rot || 0, o: src.o, el: el, x: src.x, y: src.y, k: src.k, vis: src.vis, held: false, col: {}, fi: src.fi, ar: src.ar || 1, ctype: src.ctype, vy: 0, frozen: src.frozen, anim: null, base: null, tr: src.tr || 0, data: JSON.parse(JSON.stringify(src.data || {})), fix: !!src.fix, isClone: true };
+    var q = { id: id, rot: src.rot || 0, mv: src.mv != null ? src.mv : null, bnc: src.bnc ? 1 : 0, o: src.o, el: el, x: src.x, y: src.y, k: src.k, vis: src.vis, held: false, col: {}, fi: src.fi, ar: src.ar || 1, ctype: src.ctype, vy: 0, frozen: src.frozen, anim: null, base: null, tr: src.tr || 0, data: JSON.parse(JSON.stringify(src.data || {})), fix: !!src.fix, isClone: true };
     rt.st[id] = q; rt.nCl++; paint(q); return q;
   }
   function killSt(st) {
@@ -2988,7 +2989,7 @@
   function hasSave() { try { return !!localStorage.getItem(saveKey()); } catch (e) { return false; } }
   function saveGame() {
     var o = { v: 1, lists: JSON.parse(JSON.stringify(rt.lists)), cam: { x: rt.cam.x, y: rt.cam.y, follow: rt.cam.follow, ww: rt.cam.ww, hh: rt.cam.hh }, cloneN: rt.cloneN, scene: rt.scene.id, vars: JSON.parse(JSON.stringify(rt.vars)), hudKeys: rt.hudKeys.slice(), hudNames: JSON.parse(JSON.stringify(rt.hudNames)), t: (performance.now() - rt.t0) / 1000, objs: {}, texts: {}, threads: [] };
-    Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; o.objs[id] = { x: q.x, y: q.y, k: q.k, vis: q.vis, fi: q.fi, col: q.col, ct: q.ctype, vy: q.vy, tr: q.tr, rot: q.rot || 0, fix: q.fix, data: q.data, an: q.anim ? { name: q.anim.name, i: q.anim.i } : null, cl: q.isClone ? q.o.id : null }; });
+    Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; o.objs[id] = { x: q.x, y: q.y, k: q.k, vis: q.vis, fi: q.fi, col: q.col, ct: q.ctype, vy: q.vy, tr: q.tr, rot: q.rot || 0, mv: q.mv != null ? q.mv : null, bnc: q.bnc ? 1 : 0, fix: q.fix, data: q.data, an: q.anim ? { name: q.anim.name, i: q.anim.i } : null, cl: q.isClone ? q.o.id : null }; });
     Object.keys(rt.texts).forEach(function (id) { var t = rt.texts[id]; o.texts[id] = { raw: t.raw, l: t.el.style.left, tp: t.el.style.top }; });
     rt.threads.forEach(function (th) {
       if (th.done || th.press) return;
@@ -3010,7 +3011,7 @@
     rt.vars = o.vars || {}; rt.hudKeys = o.hudKeys || []; rt.hudNames = o.hudNames || {}; rt.t0 = performance.now() - (o.t || 0) * 1000; rt.fs = 0;
     Object.keys(o.objs || {}).forEach(function (id) {
       var q = rt.st[id], d = o.objs[id]; if (!q) return;
-      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.rot = d.rot || 0; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.an && d.an.name && animPlay(q, d.an.name)) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } paint(q, true);
+      q.x = d.x; q.y = d.y; q.k = d.k; q.vis = d.vis; q.col = d.col || {}; q.ctype = d.ct || null; q.vy = d.vy || 0; q.tr = d.tr || 0; q.rot = d.rot || 0; q.mv = d.mv != null ? d.mv : null; q.bnc = d.bnc ? 1 : 0; if (q.bnc) rt.bncOn = 1; q.fix = !!d.fix; q.data = d.data || {}; setCostume(q, d.fi || 0); if (d.an && d.an.name && animPlay(q, d.an.name)) { q.anim.i = Math.min(d.an.i | 0, q.anim.idx.length - 1); setCostume(q, q.anim.idx[q.anim.i], true); } paint(q, true);
     });
     Object.keys(o.texts || {}).forEach(function (id) {
       var q = rt.st[id], d = o.texts[id]; if (!q) return;
@@ -3098,6 +3099,7 @@
       if (r.done) t.done = true; else t.wake = r.value > 0 ? now + r.value : 0;
     }
     rt.threads = rt.threads.filter(function (t) { return !t.done; });
+    if (rt.bncOn) Object.keys(rt.st).forEach(function (id) { var q = rt.st[id]; if (q && q.bnc) doBounce(q); });
     animStep(now); physics(now); camStep();
     hud();
   }
@@ -3110,6 +3112,15 @@
   }
   function boxWH() { return { w: Math.max(1, rt.box.clientWidth), h: Math.max(1, rt.box.clientHeight) }; }
   /* anda 'd' unidades na direção 'ang' (0 = direita, positivo = horário); 1 unidade = 1/200 da largura */
+  /* rebater: a direção do movimento (st.mv) é separada da rotação do desenho (st.rot), que nunca muda */
+  function doBounce(st) {
+    if (!st.vis || !st.el || st.dead) return;
+    var rr = rectOf(st), rwh = boxWH(), rhw = rr.width / rwh.w * 50, rhh = rr.height / rwh.h * 50, rW = 100 * (rt.cam.ww || 1), rH = 100 * (rt.cam.hh || 1);
+    var ra = st.mv != null ? st.mv : (st.rot || 0), rhit = false, rc = Math.cos(ra * Math.PI / 180), rsn = Math.sin(ra * Math.PI / 180), mv = false;
+    if (st.x - rhw < 0) { st.x = rhw; if (rc < 0) ra = 180 - ra; rhit = true; mv = true; } else if (st.x + rhw > rW) { st.x = rW - rhw; if (rc > 0) ra = 180 - ra; rhit = true; mv = true; }
+    if (st.y - rhh < 0) { st.y = rhh; if (rsn < 0) ra = -ra; rhit = true; mv = true; } else if (st.y + rhh > rH) { st.y = rH - rhh; if (rsn > 0) ra = -ra; rhit = true; mv = true; }
+    if (mv) { st.mv = wrapAng(ra); paint(st, true); }
+  }
   function stepDir(st, d, ang) {
     var wh = boxWH(), r = ang * Math.PI / 180, ux = d * Math.cos(r), uy = -d * Math.sin(r) * (wh.w / wh.h);
     if (!movePhys(st, ux, uy)) { st.x += ux / 2; st.y -= uy / 2; }
@@ -3168,19 +3179,14 @@
           if (fdur <= 0) { st.tr = fto; paint(st); yield 0; break; }
           while (true) { var fp = Math.min(1, (performance.now() - ft0) / fdur); st.tr = ffr + (fto - ffr) * fp; paint(st); if (fp >= 1) break; yield 0; }
           break;
-        case "girar": st.rot = wrapAng((st.rot || 0) + num(b, 0)); paint(st); yield 0; break;
-        case "apontar": var apt = tgtPt(val(b, 0)); if (apt) { st.rot = wrapAng(angTo(st, apt)); paint(st); } yield 0; break;
-        case "passos": stepDir(st, num(b, 0), st.rot || 0); yield 0; break;
+        case "girar": st.rot = wrapAng((st.rot || 0) + num(b, 0)); if (st.mv != null) st.mv = wrapAng(st.mv + num(b, 0)); paint(st); yield 0; break;
+        case "apontar": var apt = tgtPt(val(b, 0)); if (apt) { st.rot = wrapAng(angTo(st, apt)); st.mv = null; paint(st); } yield 0; break;
+        case "passos": stepDir(st, num(b, 0), st.mv != null ? st.mv : (st.rot || 0)); yield 0; break;
         case "movobj":
           var mpt = tgtPt(val(b, 1)), mn = num(b, 0);
           if (mpt && mn) { var mrem = distTo(st, mpt), mdd = Math.min(Math.abs(mn), mrem); if (mdd > 0.01) stepDir(st, mn < 0 ? -mdd : mdd, angTo(st, mpt)); }
           yield 0; break;
-        case "rebater":
-          var rr = rectOf(st), rwh = boxWH(), rhw = rr.width / rwh.w * 50, rhh = rr.height / rwh.h * 50, rW = 100 * (rt.cam.ww || 1), rH = 100 * (rt.cam.hh || 1), ra = st.rot || 0, rhit = false, rc = Math.cos(ra * Math.PI / 180), rsn = Math.sin(ra * Math.PI / 180);
-          if (st.x - rhw < 0) { st.x = rhw; if (rc < 0) ra = 180 - ra; rhit = true; } else if (st.x + rhw > rW) { st.x = rW - rhw; if (rc > 0) ra = 180 - ra; rhit = true; }
-          if (st.y - rhh < 0) { st.y = rhh; if (rsn < 0) ra = -ra; rhit = true; } else if (st.y + rhh > rH) { st.y = rH - rhh; if (rsn > 0) ra = -ra; rhit = true; }
-          if (rhit) { st.rot = wrapAng(ra); paint(st); }
-          yield 0; break;
+        case "rebater": st.bnc = 1; rt.bncOn = 1; doBounce(st); yield 0; break;
         case "parar": throw STOPSCRIPT;
         case "deslizar":
           var sx0 = st.x, sy0 = st.y, ex0 = 50 + num(b, 0) / 2, ey0 = 50 - num(b, 1) / 2, sdur = Math.max(0, num(b, 2)) * 1000, st0 = performance.now();
@@ -3882,7 +3888,7 @@
       var px0 = parseFloat($("#oc-x").value), py0 = parseFloat($("#oc-y").value);
       if (!isNaN(px0)) o.x = Math.round((50 + Math.max(-5000, Math.min(5000, px0)) / 2) * 10) / 10;
       if (!isNaN(py0)) o.y = Math.round((50 - Math.max(-5000, Math.min(5000, py0)) / 2) * 10) / 10;
-      var t = parseFloat($("#oc-size").value); o.tam = isNaN(t) ? 100 : Math.max(10, Math.min(500, Math.round(t)));
+      var t = parseFloat($("#oc-size").value); o.tam = isNaN(t) ? 100 : Math.max(10, Math.min(5000, Math.round(t)));
     }
     return true;
   }
@@ -4170,7 +4176,8 @@
   }
   function openHit(o) {
     var p = parseHit(o.hit), ar = Math.max(0.1, Math.min(10, curAr(o) || 1)), gw, gh;
-    ht = { o: o, gw: 32, gh: 32, m: null, h: [], tool: "pen", last: null, src: null, ar: ar };
+    hvReset(); ht = { o: o, gw: 32, gh: 32, m: null, h: [], tool: "pen", last: null, src: null, ar: ar };
+
     if (p) { gw = p.w; gh = p.h; ht.m = new Uint8Array(gw * gh); for (var i = 0; i < ht.m.length; i++) ht.m[i] = p.b.charAt(i) === "1" ? 1 : 0; }
     else { gw = ar >= 1 ? 32 : Math.max(1, Math.round(32 * ar)); gh = ar >= 1 ? Math.max(1, Math.round(32 / ar)) : 32; ht.m = new Uint8Array(gw * gh); ht.m.fill(1); }
     htSetDims(gw, gh); htSetAr(ar);
@@ -4179,7 +4186,7 @@
     $("#ht-undo").disabled = true; htTools(); htDraw();
     hitEl.hidden = false; hitOpen = true; $("#ht-cancel").focus();
   }
-  function closeHit() { hitEl.hidden = true; hitOpen = false; ht = null; }
+  function closeHit() { hitEl.hidden = true; hitOpen = false; ht = null; hvReset(); }
   function htTools() { $$("[data-ht]", hitEl).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ht === ht.tool)); }); }
   function htCell(e) {
     var r = htcv.getBoundingClientRect();
@@ -4193,14 +4200,50 @@
       var e2 = 2 * er; if (e2 >= dj) { er += dj; i0 += si; } if (e2 <= di) { er += di; j0 += sj; }
     }
   }
+  /* dois dedos: mover e dar zoom na área de desenho da colisão (igual ao editor de sprites) */
+  var hvw = { x: 0, y: 0, z: 1 }, hvp = {}, hfirst = null, hwrap = $("#ht-wrap"), htStage = $(".spr-stage", hitEl);
+  function hvApply() { hwrap.style.transform = hvw.z === 1 && !hvw.x && !hvw.y ? "" : "translate(" + hvw.x + "px," + hvw.y + "px) scale(" + hvw.z + ")"; }
+  function hvReset() { hvw.x = hvw.y = 0; hvw.z = 1; hvp = {}; hfirst = null; hvApply(); }
+  function hvCount() { return Object.keys(hvp).length; }
+  function hvRevert() {
+    if (ht && hfirst && hfirst.snapped && ht.h.length) { var pe = ht.h.pop(); if (pe.gw !== ht.gw || pe.gh !== ht.gh) htSetDims(pe.gw, pe.gh); ht.m = pe.m; $("#ht-undo").disabled = !ht.h.length; htDraw(); }
+    if (ht) ht.last = null; hfirst = null;
+  }
+  htStage.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault(); hvp[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (e.target !== htcv && hvCount() >= 2) hvRevert();
+  }, true);
+  htStage.addEventListener("pointermove", function (e) {
+    var o = hvp[e.pointerId]; if (!o) return;
+    if (hvCount() >= 2) {
+      var ids = Object.keys(hvp), oid = ids[0] === String(e.pointerId) ? ids[1] : ids[0], ot = hvp[oid];
+      var d0 = Math.hypot(o.x - ot.x, o.y - ot.y) || 1, d1 = Math.hypot(e.clientX - ot.x, e.clientY - ot.y) || 1;
+      var m0x = (o.x + ot.x) / 2, m0y = (o.y + ot.y) / 2, m1x = (e.clientX + ot.x) / 2, m1y = (e.clientY + ot.y) / 2;
+      var r = hwrap.getBoundingClientRect(), cxx = r.left + r.width / 2, cyy = r.top + r.height / 2;
+      var nz = Math.max(0.6, Math.min(12, hvw.z * d1 / d0)), f = nz / hvw.z, dx = m1x - m0x, dy = m1y - m0y;
+      hvw.x += dx + (m1x - (cxx + dx)) * (1 - f); hvw.y += dy + (m1y - (cyy + dy)) * (1 - f); hvw.z = nz; hvApply();
+    }
+    hvp[e.pointerId] = { x: e.clientX, y: e.clientY };
+  });
+  function hvUp(e) { delete hvp[e.pointerId]; }
+  htStage.addEventListener("pointerup", hvUp); htStage.addEventListener("pointercancel", hvUp);
+  htStage.addEventListener("wheel", function (e) {
+    if (!ht) return; e.preventDefault();
+    var r = hwrap.getBoundingClientRect(), cxx = r.left + r.width / 2, cyy = r.top + r.height / 2;
+    var nz = Math.max(0.6, Math.min(12, hvw.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15))), f = nz / hvw.z;
+    hvw.x += (e.clientX - cxx) * (1 - f); hvw.y += (e.clientY - cyy) * (1 - f); hvw.z = nz; hvApply();
+  }, { passive: false });
   htcv.addEventListener("pointerdown", function (e) {
-    if (!ht) return; e.preventDefault(); try { htcv.setPointerCapture(e.pointerId); } catch (x) {}
-    htSnap(); var c = htCell(e);
+    if (!ht) return; if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault(); try { htcv.setPointerCapture(e.pointerId); } catch (x) {}
+    if (hvCount() >= 2) { hvRevert(); return; }
+    htSnap(); hfirst = { id: e.pointerId, snapped: true }; var c = htCell(e);
     if (ht.tool === "bucket") { htFlood(c[0], c[1], ht.m[c[1] * ht.gw + c[0]] ? 0 : 1); htDraw(); return; }
     ht.last = c; htLine(c, c); htDraw();
   });
   htcv.addEventListener("pointermove", function (e) {
-    if (!ht || !ht.last) return; var c = htCell(e); htLine(ht.last, c); ht.last = c; htDraw();
+    if (!ht || !ht.last || hvCount() >= 2) return; var c = htCell(e); htLine(ht.last, c); ht.last = c; htDraw();
   });
   function htUp() { if (ht) ht.last = null; }
   htcv.addEventListener("pointerup", htUp); htcv.addEventListener("pointercancel", htUp);
@@ -4741,6 +4784,22 @@
   $("#sp-rotr").addEventListener("click", function () { xformQuick(function (c) { c.rotate(Math.PI / 2); }, true); });
   $("#sp-fliph").addEventListener("click", function () { xformQuick(function (c) { c.scale(-1, 1); }); });
   $("#sp-flipv").addEventListener("click", function () { xformQuick(function (c) { c.scale(1, -1); }); });
+  /* corta a área vazia em volta do desenho: a imagem passa a ter só o tamanho do que foi desenhado */
+  function trimEmpty() {
+    var im = cx.getImageData(0, 0, SW, SH), dt = im.data, x0 = SW, y0 = SH, x1 = -1, y1 = -1;
+    for (var y = 0; y < SH; y++) for (var x = 0; x < SW; x++) if (dt[(y * SW + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) { sprMsg("Desenho vazio"); beep(200, 0.12); return; }
+    var pix = spS.mode === "pixel", c = pix ? dimsOf(spS.gw, spS.gh).c : 1;
+    if (pix) { x0 = Math.floor(x0 / c) * c; y0 = Math.floor(y0 / c) * c; x1 = Math.floor(x1 / c) * c + c - 1; y1 = Math.floor(y1 / c) * c + c - 1; }
+    var bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    if (bw >= SW && bh >= SH) { sprMsg("Já está sem área vazia"); return; }
+    snap();
+    var t = document.createElement("canvas"); t.width = bw; t.height = bh; t.getContext("2d").putImageData(cx.getImageData(x0, y0, bw, bh), 0, 0);
+    if (pix) { spS.gw = Math.max(1, Math.round(bw / c)); spS.gh = Math.max(1, Math.round(bh / c)); var d = dimsOf(spS.gw, spS.gh); setDims(d.w, d.h); if (d.w !== bw || d.h !== bh) { cx.clearRect(0, 0, SW, SH); cx.imageSmoothingEnabled = false; cx.drawImage(t, 0, 0, SW, SH); } else { cx.clearRect(0, 0, SW, SH); cx.drawImage(t, 0, 0); } }
+    else { spS.gw = Math.min(256, Math.max(1, bw)); spS.gh = Math.min(256, Math.max(1, bh)); setDims(bw, bh); cx.clearRect(0, 0, SW, SH); cx.drawImage(t, 0, 0); }
+    updTools(); sprMsg("Área vazia cortada: " + spS.gw + "×" + spS.gh);
+  }
+  $("#sp-trim").addEventListener("click", trimEmpty);
   $("#sp-xform").addEventListener("click", function () {
     if (isBlank()) { sprMsg("Desenhe algo antes de transformar"); beep(200, 0.12); return; }
     var t = document.createElement("canvas"); t.width = SW; t.height = SH; t.getContext("2d").drawImage(cv, 0, 0); t.px = spS.mode === "pixel";
